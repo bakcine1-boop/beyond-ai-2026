@@ -3,7 +3,7 @@
 <title>Beyond AI · 오프닝 퀴즈 (발표 화면)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--navy:#0B1B2B;--navy2:#13283F;--yel:#FBB315;--soft:#C9D3E0}
+:root{--navy:#1E1E1E;--navy2:#2A2A2A;--yel:#C9A66B;--soft:#D2CCC2}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{font-family:Pretendard,-apple-system,sans-serif;background:var(--navy);color:#fff;overflow:hidden}
 .stage{position:absolute;inset:0;padding:5vh 5vw;display:flex;flex-direction:column}
@@ -17,15 +17,15 @@ h1{font-size:4.6vw;line-height:1.22;margin:0 0 2vh;font-weight:800;word-break:ke
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin-top:3vh}
 .opt{position:relative;border-radius:1.2vw;overflow:hidden;border:.35vw solid transparent;transition:.4s}
 .opt img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.opt b{position:absolute;left:.8vw;top:.8vw;width:3.4vw;height:3.4vw;border-radius:50%;background:rgba(11,27,43,.85);display:flex;align-items:center;justify-content:center;font-size:1.9vw}
-.opt i{position:absolute;right:.8vw;bottom:.8vw;font-style:normal;font-weight:800;font-size:1.4vw;padding:.3vw .8vw;border-radius:999px;background:rgba(11,27,43,.85);display:none}
+.opt b{position:absolute;left:.8vw;top:.8vw;width:3.4vw;height:3.4vw;border-radius:50%;background:rgba(20,20,20,.85);display:flex;align-items:center;justify-content:center;font-size:1.9vw}
+.opt i{position:absolute;right:.8vw;bottom:.8vw;font-style:normal;font-weight:800;font-size:1.4vw;padding:.3vw .8vw;border-radius:999px;background:rgba(20,20,20,.85);display:none}
 .reveal .opt{opacity:.45}.reveal .opt i{display:block}.reveal .opt.ans{opacity:1;border-color:var(--yel)}.reveal .opt.ans i{background:var(--yel);color:#111}
 .win{display:none;margin-top:3vh;background:var(--navy2);border-radius:1.6vw;padding:2.2vh 2.4vw;align-items:center;gap:2.4vw}
 .reveal .win{display:flex}
 .win .lab{font-size:1.6vw;color:var(--yel);font-weight:800}.win .nm{font-size:4.2vw;font-weight:800;line-height:1.1}.win .meta{font-size:1.7vw;color:var(--soft)}
 .win .rest{margin-left:auto;font-size:1.5vw;color:var(--soft);line-height:1.6;text-align:right}
 .ctl{position:fixed;right:1.2vw;bottom:1.2vw;display:flex;gap:.6vw;opacity:.25}.ctl:hover{opacity:1}
-.ctl button{font:inherit;font-size:1vw;padding:.5vw .9vw;border-radius:.6vw;border:1px solid #2A3D55;background:var(--navy2);color:#fff;cursor:pointer}
+.ctl button{font:inherit;font-size:1vw;padding:.5vw .9vw;border-radius:.6vw;border:1px solid #444444;background:var(--navy2);color:#fff;cursor:pointer}
 .cap{display:none;margin-top:1.6vh;font-size:1.5vw;color:var(--soft)}.reveal .cap{display:block}.hide{display:none!important}.timer{font-variant-numeric:tabular-nums}
 </style></head><body>
 <div class="stage" id="wait"><span class="tag">BEYOND AI · 오프닝 퀴즈</span>
@@ -36,7 +36,7 @@ h1{font-size:4.6vw;line-height:1.22;margin:0 0 2vh;font-weight:800;word-break:ke
  <h1 style="margin-top:3vh">네 장면 중, AI가 만들지 <u>않은</u> 진짜 사진은?</h1>
  <p class="sub"><span class="timer" id="tm">0.0초</span> · 제출 <b id="c2">0</b>명</p>
  <div class="grid" id="grid"></div>
- <div class="cap"><b style="color:#FBB315">B</b> 1996 새로남교회 실제 사진 · A 양정교회 1986 · C 이리신광교회 1946 · D 메릴랜드 1970년대는 AI 재현</div>
+ <div class="cap"><b style="color:#C9A66B">B</b> 1996 새로남교회 실제 사진 · A 양정교회 1986 · C 이리신광교회 1946 · D 메릴랜드 1970년대는 AI 재현</div>
  <div class="win"><div><div class="lab">가장 먼저 맞힌 분</div><div class="nm" id="w1"></div><div class="meta" id="w1m"></div></div><div class="rest" id="w2"></div></div>
 </div>
 <div class="ctl"><button onclick="act('open')">① 문제 열기</button><button onclick="act('reveal')">② 정답 공개</button><button onclick="act('close')">마감</button><button onclick="if(confirm('새 회차로 초기화할까요?'))act('reset')">초기화</button></div>
