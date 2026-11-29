@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Beyond AI · 오프닝 퀴즈 (발표 화면)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#0B1B2B;--navy2:#13283F;--yel:#FBB315;--soft:#C9D3E0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Pretendard,-apple-system,sans-serif;background:var(--navy);color:#fff;overflow:hidden}
+.stage{position:absolute;inset:0;padding:5vh 5vw;display:flex;flex-direction:column}
+.tag{align-self:flex-start;background:var(--yel);color:#111;font-weight:800;font-size:1.6vw;padding:.5vw 1.2vw;border-radius:999px}
+.row{flex:1;display:flex;align-items:center;gap:5vw}
+.qr{background:#fff;border-radius:2vw;padding:1.6vw;height:62vh;aspect-ratio:1}.qr img{width:100%;height:100%;display:block}
+h1{font-size:4.6vw;line-height:1.22;margin:0 0 2vh;font-weight:800;word-break:keep-all}
+.sub{font-size:2vw;color:var(--soft);line-height:1.5;margin:0;word-break:keep-all}
+.url{margin-top:4vh;font-size:1.7vw;color:var(--yel);font-weight:700}
+.count{margin-top:3vh;font-size:1.8vw;color:var(--soft)}.count b{color:#fff;font-size:2.6vw}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin-top:3vh}
+.opt{position:relative;border-radius:1.2vw;overflow:hidden;border:.35vw solid transparent;transition:.4s}
+.opt img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.opt b{position:absolute;left:.8vw;top:.8vw;width:3.4vw;height:3.4vw;border-radius:50%;background:rgba(11,27,43,.85);display:flex;align-items:center;justify-content:center;font-size:1.9vw}
+.opt i{position:absolute;right:.8vw;bottom:.8vw;font-style:normal;font-weight:800;font-size:1.4vw;padding:.3vw .8vw;border-radius:999px;background:rgba(11,27,43,.85);display:none}
+.reveal .opt{opacity:.45}.reveal .opt i{display:block}.reveal .opt.ans{opacity:1;border-color:var(--yel)}.reveal .opt.ans i{background:var(--yel);color:#111}
+.win{display:none;margin-top:3vh;background:var(--navy2);border-radius:1.6vw;padding:2.2vh 2.4vw;align-items:center;gap:2.4vw}
+.reveal .win{display:flex}
+.win .lab{font-size:1.6vw;color:var(--yel);font-weight:800}.win .nm{font-size:4.2vw;font-weight:800;line-height:1.1}.win .meta{font-size:1.7vw;color:var(--soft)}
+.win .rest{margin-left:auto;font-size:1.5vw;color:var(--soft);line-height:1.6;text-align:right}
+.ctl{position:fixed;right:1.2vw;bottom:1.2vw;display:flex;gap:.6vw;opacity:.25}.ctl:hover{opacity:1}
+.ctl button{font:inherit;font-size:1vw;padding:.5vw .9vw;border-radius:.6vw;border:1px solid #2A3D55;background:var(--navy2);color:#fff;cursor:pointer}
+.cap{display:none;margin-top:1.6vh;font-size:1.5vw;color:var(--soft)}.reveal .cap{display:block}.hide{display:none!important}.timer{font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="stage" id="wait"><span class="tag">BEYOND AI · 오프닝 퀴즈</span>
+ <div class="row"><div class="qr"><img src="q/qr.png" alt="QR"></div>
+  <div><h1>휴대폰으로<br>QR을 찍어 주세요</h1><p class="sub">이름을 적고 기다리면 문제가 열립니다.<br>가장 먼저 맞힌 분께 선물을 드립니다.</p>
+  <div class="url">beyond.churchhistory.kr/quiz.html</div><div class="count" id="c1"></div></div></div></div>
+<div class="stage hide" id="quiz"><span class="tag">BEYOND AI · 오프닝 퀴즈</span>
+ <h1 style="margin-top:3vh">네 장면 중, AI가 만들지 <u>않은</u> 진짜 사진은?</h1>
+ <p class="sub"><span class="timer" id="tm">0.0초</span> · 제출 <b id="c2">0</b>명</p>
+ <div class="grid" id="grid"></div>
+ <div class="cap"><b style="color:#FBB315">B</b> 1996 새로남교회 제자훈련 1기 입학예배 실제 사진 · A 양정교회 1986 · C 이리신광교회 1946 · D 메릴랜드 1970년대는 모두 AI로 다시 그린 장면입니다</div>
+ <div class="win"><div><div class="lab">가장 먼저 맞힌 분</div><div class="nm" id="w1"></div><div class="meta" id="w1m"></div></div><div class="rest" id="w2"></div></div>
+</div>
+<div class="ctl"><button onclick="act('open')">① 문제 열기</button><button onclick="act('reveal')">② 정답 공개</button><button onclick="act('close')">마감</button><button onclick="if(confirm('새 회차로 초기화할까요?'))act('reset')">초기화</button></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxE8OPGAf-lfED_jvwuj19Z7xuUkg0h6s_IBtdMpM9nb_z9f2tvg77kc3yuNd8KFlF3/exec';const ANS='B';
+const labels={A:'AI 재현',B:'진짜 사진',C:'AI 재현',D:'AI 재현'};
+const $=id=>document.getElementById(id);
+let pin=localStorage.getItem('bq_pin')||'';let started=0,st={};
+['A','B','C','D'].forEach(k=>{const d=document.createElement('div');d.className='opt'+(k===ANS?' ans':'');d.innerHTML='<img src="q/'+k.toLowerCase()+'.jpg"><b>'+k+'</b><i>'+labels[k]+'</i>';$('grid').appendChild(d);});
+function needPin(){if(!pin){pin=prompt('진행자 코드')||'';localStorage.setItem('bq_pin',pin);}}
+async function act(op){needPin();try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'admin',pin,op})})).json();
+ if(r.err==='pin'){localStorage.removeItem('bq_pin');pin='';alert('코드가 맞지 않습니다');return;} if(op==='open')started=Date.now(); render(r);}catch(e){alert('연결 오류: 다시 눌러 주세요');}}
+function render(r){st=r;const showQuiz=r.open||r.reveal;$('wait').classList.toggle('hide',showQuiz);$('quiz').classList.toggle('hide',!showQuiz);
+ $('quiz').classList.toggle('reveal',!!r.reveal);$('c2').textContent=r.total||0;
+ if(r.reveal){const t=r.top||[];if(t[0]){$('w1').textContent=t[0].name;$('w1m').textContent=(t[0].org||'')+' · '+t[0].sec+'초';}else{$('w1').textContent='정답자 없음';$('w1m').textContent='';}
+  $('w2').innerHTML=t.slice(1,3).map((x,i)=>(i+2)+'등 '+x.name+' · '+x.sec+'초').join('<br>')+'<br>정답 '+(r.correctCount||0)+'명 / 제출 '+(r.total||0)+'명';}}
+async function poll(){try{needPin();const r=await (await fetch(API+'?a=results&pin='+encodeURIComponent(pin),{cache:'no-store'})).json();if(r.ok){render(r);if(r.open&&!started)started=Date.now();}}catch(e){}setTimeout(poll,1500);}
+setInterval(()=>{if(st.open&&started)$('tm').textContent=((Date.now()-started)/1000).toFixed(1)+'초';},100);
+document.addEventListener('keydown',e=>{if(e.key==='1')act('open');if(e.key==='2')act('reveal');});
+poll();
+</script></body></html>

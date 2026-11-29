@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Beyond AI · 오프닝 퀴즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#0B1B2B;--navy2:#13283F;--yel:#FBB315;--soft:#C9D3E0;--ivory:#F5F2EA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 40px}
+.tag{display:inline-block;background:var(--yel);color:#111;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+h1{font-size:28px;line-height:1.3;margin:16px 0 8px;font-weight:800;word-break:keep-all}
+p.sub{color:var(--soft);font-size:16px;line-height:1.55;margin:0 0 22px;word-break:keep-all}
+label{display:block;font-size:14px;color:var(--soft);margin:16px 0 6px}
+input,select{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:12px;border:1px solid #2A3D55;background:var(--navy2);color:#fff}
+.btn{display:block;width:100%;margin-top:22px;padding:17px;border:0;border-radius:14px;background:var(--yel);color:#111;font:inherit;font-size:19px;font-weight:800}
+.btn:disabled{opacity:.4}
+.card{background:var(--navy2);border-radius:18px;padding:26px 20px;text-align:center}
+.big{font-size:22px;font-weight:800;line-height:1.4;word-break:keep-all}
+.dots span{display:inline-block;width:10px;height:10px;margin:0 4px;border-radius:50%;background:var(--yel);animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{position:relative;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;background:#000}
+.opt img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.opt b{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(11,27,43,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.opt.sel{border-color:var(--yel)}.opt.sel b{background:var(--yel);color:#111}
+.hide{display:none}section{margin-top:18px}.hp{position:absolute;left:-9999px}
+.small{font-size:13px;color:#8FA0B5;margin-top:18px;line-height:1.5}
+</style></head><body><div class="wrap">
+<span class="tag">BEYOND AI · 오프닝 퀴즈</span>
+<section id="s1"><h1>반갑습니다!<br>이름을 적고 잠시 기다려 주세요</h1>
+<p class="sub">문제는 화면 신호와 함께 열립니다. 가장 먼저 정답을 맞힌 분께 선물을 드립니다.</p>
+<label>이름</label><input id="nm" maxlength="12" placeholder="홍길동" autocomplete="name">
+<label>소속</label><select id="og"><option value="">고르세요</option><option>중부총국</option><option>호남총국</option><option>영남총국</option><option>광역본부</option><option>콘텐츠지원국</option><option>본사</option><option>임원</option><option>기타</option></select>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off">
+<button class="btn" id="go">준비 완료</button></section>
+<section id="s2" class="hide"><div class="card"><div class="big" id="hi"></div><p class="sub" style="margin:12px 0 18px">곧 문제가 열립니다. 화면을 봐 주세요.</p><div class="dots"><span></span><span></span><span></span></div></div></section>
+<section id="s3" class="hide"><h1>네 장면 중, AI가 만들지 <u>않은</u> 진짜 사진은?</h1>
+<p class="sub">하나를 누르고 제출하세요. 가장 먼저 맞힌 분이 화면에 나옵니다.</p>
+<div class="grid" id="grid"></div><button class="btn" id="send" disabled>제출하기</button></section>
+<section id="s4" class="hide"><div class="card"><div class="big" id="done">제출했습니다!</div><p class="sub" style="margin:12px 0 0">정답과 1등은 큰 화면에서 공개합니다.</p></div></section>
+<section id="s5" class="hide"><div class="card"><div class="big">문제가 마감되었습니다</div><p class="sub" style="margin:12px 0 0">다음 순서를 함께해 주세요.</p></div></section>
+<p class="small" id="msg"></p>
+</div><script>
+const API='https://script.google.com/macros/s/AKfycbxE8OPGAf-lfED_jvwuj19Z7xuUkg0h6s_IBtdMpM9nb_z9f2tvg77kc3yuNd8KFlF3/exec';
+const $=id=>document.getElementById(id);
+let me=JSON.parse(localStorage.getItem('bq_me')||'null'), pick='', round=null, sent=false, timer=null;
+function show(id){['s1','s2','s3','s4','s5'].forEach(s=>$(s).classList.toggle('hide',s!==id));}
+['A','B','C','D'].forEach(k=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<img src="q/'+k.toLowerCase()+'.jpg" alt="'+k+'"><b>'+k+'</b>';b.onclick=()=>{pick=k;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');$('send').disabled=false;};$('grid').appendChild(b);});
+if(me){$('nm').value=me.name;$('og').value=me.org;}
+$('go').onclick=()=>{const name=$('nm').value.trim(), org=$('og').value;if(!name){$('msg').textContent='이름을 적어 주세요.';return;}
+ me={name,org};localStorage.setItem('bq_me',JSON.stringify(me));$('msg').textContent='';$('hi').textContent=name+'님, 준비 완료!';show('s2');poll();};
+async function poll(){clearTimeout(timer);try{const r=await (await fetch(API+'?a=state',{cache:'no-store'})).json();round=r.round;
+ sent=localStorage.getItem('bq_sent')==String(r.round);
+ if(sent) show('s4'); else if(r.open) {if($('s3').classList.contains('hide')) show('s3');} else if(!$('s3').classList.contains('hide')) show('s5'); else if($('s5').classList.contains('hide')) show('s2');
+}catch(e){}
+ timer=setTimeout(poll,1500);}
+$('send').onclick=async()=>{if(!pick)return;$('send').disabled=true;$('send').textContent='보내는 중…';
+ try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'submit',name:me.name,org:me.org,ans:pick,hp:$('hp').value})})).json();
+  if(r.ok||r.err==='dup'){localStorage.setItem('bq_sent',String(round));$('done').textContent=r.err==='dup'?'이미 제출하셨습니다':'제출했습니다! ('+pick+')';show('s4');}
+  else if(r.err==='closed'){show('s5');} else {$('msg').textContent='다시 눌러 주세요.';$('send').disabled=false;$('send').textContent='제출하기';}
+ }catch(e){$('msg').textContent='연결이 불안정합니다. 다시 눌러 주세요.';$('send').disabled=false;$('send').textContent='제출하기';}};
+if(me){$('hi').textContent=me.name+'님, 준비 완료!';show('s2');poll();}
+</script></body></html>
