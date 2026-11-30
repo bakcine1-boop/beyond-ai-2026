@@ -196,6 +196,7 @@ a.btn{text-decoration:none}
 .th .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,83,161,.92);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .th .pl::after{content:'';position:absolute;left:18px;top:14px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
 .th.ph{display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700;color:var(--mut);cursor:default;white-space:pre-line;line-height:1.45;padding:8px}
+.th.ph.vp{background:#0b2545;color:#fff;font-size:20px;letter-spacing:.08em}
 .s-due .th.ph{background:#fff6df;color:#6b4e00}.s-file .th.ph,.s-wait .th.ph{background:#e8f0f9;color:var(--b)}
 a.th.lk{cursor:pointer;color:var(--b);text-decoration:none;background:#e8f0f9}
 .cb{padding:12px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -340,6 +341,8 @@ const HQS = ['호남총국', '중부총국', '영남총국', '본부'];
 const BR = { '호남총국': ['전북', '광주', '전남', '제주'], '중부총국': ['충북', '대전', '강원'], '영남총국': ['부산', '경남', '울산', '대구', '경북'], '본부': ['콘텐츠지원국', '대외협력국'] };
 const MORNING = [['박대훈', '사례 · 결과물 소개와 시연'], ['노찬영', '사례 · 투데이N·SNS'], ['홍석진', '사례 · 부흥어게인'], ['박지양', '사례 · 뉴스·신앙에세이']];
 const AM = Object.fromEntries(MORNING);
+/* 명단에서 빼는 사람 (국장님 지시 11/30, 시트 기록은 그대로 둠) */
+const HIDE = ['신기명'];
 const RANK = { '박대훈': 0, '하광희': 1, '이정민': 2, '여이슬': 3, '조다희': 4 };
 /* 지사 안 이름 순서 (국장님 지정, 11/23). 목록에 없는 사람은 지사장·총국장 먼저, 나머지 가나다순 */
 const SEQ = { '대전': ['오현숙', '정승귀', '김예슬', '이태관'], '강원': ['홍석진', '손의연'], '부산': ['김광득', '문찬양', '김근아'], '경남': ['윤종은', '진수영', '박누가'], '대구': ['정종욱', '홍정희', '이준영'], '경북': ['정운백', '배진우', '금성현', '이성민'] };
@@ -391,7 +394,8 @@ function render() {
   else if (HQS.includes(TAB)) h = byHq(TAB);
   else {
     const am = MORNING.map(([n]) => P.find(p => p.name === n)).filter(Boolean);
-    h += `<section class="grp"><h3>오전 발표<small>10:10 발제 강경원 부사장에 이어</small></h3><div class="grid">${am.map(card).join('')}</div></section>`;
+    const vp = `<article class="card s-vp"><div class="th ph vp">발제</div><div class="cb"><div class="nm"><b>강경원</b><span>부사장</span><em class="am">오전 발표</em></div><p class="tt">10:10 발제</p><div class="meta"><span class="tr">발제</span></div></div></article>`;
+    h += `<section class="grp"><h3>오전 발표<small>10:10 강경원 부사장 발제로 시작합니다</small></h3><div class="grid">${vp}${am.map(card).join('')}</div></section>`;
     const pm = P.filter(p => !AM[p.name]);
     PARTS.forEach(([t, lab]) => { const L = pm.filter(p => tracksOf(p).includes(t)).sort((a, b) => HQS.indexOf(a.hq) - HQS.indexOf(b.hq) || brI(a) - brI(b) || order(a, b)); const multi = L.filter(p => tracksOf(p).length > 1).length; h += grp(`${lab} · ${t}`, L, `한 사람 5분 · 영상 1분과 슬라이드 1~2장${multi ? ` · 이 중 ${multi}명은 다른 분야도 골랐습니다` : ''}`); });
     const un = pm.filter(p => !tracksOf(p).length); if (un.length) h += grp('분야 미정', un);
@@ -400,7 +404,7 @@ function render() {
   $('#list').innerHTML = h;
 }
 async function load(flashKey) {
-  try { const j = await post({ action: 'board' }); if (!j.ok) throw new Error(j.error); DATA = j; render(); if (flashKey) { const c = $(`.card[data-k="${CSS.escape(flashKey)}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2500); } } return true; }
+  try { const j = await post({ action: 'board' }); if (!j.ok) throw new Error(j.error); j.people = (j.people || []).filter(p => !HIDE.includes(p.name)); DATA = j; render(); if (flashKey) { const c = $(`.card[data-k="${CSS.escape(flashKey)}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2500); } } return true; }
   catch (x) { if (!DATA) $('#list').innerHTML = `<p class="loading">${esc(netmsg(x))} <button type="button" class="btn ghost" onclick="load()" style="height:40px;font-size:14px">다시 불러오기</button></p>`; return false; } }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; TAB = b.dataset.k; history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(TAB)); render(); });
 $('#refresh').onclick = () => load();
