@@ -196,7 +196,6 @@ a.btn{text-decoration:none}
 .th .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,83,161,.92);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .th .pl::after{content:'';position:absolute;left:18px;top:14px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
 .th.ph{display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700;color:var(--mut);cursor:default;white-space:pre-line;line-height:1.45;padding:8px}
-.th.ph.vp{background:#0b2545;color:#fff;font-size:20px;letter-spacing:.08em}
 .s-due .th.ph{background:#fff6df;color:#6b4e00}.s-file .th.ph,.s-wait .th.ph{background:#e8f0f9;color:var(--b)}
 a.th.lk{cursor:pointer;color:var(--b);text-decoration:none;background:#e8f0f9}
 .cb{padding:12px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -339,7 +338,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HQS = ['호남총국', '중부총국', '영남총국', '본부'];
 const BR = { '호남총국': ['전북', '광주', '전남', '제주'], '중부총국': ['충북', '대전', '강원'], '영남총국': ['부산', '경남', '울산', '대구', '경북'], '본부': ['콘텐츠지원국', '대외협력국'] };
-const MORNING = [['박대훈', '사례 · 결과물 소개와 시연'], ['노찬영', '사례 · 투데이N·SNS'], ['홍석진', '사례 · 부흥어게인'], ['박지양', '사례 · 뉴스·신앙에세이']];
+const VP = '강경원';
+const MORNING = [[VP, '발제 · 10:10'], ['박대훈', '사례 · 결과물 소개와 시연'], ['노찬영', '사례 · 투데이N·SNS'], ['홍석진', '사례 · 부흥어게인'], ['박지양', '사례 · 뉴스·신앙에세이']];
 const AM = Object.fromEntries(MORNING);
 /* 명단에서 빼는 사람 (국장님 지시 11/30, 시트 기록은 그대로 둠) */
 const HIDE = ['신기명'];
@@ -376,7 +376,7 @@ const card = p => {
   else if (s === 'have') th = `<a class="th ph lk" href="${esc(L)}" target="_blank" rel="noopener">영상 열기 ↗</a>`;
   else th = `<div class="th ph">${esc(s === 'due' ? (r.vDue || '') + '\n완성 예정' : s === 'file' ? '영상 파일\n행정팀에 전달' : '준비 중')}</div>`;
   const chip = { have: G ? '영상 있음 · 파일' : '영상 있음', file: '파일 전달', due: (r.vDue || '') + ' 완성 예정', none: '아직 올리기 전' }[s];
-  return `<article class="card s-${s}" data-k="${esc(keyOf(p))}">${th}<div class="cb"><div class="nm"><b>${esc(p.name)}</b><span>${esc(p.branch)}</span>${am ? `<em class="am">오전 발표</em>` : ''}</div>`
+  return `<article class="card s-${s}" data-k="${esc(keyOf(p))}">${th}<div class="cb"><div class="nm"><b>${esc(p.name)}</b><span>${esc(p.name === VP ? '부사장' : p.branch)}</span>${am ? `<em class="am">오전 발표</em>` : ''}</div>`
     + (t ? `<p class="tt">${esc(t)}</p>` : `<p class="tt mu">${plan ? '1차 계획 · ' + esc(plan) : '아직 응답 전'}</p>`)
     + `<div class="meta"><span class="ch c-${s}">${esc(chip)}</span>${am ? `<span class="tr">${esc(am)}</span>` : trs.map(x => `<span class="tr">${esc(x)}</span>`).join('')}</div>`
     + `<div class="lk2">${link(r.doc) ? `<a href="${esc(link(r.doc))}" target="_blank" rel="noopener">발표 자료 ↗</a>` : ''}${xs.map(([a, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}<a class="up${p.r2 && (L || r.vFile) ? '' : ' go'}" href="#" data-up="${esc(keyOf(p))}">${p.r2 && (L || r.vFile) ? '고치기' : '올리기'}</a></div></div></article>`;
@@ -390,12 +390,12 @@ function render() {
   $('#sum').innerHTML = `<div><small>영상 올림</small><b>${all.sub}<i>/ ${all.n}명</i></b></div><div class="pb"><u style="width:${all.n ? all.sub / all.n * 100 : 0}%"></u></div><div class="chips"><span>링크 <b>${st('have') - gdN}</b></span><span>파일 <b>${gdN + st('file')}</b></span><span>아직 <b>${all.n - all.sub}</b></span></div>`;
   $('#tabs').innerHTML = TABS.map(([k, lab]) => { let sm = ''; if (HQS.includes(k)) { const c = cnt(P.filter(p => p.hq === k)); sm = `${c.sub} / ${c.n}`; } else if (k === '전체') sm = `${all.sub} / ${all.n}`; else sm = '오전 · 오후'; return `<button type="button" role="tab" aria-selected="${k === TAB}" data-k="${k}">${esc(lab)}<small>${sm}</small></button>`; }).join('');
   let h = '';
-  if (TAB === '전체') h = HQS.map(hq => { const c = cnt(P.filter(p => p.hq === hq)); return c.n ? `<h2 class="hq">${hq}<small>${c.n}명 중 ${c.sub}명 올림</small></h2>` + byHq(hq) : ''; }).join('');
-  else if (HQS.includes(TAB)) h = byHq(TAB);
+  if (DATA.vp && (TAB === '전체' || TAB === '본부')) h += `<section class="grp vpg"><h3>발제<small>강경원 부사장 · 10:10</small></h3><div class="grid">${card(DATA.vp)}</div></section>`;
+  if (TAB === '전체') h += HQS.map(hq => { const c = cnt(P.filter(p => p.hq === hq)); return c.n ? `<h2 class="hq">${hq}<small>${c.n}명 중 ${c.sub}명 올림</small></h2>` + byHq(hq) : ''; }).join('');
+  else if (HQS.includes(TAB)) h += byHq(TAB);
   else {
     const am = MORNING.map(([n]) => P.find(p => p.name === n)).filter(Boolean);
-    const vp = `<article class="card s-vp"><div class="th ph vp">발제</div><div class="cb"><div class="nm"><b>강경원</b><span>부사장</span><em class="am">오전 발표</em></div><p class="tt">10:10 발제</p><div class="meta"><span class="tr">발제</span></div></div></article>`;
-    h += `<section class="grp"><h3>오전 발표<small>10:10 강경원 부사장 발제로 시작합니다</small></h3><div class="grid">${vp}${am.map(card).join('')}</div></section>`;
+    h += `<section class="grp"><h3>오전 발표<small>10:10 강경원 부사장 발제로 시작합니다</small></h3><div class="grid">${DATA.vp ? card(DATA.vp) : ''}${am.map(card).join('')}</div></section>`;
     const pm = P.filter(p => !AM[p.name]);
     PARTS.forEach(([t, lab]) => { const L = pm.filter(p => tracksOf(p).includes(t)).sort((a, b) => HQS.indexOf(a.hq) - HQS.indexOf(b.hq) || brI(a) - brI(b) || order(a, b)); const multi = L.filter(p => tracksOf(p).length > 1).length; h += grp(`${lab} · ${t}`, L, `한 사람 5분 · 영상 1분과 슬라이드 1~2장${multi ? ` · 이 중 ${multi}명은 다른 분야도 골랐습니다` : ''}`); });
     const un = pm.filter(p => !tracksOf(p).length); if (un.length) h += grp('분야 미정', un);
@@ -404,7 +404,7 @@ function render() {
   $('#list').innerHTML = h;
 }
 async function load(flashKey) {
-  try { const j = await post({ action: 'board' }); if (!j.ok) throw new Error(j.error); j.people = (j.people || []).filter(p => !HIDE.includes(p.name)); DATA = j; render(); if (flashKey) { const c = $(`.card[data-k="${CSS.escape(flashKey)}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2500); } } return true; }
+  try { const j = await post({ action: 'board' }); if (!j.ok) throw new Error(j.error); j.people = (j.people || []).filter(p => !HIDE.includes(p.name)); j.vp = j.people.find(p => p.name === VP) || null; j.people = j.people.filter(p => p.name !== VP); DATA = j; render(); if (flashKey) { const c = $(`.card[data-k="${CSS.escape(flashKey)}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2500); } } return true; }
   catch (x) { if (!DATA) $('#list').innerHTML = `<p class="loading">${esc(netmsg(x))} <button type="button" class="btn ghost" onclick="load()" style="height:40px;font-size:14px">다시 불러오기</button></p>`; return false; } }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; TAB = b.dataset.k; history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(TAB)); render(); });
 $('#refresh').onclick = () => load();
@@ -433,7 +433,7 @@ const sync = () => { const h = val('how'); $('#linkBox').hidden = h !== 'link'; 
 const resetFile = () => { U.file = null; U.link = ''; U.prev = ''; $('#f-file').value = ''; $('#fileInfo').textContent = ''; $('#prog').hidden = true; $('#prog i').style.width = '0'; const m = $('#fileMsg'); m.className = 'hint'; m.textContent = '휴대폰 영상도 그대로 올리면 됩니다. 600MB까지 올릴 수 있고, 올린 뒤 재생 준비에 몇 분 걸릴 수 있습니다.'; };
 const clearForm = () => { $('#f-title').value = ''; setRadio('how', ''); setChecks('track', []); setChecks('extra', []); $('#f-vLink').value = ''; $('#f-extraLink').value = ''; $('#f-note').value = ''; $('#f-help').checked = false; $('#extraBox').open = false; if (!D.busy) resetDoc(); if (!M.busy) { M.items = []; renderM(); $('#moreBox').open = false; mmsg('보드에서 대표 영상과 함께 넘겨 볼 수 있어요.'); } $('#ferr').textContent = ''; editing = false; $('#saveBtn').textContent = '올리기'; if (!U.busy) resetFile(); sync(); };
 const fillHq = (v1, v2) => { const hq = $('#f-hq'), br = $('#f-branch'); hq.innerHTML = '<option value="">선택</option>' + HQS.map(h => `<option ${h === v1 ? 'selected' : ''}>${h}</option>`).join(''); const fb = () => br.innerHTML = '<option value="">선택</option>' + (BR[hq.value] || []).map(b => `<option ${b === v2 ? 'selected' : ''}>${b}</option>`).join(''); hq.onchange = () => { v2 = ''; fb(); fillNames(); }; br.onchange = fillNames; fb(); fillNames(); };
-const fillNames = () => { const hq = $('#f-hq').value, br = $('#f-branch').value; const ps = ((DATA && DATA.people) || []).filter(p => p.hq === hq && p.branch === br).map(p => p.name).sort((a, b) => a.localeCompare(b, 'ko')); $('#f-pick').innerHTML = '<option value="">' + (br ? '선택' : '지사를 먼저 골라 주세요') + '</option>' + ps.map(n => `<option>${esc(n)}</option>`).join('') + (br ? '<option value="__new">명단에 없어요 (직접 적기)</option>' : ''); $('#f-name').hidden = true; $('#f-name').value = ''; if (who) { who = null; loadedKey = ''; clearForm(); msg(''); } };
+const fillNames = () => { const hq = $('#f-hq').value, br = $('#f-branch').value; const ps = ((DATA && DATA.people.concat(DATA.vp ? [DATA.vp] : [])) || []).filter(p => p.hq === hq && p.branch === br).map(p => p.name).sort((a, b) => a.localeCompare(b, 'ko')); $('#f-pick').innerHTML = '<option value="">' + (br ? '선택' : '지사를 먼저 골라 주세요') + '</option>' + ps.map(n => `<option>${esc(n)}</option>`).join('') + (br ? '<option value="__new">명단에 없어요 (직접 적기)</option>' : ''); $('#f-name').hidden = true; $('#f-name').value = ''; if (who) { who = null; loadedKey = ''; clearForm(); msg(''); } };
 $('#f-pick').onchange = () => { const v = $('#f-pick').value; $('#f-name').hidden = v !== '__new'; if (v === '__new') { setWho(null); $('#f-name').focus(); return; } setWho(v ? { name: v, hq: $('#f-hq').value, branch: $('#f-branch').value } : null); };
 $('#f-name').addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { const n = $('#f-name').value.trim(); setWho(n ? { name: n, hq: $('#f-hq').value, branch: $('#f-branch').value } : null); }, 600); });
 const setWho = w => { const k = w ? keyOf(w) : ''; if (k !== loadedKey) clearForm(); who = w; if (!w) { loadedKey = ''; msg(''); return; } identify(); };
@@ -525,7 +525,7 @@ const openUp = w => { if (!up.showModal) { alert('이 브라우저에서는 올�
   if (w) { fixWho(w); identify(); } else { let me = null; try { me = JSON.parse(localStorage.getItem('bai_sv2_me') || localStorage.getItem('bai_sv_me') || 'null'); } catch (e) {} if (me && me.name && me.branch && me.hq) { fixWho({ name: me.name, hq: me.hq, branch: me.branch }); identify(); } else { $('#fixedBox').hidden = true; $('#pickBox').hidden = false; fillHq(); msg('내 총국, 지사, 이름을 골라 주세요.'); } }
   up.showModal(); $('.ub').scrollTop = 0; };
 $('#upOpen').onclick = () => openUp(null);
-document.addEventListener('click', e => { const a = e.target.closest('a[data-up]'); if (!a) return; e.preventDefault(); const p = DATA && DATA.people.find(x => keyOf(x) === a.dataset.up); if (p) openUp({ name: p.name, hq: p.hq, branch: p.branch }); });
+document.addEventListener('click', e => { const a = e.target.closest('a[data-up]'); if (!a) return; e.preventDefault(); const p = DATA && DATA.people.concat(DATA.vp ? [DATA.vp] : []).find(x => keyOf(x) === a.dataset.up); if (p) openUp({ name: p.name, hq: p.hq, branch: p.branch }); });
 const closeUp = () => { if ((U.busy || M.busy || D.busy) && !confirm('파일을 올리는 중입니다. 닫으면 올리기가 멈춥니다. 닫을까요?')) return; up.close(); };
 $('#upx').onclick = closeUp; up.addEventListener('cancel', e => { if (U.busy || M.busy || D.busy) { e.preventDefault(); closeUp(); } });
 (async () => { const h = decodeURIComponent(location.hash.slice(1)); if (TABS.some(([k]) => k === h)) TAB = h; const q = new URLSearchParams(location.search);
