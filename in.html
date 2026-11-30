@@ -236,15 +236,16 @@ $('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('
 $('edit').onclick=function(){fill();show(1)};
 
 function post(o,tries){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()}).catch(function(err){if(tries>0)return new Promise(function(res){setTimeout(res,1200)}).then(function(){return post(o,tries-1)});throw err})}
+function enter(o,n,btn){return post(o,2).then(function(r){if(r&&!r.ok&&n>0&&/잠금|몰려|많습니다|Lock|timeout/i.test(r.error||'')){btn.textContent='입장이 몰려 잠시 기다리는 중';return new Promise(function(res){setTimeout(res,1500+Math.random()*2500)}).then(function(){return enter(o,n-1,btn)})}return r})}
 var busy=false;
 $('send').onclick=function(){if(busy)return;var d=st.data;d.word=$('f-word').value.trim();
   if(!d.name||!d.org){show(1);return}if(!d.q1){show(2);return}if(!d.q2){show(3);return}
   if($('f-hp').value){return}
   busy=true;var btn=this;btn.classList.add('busy');btn.textContent='확인하는 중';$('e4').textContent='';keep();
-  post({action:'inEnter',data:{name:d.name,org:d.org,dept:d.dept,q1:d.q1,q2:d.q2,word:d.word,token:st.token,ua:navigator.userAgent.slice(0,150)}},2).then(function(r){
+  enter({action:'inEnter',data:{name:d.name,org:d.org,dept:d.dept,q1:d.q1,q2:d.q2,word:d.word,token:st.token,ua:navigator.userAgent.slice(0,150)}},4,btn).then(function(r){
     if(!r||!r.ok)throw new Error(r&&r.error||'잠시 후 다시 해 주세요.');
     st.no=r.no;st.same=r.same||0;st.total=r.total||0;keep();done();
-  }).catch(function(err){var m=String(err&&err.message||'');$('e4').textContent=(/[가-힣]/.test(m)?m:'연결이 고르지 않습니다. 다시 눌러 주세요.')+' 계속 안 되면 안내 데스크에 말씀해 주세요.'})
+  }).catch(function(err){var m=String(err&&err.message||'');$('e4').textContent=(/잠금|Lock/i.test(m)?'입장이 몰려 있습니다. 다시 눌러 주세요.':/[가-힣]/.test(m)?m:'연결이 고르지 않습니다. 다시 눌러 주세요.')+' 계속 안 되면 안내 데스크에 말씀해 주세요.'})
   .then(function(){busy=false;btn.classList.remove('busy');btn.textContent='행운 번호 받기'})};
 
 fill();
