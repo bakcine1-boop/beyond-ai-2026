@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>행사장 화면 · 광역본부 AI 지식·활용 페스티벌</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{--b:#0053a1;--y:#fbb315;--l:#d5e3f3;--u:min(1vw,1.778vh)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--b)}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--u)*3.2) calc(var(--u)*4.4) calc(var(--u)*3)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:calc(var(--u)*1.5);border-bottom:calc(var(--u)*.16) solid #fff}
+.top img{height:calc(var(--u)*2.8);display:block}
+.top span{font-size:calc(var(--u)*1.55);font-weight:700;letter-spacing:-.01em}
+.view{flex:1;display:none;min-height:0}.view.on{display:flex}
+/* 현황 */
+#live{flex-direction:column}
+.cols{flex:1;display:grid;grid-template-columns:36fr 64fr;gap:calc(var(--u)*6);align-items:center;min-height:0}
+.lb{font-size:calc(var(--u)*1.75);font-weight:700;color:var(--l);letter-spacing:-.01em}
+.n{font-weight:900;color:var(--y);font-size:calc(var(--u)*17.5);line-height:.9;letter-spacing:-.045em;margin:calc(var(--u)*.6) 0 0 calc(var(--u)*-.5);white-space:nowrap}
+.n small{font-size:calc(var(--u)*4);color:#fff;font-weight:800;letter-spacing:-.02em;margin-left:calc(var(--u)*.6)}
+.orgs{font-size:calc(var(--u)*1.65);font-weight:600;color:var(--l);margin-top:calc(var(--u)*1.6);letter-spacing:-.01em}
+.orgs b{color:#fff;font-weight:800;margin:0 calc(var(--u)*.9) 0 calc(var(--u)*.3)}
+.join{display:flex;align-items:center;gap:calc(var(--u)*1.5);margin-top:calc(var(--u)*3.4)}
+.join .q{background:#fff;padding:calc(var(--u)*.7);width:calc(var(--u)*9.4);height:calc(var(--u)*9.4);flex:none}.join .q svg{width:100%;height:100%;display:block}
+.join p{font-size:calc(var(--u)*1.6);font-weight:700;line-height:1.45;letter-spacing:-.02em}.join p b{color:var(--y);font-weight:800}
+.rows{margin-top:calc(var(--u)*.8)}
+.row{position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:calc(var(--u)*1.35) 0 calc(var(--u)*1.25);border-bottom:calc(var(--u)*.12) solid rgba(255,255,255,.4)}
+.row b{position:relative;z-index:1;font-size:calc(var(--u)*4.7);font-weight:900;letter-spacing:-.045em;line-height:1.1}
+.row em{position:relative;z-index:1;font-style:normal;font-size:calc(var(--u)*3.3);font-weight:800;letter-spacing:-.02em}
+.row em small{font-size:.55em;font-weight:700;margin-left:.08em}
+.row i{position:absolute;left:calc(var(--u)*-.5);top:50%;height:calc(var(--u)*.78);margin-top:calc(var(--u)*-.2);background:var(--y);width:0;max-width:calc(100% - var(--u)*9);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.word{display:flex;align-items:baseline;gap:calc(var(--u)*2);padding-top:calc(var(--u)*1.7);border-top:calc(var(--u)*.16) solid #fff;min-height:calc(var(--u)*7)}
+.word .lb{flex:none}
+.word p{font-size:calc(var(--u)*3.2);font-weight:800;letter-spacing:-.035em;line-height:1.2;transition:opacity .6s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word p small{font-size:.5em;font-weight:600;color:var(--l);margin-left:calc(var(--u)*1.2);letter-spacing:-.01em}
+.word p.off{opacity:0}
+/* 추첨 */
+#draw{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#draw .lb{font-size:calc(var(--u)*2.5);font-weight:800;color:#fff}
+.dg{display:flex;gap:calc(var(--u)*1.5);margin:calc(var(--u)*2.2) 0 calc(var(--u)*2.6)}
+.dg span{width:calc(var(--u)*14.5);height:calc(var(--u)*19.5);background:#fff;color:var(--b);font-size:calc(var(--u)*16.5);font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;line-height:1}
+.dg span.hit{color:#111}
+.who{font-size:calc(var(--u)*4.4);font-weight:900;letter-spacing:-.04em;min-height:calc(var(--u)*5.6);opacity:0;transition:opacity .7s}
+.who.on{opacity:1}
+.who small{font-size:.52em;font-weight:600;color:var(--l);margin-left:calc(var(--u)*1.3);letter-spacing:-.01em}
+.hist{font-size:calc(var(--u)*1.55);font-weight:600;color:var(--l);margin-top:calc(var(--u)*2.4);min-height:calc(var(--u)*2.2);max-width:90%}
+.hist b{color:#fff;font-weight:800}
+.msg{font-size:calc(var(--u)*1.7);font-weight:700;color:var(--y);margin-top:calc(var(--u)*1.2);min-height:calc(var(--u)*2.4)}
+/* 조작 */
+.ctrl{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;opacity:0;transition:opacity .3s;z-index:9}
+.ctrl.on{opacity:1}
+.ctrl button{font:inherit;font-size:14px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.5);padding:9px 13px;border-radius:5px;cursor:pointer}
+.ctrl button.go{background:var(--y);color:#111;border-color:var(--y)}
+.dot{position:fixed;left:14px;bottom:12px;font-size:12px;color:rgba(255,255,255,.6);opacity:0}.dot.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.row i,.word p,.who{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="cts-ci-w.png" alt="CTS기독교TV"><span>광역본부 AI 지식·활용 페스티벌</span></div>
+
+  <section class="view on" id="live">
+    <div class="cols">
+      <div>
+        <p class="lb">지금 이 자리에</p>
+        <p class="n"><span id="tot">0</span><small>명</small></p>
+        <p class="orgs" id="orgs"></p>
+        <div class="join"><div class="q" id="qr"></div><p>입구 QR을 찍고<br><b>행운 번호</b>를 받으세요</p></div>
+      </div>
+      <div>
+        <p class="lb">요즘 우리 일을 가장 막는 한 가지</p>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div>
+    <div class="word"><span class="lb">AI에게 가장 먼저 맡기고 싶은 일</span><p id="word" class="off"></p></div>
+  </section>
+
+  <section class="view" id="draw">
+    <p class="lb">행운 번호</p>
+    <div class="dg" id="dg"><span>·</span><span>·</span><span>·</span></div>
+    <p class="who" id="who"></p>
+    <p class="msg" id="msg"></p>
+    <p class="hist" id="hist"></p>
+  </section>
+</div>
+<div class="ctrl" id="ctrl"><button data-a="live">현황 (1)</button><button data-a="draw">추첨 (2)</button><button class="go" data-a="go">뽑기 (스페이스)</button><button data-a="full">전체 화면 (F)</button></div>
+<div class="dot" id="dot">연결 확인 중</div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbxep8xjp6peJdDB0nEn_WpOF1vp-j4pCBCJfNOzbs3nmif9-w5n-CzkL-mSUVW_TRKJ/exec';
+var $=function(id){return document.getElementById(id)},Q=new URLSearchParams(location.search),DEMO=Q.get('demo')==='1';
+var K='';try{if(Q.get('k')){localStorage.setItem('bai_in_admin',Q.get('k'));Q.delete('k');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q:'')+location.hash)}K=localStorage.getItem('bai_in_admin')||''}catch(e){}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){n=String(n);while(n.length<3)n='0'+n;return n}
+var L=['사람이 없어서','시간이 없어서','장비가 없어서','해 본 적이 없어서'];
+$('rows').innerHTML=L.map(function(t){return '<div class="row"><i></i><b>'+t+'</b><em>0<small>%</small></em></div>'}).join('');
+(function(){var g=qrcode(0,'M');g.addData('https://beyond.churchhistory.kr/in.html?from=led');g.make();$('qr').innerHTML=g.createSvgTag({scalable:true,margin:0})})();
+
+/* 현황 */
+var words=[],wi=0,shown=-1,wstart=false;
+function draw(s){
+  if(shown!==s.total){$('tot').textContent=s.total;shown=s.total}
+  var o=s.org||{},parts=[];['본사','광역본부','자회사','그 밖'].forEach(function(k){if(o[k])parts.push(k+'<b>'+o[k]+'</b>')});$('orgs').innerHTML=parts.join('');
+  var a=(s.q2&&s.q2.all)||[0,0,0,0],sum=a.reduce(function(x,y){return x+y},0),rows=$('rows').children;
+  for(var i=0;i<rows.length;i++){var p=sum?Math.round(a[i]/sum*100):0;rows[i].querySelector('i').style.width=(sum?a[i]/sum*100:0)+'%';rows[i].querySelector('em').innerHTML=p+'<small>%</small>'}
+  words=s.words||[];if(!words.length){$('word').classList.add('off');wstart=false}else if(!wstart){wstart=true;nextWord()}
+}
+function nextWord(){if(!words.length)return;var el=$('word');el.classList.add('off');setTimeout(function(){if(!words.length)return;wi=wi%words.length;var w=words[wi++];el.innerHTML='“'+esc(w.w)+'”<small>'+esc(w.o)+'</small>';el.classList.remove('off')},650)}
+function demoStats(){var t=Math.min(138,24+Math.floor((Date.now()-T0)/1500));var f=[.18,.41,.14,.27];return{ok:true,total:t,org:{'본사':Math.round(t*.42),'광역본부':Math.round(t*.33),'자회사':Math.round(t*.2),'그 밖':Math.max(0,t-Math.round(t*.42)-Math.round(t*.33)-Math.round(t*.2))},q2:{all:f.map(function(x){return Math.round(x*t)})},words:[{w:'회의록 정리',o:'본사'},{w:'주일 예배 영상 자막 넣기',o:'광역본부'},{w:'후원자 감사 편지 초안',o:'본사'},{w:'보도자료 다듬기',o:'자회사'}]}}
+var T0=Date.now(),fail=0;
+function poll(){if(DEMO){draw(demoStats());return}
+  post({action:'inStats'}).then(function(s){if(s&&s.ok){fail=0;$('dot').classList.remove('on');draw(s)}}).catch(function(){if(++fail>=3)$('dot').classList.add('on')})}
+poll();setInterval(function(){if(view==='live')poll()},DEMO?1500:5000);setInterval(function(){if(view==='live')nextWord()},6500);
+
+/* 추첨 */
+var view='live',rolling=false,winners=[];
+function go(v){view=v;$('live').classList.toggle('on',v==='live');$('draw').classList.toggle('on',v==='draw');if(v==='live')poll();if(v==='draw'&&!K&&!DEMO)$('msg').textContent='운영용 주소로 열어야 뽑을 수 있습니다.'}
+function hist(){$('hist').innerHTML=winners.length?'지금까지 '+winners.map(function(w){return '<b>'+pad(w.no)+'</b> '+esc(w.name)}).join(' · '):''}
+function roll(){
+  if(rolling||view!=='draw')return;if(!K&&!DEMO){$('msg').textContent='운영용 주소로 열어야 뽑을 수 있습니다.';return}
+  rolling=true;$('msg').textContent='';$('who').classList.remove('on');
+  var sp=$('dg').children,i,res=null,err='',t0=Date.now(),settled=0;
+  for(i=0;i<3;i++)sp[i].classList.remove('hit');
+  var req=DEMO?new Promise(function(r){setTimeout(function(){var n=1+Math.floor(Math.random()*138);r({ok:true,winner:{no:n,name:['김하늘','이서준','박지우','최은호'][n%4],org:['본사','광역본부','자회사'][n%3],dept:['편성국','전북방송','기술국'][n%3]},left:100})},500)}):post({action:'inDraw',admin:K});
+  req.then(function(r){if(r&&r.ok)res=r;else err=(r&&r.error)||'다시 눌러 주세요.'}).catch(function(){err='연결이 고르지 않습니다. 다시 눌러 주세요.'});
+  var tick=setInterval(function(){
+    var el=Date.now()-t0;
+    for(var j=settled;j<3;j++)sp[j].textContent=Math.floor(Math.random()*10);
+    if(err){clearInterval(tick);for(var j2=0;j2<3;j2++)sp[j2].textContent='·';$('msg').textContent=err;rolling=false;return}
+    if(res&&el>2400+settled*650){var d=pad(res.winner.no).slice(-3);sp[settled].textContent=d[settled];sp[settled].classList.add('hit');settled++;
+      if(settled===3){clearInterval(tick);var w=res.winner;setTimeout(function(){$('who').innerHTML=esc(w.name)+'<small>'+esc([w.org,w.dept].filter(Boolean).join(' · '))+'</small>';$('who').classList.add('on');winners.push(w);hist();rolling=false},550)}}
+  },70);
+}
+function full(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()}
+$('ctrl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');if(a==='live'||a==='draw')go(a);if(a==='go'){if(view!=='draw')go('draw');else roll()}if(a==='full')full();b.blur()};
+document.addEventListener('keydown',function(e){if(e.key==='1')go('live');else if(e.key==='2')go('draw');else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')full();else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(view==='draw')roll()}});
+var ht=0;document.addEventListener('mousemove',function(){$('ctrl').classList.add('on');clearTimeout(ht);ht=setTimeout(function(){$('ctrl').classList.remove('on')},2500)});
+if(location.hash==='#draw')go('draw');
+if(K&&!DEMO)post({action:'inList',admin:K}).then(function(r){if(r&&r.ok){winners=r.rows.filter(function(x){return x.win}).sort(function(a,b){return a.win<b.win?-1:1});hist()}}).catch(function(){});
+window.__stage={go:go,roll:roll};
+})();
+</script>
+</body>
+</html>

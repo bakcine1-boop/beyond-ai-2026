@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0053a1">
+<title>입장 · 광역본부 AI 지식·활용 페스티벌</title>
+<meta property="og:title" content="12월 7일 입장 확인">
+<meta property="og:description" content="AI, 업무의 한계를 넘다. 입장 확인하고 행운 번호를 받으세요.">
+<meta property="og:image" content="https://beyond.churchhistory.kr/og-1125.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--b:#0053a1;--y:#fbb315;--ink:#111;--sub:#4a4e57;--line:#d5dae2;--soft:#f3f6fa}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
+.sc{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+.sc.on{display:flex}
+html.anim .sc.on>*{animation:up .42s cubic-bezier(.2,.7,.2,1) both}
+html.anim .sc.on>*:nth-child(2){animation-delay:.05s}html.anim .sc.on>*:nth-child(3){animation-delay:.1s}html.anim .sc.on>*:nth-child(4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.anim .sc.on>*{animation:none}.opt.q2 i{transition:none!important}}
+
+/* 표지 · 완료 (파랑) */
+.blue{background:var(--b);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top img{height:26px;display:block}
+.top span{font-size:14px;font-weight:600;letter-spacing:-.01em;opacity:.92;white-space:nowrap}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0 20px}
+.hero em{font-style:normal;display:block;font-weight:900;color:var(--y);font-size:clamp(96px,31vw,150px);line-height:.88;letter-spacing:-.04em;margin-left:-4px}
+.hero h1{font-size:clamp(38px,11.4vw,56px);font-weight:900;letter-spacing:-.05em;line-height:1.12;margin-top:14px}
+.hero h1 i{font-style:normal;color:var(--y)}
+.lead{font-size:18px;line-height:1.55;font-weight:500;letter-spacing:-.02em}
+.lead b{font-weight:800}
+.cta{display:block;width:100%;min-height:60px;margin-top:20px;background:var(--y);color:#111;font-size:19px;font-weight:800;letter-spacing:-.02em;border-radius:6px}
+.cta:active{transform:translateY(1px)}
+.fine{font-size:13.5px;line-height:1.5;opacity:.82;margin-top:14px;letter-spacing:-.01em}
+
+/* 질문 화면 */
+.bar{display:flex;gap:6px;margin-bottom:26px}
+.bar i{flex:1;height:4px;background:var(--line)}.bar i.f{background:var(--b)}
+.back{align-self:flex-start;font-size:15px;font-weight:600;color:var(--sub);padding:10px 12px 10px 0;margin:-10px 0 6px;min-height:44px}
+.k{font-size:15px;font-weight:800;color:var(--b);letter-spacing:-.01em}
+h2{font-size:clamp(27px,7.6vw,34px);font-weight:900;letter-spacing:-.045em;line-height:1.22;margin:8px 0 8px}
+.hint{font-size:16px;line-height:1.5;color:var(--sub);letter-spacing:-.02em}
+.body{margin-top:24px;flex:1;display:flex;flex-direction:column}
+label.f{display:block;font-size:15px;font-weight:700;margin:18px 0 8px;letter-spacing:-.01em}
+label.f:first-child{margin-top:0}
+label.f small{font-weight:500;color:var(--sub);margin-left:6px;font-size:14px}
+input[type=text]{width:100%;height:58px;border:2px solid var(--line);border-radius:6px;padding:0 16px;font-size:19px;font-weight:600;letter-spacing:-.01em;background:#fff;outline:0;-webkit-appearance:none}
+input[type=text]:focus{border-color:var(--b)}
+input::placeholder{color:#9aa1ad;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;border:2px solid var(--line);border-radius:6px;padding:12px 18px;font-size:19px;font-weight:700;letter-spacing:-.02em;text-align:left;background:#fff;transition:border-color .15s,background .15s,color .15s}
+.opt+.opt{margin-top:10px}.grid2 .opt+.opt{margin-top:0}
+.grid2 .opt{justify-content:center;text-align:center;min-height:58px}
+.opt small{font-size:14.5px;font-weight:500;color:var(--sub);margin-left:10px;text-align:right}
+.opt.sel{border-color:var(--b);background:var(--b);color:#fff}.opt.sel small{color:#d5e3f3}
+/* 포스터의 네 줄 */
+.opt.q2{border:0;border-bottom:2px solid var(--line);border-radius:0;padding:16px 2px;min-height:70px;font-size:clamp(27px,7.8vw,34px);font-weight:900;letter-spacing:-.045em;color:#5d6068;background:none;justify-content:flex-start}
+.opt.q2+.opt.q2{margin-top:0}
+.opt.q2 span{position:relative;display:inline-block}
+.opt.q2 i{position:absolute;left:-4px;right:-4px;top:50%;height:.2em;margin-top:-.06em;background:var(--y);transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.opt.q2.sel{color:#111;background:none;border-color:#111}.opt.q2.sel i{transform:scaleX(1)}
+.q2note{font-size:16px;font-weight:700;color:var(--b);margin-top:18px;min-height:24px;opacity:0;transition:opacity .35s;letter-spacing:-.02em}
+.q2note.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:6px;font-size:15.5px;font-weight:600;color:var(--sub);background:#fff}
+.chips button:active{border-color:var(--b);color:var(--b)}
+.count{font-size:13.5px;color:var(--sub);text-align:right;margin-top:6px}
+.note{font-size:14px;line-height:1.55;color:var(--sub);margin-top:14px;letter-spacing:-.01em}
+.foot{margin-top:auto;padding-top:22px}
+.next{display:block;width:100%;min-height:60px;background:var(--b);color:#fff;font-size:19px;font-weight:800;letter-spacing:-.02em;border-radius:6px}
+.next[disabled]{background:#c3c9d3;color:#fff}
+.next.busy{opacity:.75}
+.err{font-size:15px;font-weight:700;color:#b3261e;margin-bottom:12px;min-height:0;line-height:1.45}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* 완료 */
+.okline{font-size:17px;font-weight:700;margin-top:26px;letter-spacing:-.02em}
+.okline b{color:var(--y)}
+.ticket{background:#fff;color:#111;margin-top:14px;border-radius:6px;overflow:hidden}
+.ticket .t1{padding:22px 22px 18px}
+.ticket .lb{font-size:15px;font-weight:800;color:var(--b)}
+.ticket .no{font-size:clamp(92px,30vw,132px);font-weight:900;letter-spacing:-.03em;line-height:.95;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.ticket .who{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.ticket .who span{font-weight:500;color:var(--sub);margin-left:8px;font-size:16px}
+.ticket .t2{border-top:2px dashed #c3c9d3;padding:16px 22px 20px;font-size:16px;line-height:1.55;letter-spacing:-.02em}
+.ticket .t2 b{font-weight:800}
+.ticket .t2 mark{background:linear-gradient(transparent 62%,var(--y) 62%,var(--y) 94%,transparent 94%);color:inherit;font-weight:800;padding:0 2px}
+.after{font-size:16px;line-height:1.55;margin-top:18px;letter-spacing:-.02em;opacity:.95}
+.today{margin-top:22px;border-top:1.5px solid rgba(255,255,255,.4)}.today div{display:flex;gap:16px;padding:13px 0;border-bottom:1.5px solid rgba(255,255,255,.4);align-items:baseline}.today dt{font-size:17px;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums;min-width:52px}.today dd{font-size:17px;font-weight:700;letter-spacing:-.02em}.today small{display:block;font-size:14px;font-weight:500;opacity:.85;margin-top:3px}
+.links{display:flex;gap:10px;margin-top:auto;padding-top:22px}
+.links a,.links button{flex:1;min-height:54px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.65);border-radius:6px;color:#fff;font-size:16.5px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- 표지 -->
+<section class="sc blue" id="s0">
+  <div class="top"><img src="cts-ci-w.png" alt="CTS기독교TV"><span>12. 7. 월 · 11층 컨벤션홀</span></div>
+  <div class="hero"><em>AI,</em><h1>업무의 한계를<br>넘다<i>.</i></h1></div>
+  <div>
+    <p class="lead"><b>어서 오세요.</b><br>짧은 질문 세 개에 답하고 행운 번호를 받으세요.</p>
+    <button class="cta" id="start" type="button">입장하기</button>
+    <p class="fine">적어 주신 내용은 행사 운영과 행사장 화면에만 씁니다.</p>
+  </div>
+</section>
+
+<!-- 1 이름·소속 -->
+<section class="sc" id="s1">
+  <div class="bar"><i class="f"></i><i></i><i></i><i></i></div>
+  <p class="k">입장 확인</p>
+  <h2>이름과 소속을<br>알려 주세요</h2>
+  <div class="body">
+    <label class="f" for="f-name">이름</label>
+    <input type="text" id="f-name" maxlength="20" autocomplete="name" enterkeyhint="next" placeholder="홍길동">
+    <label class="f">소속</label>
+    <div class="grid2" id="orgs">
+      <button class="opt" type="button" data-v="본사">본사</button>
+      <button class="opt" type="button" data-v="광역본부">광역본부</button>
+      <button class="opt" type="button" data-v="자회사">자회사</button>
+      <button class="opt" type="button" data-v="그 밖">그 밖</button>
+    </div>
+    <label class="f" for="f-dept">부서·지사<small>선택</small></label>
+    <input type="text" id="f-dept" maxlength="30" enterkeyhint="done" placeholder="예: 콘텐츠지원국, 전북방송">
+    <input class="hp" type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="foot"><p class="err" id="e1"></p><button class="next" id="n1" type="button">다음</button></div>
+  </div>
+</section>
+
+<!-- 2 AI 사용 -->
+<section class="sc" id="s2">
+  <div class="bar"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+  <button class="back" type="button" data-to="1">‹ 이전</button>
+  <p class="k">질문 1</p>
+  <h2>요즘 AI를<br>얼마나 쓰시나요?</h2>
+  <div class="body" id="q1">
+    <button class="opt" type="button" data-v="거의 매일">거의 매일<small>일할 때 늘 켜 둬요</small></button>
+    <button class="opt" type="button" data-v="주 1~2회">주 1~2회<small>필요할 때 찾아요</small></button>
+    <button class="opt" type="button" data-v="가끔">가끔<small>써 보긴 했어요</small></button>
+    <button class="opt" type="button" data-v="아직">아직<small>오늘이 시작이에요</small></button>
+  </div>
+</section>
+
+<!-- 3 포스터의 네 줄 -->
+<section class="sc" id="s3">
+  <div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+  <button class="back" type="button" data-to="2">‹ 이전</button>
+  <p class="k">질문 2</p>
+  <h2>요즘 내 일을<br>가장 막는 한 가지는?</h2>
+  <div class="body" id="q2">
+    <button class="opt q2" type="button" data-v="사람이 없어서"><span>사람이 없어서<i></i></span></button>
+    <button class="opt q2" type="button" data-v="시간이 없어서"><span>시간이 없어서<i></i></span></button>
+    <button class="opt q2" type="button" data-v="장비가 없어서"><span>장비가 없어서<i></i></span></button>
+    <button class="opt q2" type="button" data-v="해 본 적이 없어서"><span>해 본 적이 없어서<i></i></span></button>
+    <p class="q2note" id="q2note">오늘, 그 한계를 넘은 이야기를 듣습니다.</p>
+  </div>
+</section>
+
+<!-- 4 한마디 -->
+<section class="sc" id="s4">
+  <div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+  <button class="back" type="button" data-to="3">‹ 이전</button>
+  <p class="k">질문 3 · 선택</p>
+  <h2>AI에게 가장 먼저<br>맡기고 싶은 일은?</h2>
+  <p class="hint">한 줄이면 됩니다. 비워 두셔도 괜찮아요.</p>
+  <div class="body">
+    <input type="text" id="f-word" maxlength="40" enterkeyhint="done" placeholder="예: 회의록 정리">
+    <p class="count"><span id="wc">0</span> / 40</p>
+    <div class="chips" id="chips">
+      <button type="button">회의록 정리</button><button type="button">자막 넣기</button><button type="button">보고서 초안</button><button type="button">영상 편집</button><button type="button">자료 찾기</button>
+    </div>
+    <p class="note">확인을 거쳐 행사장 화면에 소속과 함께 보일 수 있습니다. 이름은 나오지 않습니다.</p>
+    <div class="foot"><p class="err" id="e4"></p><button class="next" id="send" type="button">행운 번호 받기</button></div>
+  </div>
+</section>
+
+<!-- 완료 -->
+<section class="sc blue" id="s5">
+  <div class="top"><img src="cts-ci-w.png" alt="CTS기독교TV"><span>12. 7. 월 · 11층 컨벤션홀</span></div>
+  <p class="okline"><b id="d-name"></b> 님, 입장이 확인되었습니다.</p>
+  <div class="ticket">
+    <div class="t1"><p class="lb">행운 번호</p><p class="no" id="d-no">000</p><p class="who"><span id="d-who" style="margin:0;color:#111;font-weight:800;font-size:19px"></span><span id="d-org"></span></p></div>
+    <div class="t2" id="d-same"></div>
+  </div>
+  <p class="after">추첨은 행사장 화면에서 합니다.<br>번호가 불리면 이 화면을 보여 주세요.</p>
+  <dl class="today"><div><dt>10:00</dt><dd>발제와 사례 발표</dd></div><div><dt>13:30</dt><dd>직원 발표<small>업무 혁신 · 교회 섬김 · 세상 소통</small></dd></div></dl>
+  <div class="links"><a href="https://beyond.churchhistory.kr/#program">오늘 순서 보기</a><button type="button" id="edit">답 고치기</button></div>
+</section>
+
+</div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbxep8xjp6peJdDB0nEn_WpOF1vp-j4pCBCJfNOzbs3nmif9-w5n-CzkL-mSUVW_TRKJ/exec';
+var KEY='bai_in_1207', $=function(id){return document.getElementById(id)};
+var st={token:'',data:{name:'',org:'',dept:'',q1:'',q2:'',word:''},no:0,same:0,total:0};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.token)st=sv}catch(e){}
+if(!st.token){st.token='t'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8)}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('anim');
+
+function show(n){var all=document.querySelectorAll('.sc');for(var i=0;i<all.length;i++)all[i].classList.toggle('on',all[i].id==='s'+n);window.scrollTo(0,0);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',(n===0||n===5)?'#0053a1':'#ffffff');
+  if(n===1&&!$('f-name').value)setTimeout(function(){try{$('f-name').focus({preventScroll:true})}catch(e){}},350)}
+function pick(box,v){var b=box.querySelectorAll('.opt');for(var i=0;i<b.length;i++)b[i].classList.toggle('sel',b[i].getAttribute('data-v')===v)}
+function fill(){var d=st.data;$('f-name').value=d.name||'';$('f-dept').value=d.dept||'';$('f-word').value=d.word||'';$('wc').textContent=(d.word||'').length;
+  pick($('orgs'),d.org);pick($('q1'),d.q1);pick($('q2'),d.q2);$('q2note').classList.toggle('on',!!d.q2)}
+function pad(n){n=String(n);while(n.length<3)n='0'+n;return n}
+function done(){var d=st.data;$('d-name').textContent=d.name;$('d-no').textContent=pad(st.no);$('d-who').textContent=d.name;$('d-org').textContent=[d.org,d.dept].filter(Boolean).join(' · ');
+  var t='';if(st.total>0&&d.q2){t=st.same>1?'<mark>“'+esc(d.q2)+'”</mark><br>같은 답을 고른 분이 지금까지 <b>'+st.same+'명</b>입니다.':'<mark>“'+esc(d.q2)+'”</mark><br>이 답을 가장 먼저 고르셨습니다.'}
+  $('d-same').innerHTML=t;$('d-same').style.display=t?'':'none';show(5)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+$('start').onclick=function(){show(1)};
+$('orgs').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;st.data.org=b.getAttribute('data-v');pick($('orgs'),st.data.org);$('e1').textContent='';keep()};
+$('f-name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}});
+$('f-dept').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();$('n1').click()}});
+$('n1').onclick=function(){st.data.name=$('f-name').value.trim();st.data.dept=$('f-dept').value.trim();
+  if(!st.data.name){$('e1').textContent='이름을 적어 주세요.';$('f-name').focus();return}
+  if(!st.data.org){$('e1').textContent='소속을 골라 주세요.';return}
+  $('e1').textContent='';keep();show(2)};
+$('q1').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;st.data.q1=b.getAttribute('data-v');pick($('q1'),st.data.q1);keep();setTimeout(function(){show(3)},260)};
+var q2t=0;
+$('q2').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;st.data.q2=b.getAttribute('data-v');pick($('q2'),st.data.q2);$('q2note').classList.add('on');keep();clearTimeout(q2t);q2t=setTimeout(function(){show(4)},1250)};
+var backs=document.querySelectorAll('.back');for(var i=0;i<backs.length;i++)backs[i].onclick=function(){clearTimeout(q2t);show(Number(this.getAttribute('data-to')))};
+$('f-word').addEventListener('input',function(){$('wc').textContent=this.value.length});
+$('f-word').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}});
+$('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('f-word').value=b.textContent;$('wc').textContent=b.textContent.length};
+$('edit').onclick=function(){fill();show(1)};
+
+function post(o,tries){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()}).catch(function(err){if(tries>0)return new Promise(function(res){setTimeout(res,1200)}).then(function(){return post(o,tries-1)});throw err})}
+var busy=false;
+$('send').onclick=function(){if(busy)return;var d=st.data;d.word=$('f-word').value.trim();
+  if(!d.name||!d.org){show(1);return}if(!d.q1){show(2);return}if(!d.q2){show(3);return}
+  if($('f-hp').value){return}
+  busy=true;var btn=this;btn.classList.add('busy');btn.textContent='확인하는 중';$('e4').textContent='';keep();
+  post({action:'inEnter',data:{name:d.name,org:d.org,dept:d.dept,q1:d.q1,q2:d.q2,word:d.word,token:st.token,ua:navigator.userAgent.slice(0,150)}},2).then(function(r){
+    if(!r||!r.ok)throw new Error(r&&r.error||'잠시 후 다시 해 주세요.');
+    st.no=r.no;st.same=r.same||0;st.total=r.total||0;keep();done();
+  }).catch(function(err){var m=String(err&&err.message||'');$('e4').textContent=(/[가-힣]/.test(m)?m:'연결이 고르지 않습니다. 다시 눌러 주세요.')+' 계속 안 되면 안내 데스크에 말씀해 주세요.'})
+  .then(function(){busy=false;btn.classList.remove('busy');btn.textContent='행운 번호 받기'})};
+
+fill();
+if(st.no>0){done()}else{show(0)}
+})();
+</script>
+</body>
+</html>
