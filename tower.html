@@ -236,7 +236,9 @@ function enter(n){var b=$('go2');b.disabled=true;b.textContent='확인하는 중
     var nt=$('t-note');if(r.merged||r.no!==chosen){nt.innerHTML='같은 이름·부서로 먼저 입장한 기록이 있어 그 번호를 불러왔습니다. 본인이 아니면 안내 데스크에 말씀해 주세요.<br><br>';nt.style.display='block'}else nt.style.display='none';
   }).catch(function(){b.textContent='이 번호로 할게요';b.disabled=false;show('s2');$('ns').textContent='연결이 고르지 않습니다. 다시 눌러 주세요. 계속 안 되면 안내 데스크에 말씀해 주세요.';$('ns').className='numstate no'})}
 
+function verify(){return post({action:'twMe',token:me.token}).then(function(r){if(!r||!r.ok)return 'net';if(r.found){me.no=r.no;me.name=r.name;me.dept=r.dept;me.best=r.best||0;keep();return 'ok'}me.no=0;me.best=0;keep();return 'gone'}).catch(function(){return 'net'})}
 function ticket(){$('t-1st').innerHTML='<span style="color:var(--sub)">순위 불러오는 중</span>';$('t-1v').textContent='';$('t-no').textContent=pad(me.no);$('t-who').innerHTML=esc(me.name)+'<span>'+esc(me.dept)+'</span>';show('s3');$('closed').style.display='none';
+  verify().then(function(v){if(v==='gone'){$('f-name').value=me.name;$('f-dept').value=me.dept;$('e1').textContent='입장 기록을 찾지 못했습니다. 다시 입장해 주세요.';show('s1');return}if(v==='ok'){$('t-no').textContent=pad(me.no);$('t-who').innerHTML=esc(me.name)+'<span>'+esc(me.dept)+'</span>'}});
   post({action:'twBoard',token:me.token}).then(function(b){if(!b||!b.ok)return;var f=b.top[0];
     if(f){$('t-1st').innerHTML='<b>'+esc(f.name)+'</b> <span style="color:var(--sub)">'+esc(f.dept)+'</span>';$('t-1v').textContent=f.best+'F'}
     else{$('t-1st').innerHTML='<span style="color:var(--sub)">아직 기록이 없습니다. 첫 1위가 되어 보세요.</span>';$('t-1v').textContent=''}}).catch(function(){})}
