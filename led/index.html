@@ -92,6 +92,49 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:
 #sp .w:before{content:"“";color:var(--y)}#sp .w:after{content:"”";color:var(--y)}
 #sp .by{margin-top:48px;font-size:46px;font-weight:800;color:#fff}
 #sp .by span{font-size:34px;font-weight:700;color:rgba(255,255,255,.7);margin-left:16px}
+/* 쉬는 시간·점심 */
+#bk{opacity:0}
+#bk .pn{position:absolute;left:150px;top:166px;width:1620px;height:796px;background:#fff;box-shadow:0 30px 80px rgba(0,10,40,.35)}
+#bkL{position:absolute;left:70px;top:64px;width:600px}
+#bkL .k{font-size:44px;font-weight:900;color:var(--ink);letter-spacing:-0.04em;margin-top:18px}
+#bkL .cd{font-size:190px;font-weight:900;color:var(--blue);letter-spacing:-0.055em;line-height:1;margin-top:14px;font-variant-numeric:tabular-nums}
+#bkL .sub{margin-top:30px;font-size:34px;font-weight:700;color:#4B525C;line-height:1.5}
+#bkL .sub em{font-style:normal;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);color:var(--ink)}
+#bkR{position:absolute;left:760px;top:64px;width:790px}
+#bkR .hd{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:3px solid #111}
+#bkR .hd b{font-size:40px;font-weight:900;color:var(--ink);letter-spacing:-0.04em}
+#bkR .hd span{font-size:28px;font-weight:700;color:var(--blue)}
+#bkR .hd em{font-style:normal;margin-left:auto;font-size:26px;font-weight:600;color:#7A808A}
+#bkR .gr{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;grid-auto-flow:column}
+.bp{height:84px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #E6E9EF}
+.bp i{font-style:normal;width:40px;font-size:26px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.bp b{font-size:38px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.bp span{font-size:24px;font-weight:600;color:#7A808A;white-space:nowrap}
+/* 실시간 알림 */
+#toast{position:absolute;left:50%;top:990px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:820px;padding:8px 20px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:24px;font-weight:700;color:#fff;white-space:nowrap;opacity:0;transition:opacity .5s, transform .5s}
+#toast.on{opacity:1}
+#toast i{width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
+#toast span{overflow:hidden;text-overflow:ellipsis}
+#toast em{font-style:normal;color:var(--y);margin-right:4px}
+/* 어두운 카드(LED가 눈부실 때, D 키) */
+body.dark #panel,body.dark #bk .pn{background:#0E2350;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+body.dark .lab{color:#8FB7FF}
+body.dark #oL .k,body.dark #oL .now,body.dark .or .n,body.dark #bkL .k,body.dark #bkR .hd b,body.dark .bp b{color:#fff}
+body.dark #oL .cd,body.dark #bkL .cd{color:var(--y)}
+body.dark #oL .sub,body.dark #bkL .sub{color:rgba(255,255,255,.75)}
+body.dark #oL .sub b{color:#8FB7FF}
+body.dark #oL .sub em,body.dark #bkL .sub em{color:#fff;background:linear-gradient(transparent 62%,rgba(251,179,21,.55) 62%,rgba(251,179,21,.55) 92%,transparent 92%)}
+body.dark .or .t,body.dark .bp i,body.dark #bkR .hd span{color:#8FB7FF}
+body.dark .or,body.dark .bp{border-bottom-color:rgba(255,255,255,.12)}
+body.dark .or:first-child,body.dark #bkR .hd{border-color:rgba(255,255,255,.6)}
+body.dark .or .p,body.dark .bp span{color:rgba(255,255,255,.55)}
+body.dark .or.cur{background:rgba(251,179,21,.16)}
+body.dark .or.nxt .tag{border-color:#8FB7FF;color:#8FB7FF}
+body.dark .mc{background:#0E2350;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+body.dark .mc .w{color:#fff}
+body.dark .mc .by{color:#8FB7FF}
+body.dark .mc .by span{color:rgba(255,255,255,.55)}
+body.dark .mc.f{box-shadow:0 0 0 6px var(--y)}
 /* HUD */
 #hud .logo{position:absolute;left:150px;top:56px;height:48px}
 #hud .ttl{position:absolute;right:150px;top:66px;font-size:28px;font-weight:700;color:#fff;letter-spacing:-0.01em}
@@ -116,7 +159,7 @@ body.mm #ctrl{opacity:1}
 </style></head>
 <body>
 <div id="stage">
-  <video id="vid" class="full" src="loop2.mp4" muted playsinline preload="auto"></video>
+  <video id="vid" class="full" src="loop3.mp4" muted playsinline preload="auto"></video>
   <div id="sc" class="full fade">
     <div id="bg" class="full"><img id="bgimg" src="img/ext_night.jpg"><div id="bgtint" class="full"></div><div id="bgtint2" class="full"></div></div>
     <div id="panel"><div id="oL"></div><div id="oR"></div></div>
@@ -130,6 +173,10 @@ body.mm #ctrl{opacity:1}
     <div id="win"><div class="c">축하합니다</div><div class="nm" id="wnm"></div><div class="dp" id="wdp"></div></div>
     <div id="hist"></div>
   </div>
+  <div id="bk" class="full fade">
+    <div class="full" style="background:#0A3A88"><img src="img/ext_night.jpg" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.62"><div class="full" style="background:linear-gradient(90deg,rgba(4,26,74,.78) 0%,rgba(6,40,100,.45) 55%,rgba(10,58,136,.15) 100%)"></div></div>
+    <div class="pn"><div id="bkL"></div><div id="bkR"></div></div>
+  </div>
   <div id="wl" class="full fade">
     <div class="bgw full" style="background:#0A3A88"><img src="img/ext_night.jpg" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.5"><div class="full" style="background:linear-gradient(180deg,rgba(4,26,74,.55),rgba(4,26,74,.8))"></div></div>
     <div class="wh"><div class="k">CHEER UP CTS</div><h2>CTS에 보내는 응원 한마디</h2>
@@ -140,11 +187,12 @@ body.mm #ctrl{opacity:1}
   <div id="hud" class="full fade">
     <img class="logo" src="img/cts_logo_w.png"><div class="ttl">광역본부 AI 지식·활용 페스티벌</div><div class="rule"></div>
     <div class="place">12. 7. 월<em>·</em>11층 컨벤션홀</div>
+    <div id="toast"><i></i><span id="toastT"></span></div>
     <div class="rt"><span class="chip" id="chip"><i id="chipL"></i><b id="chipT"></b></span><span id="clk"></span></div>
   </div>
   <div id="chip2" class="fade"><span class="chip" id="chipB"><i id="chipBL"></i><b id="chipBT"></b></span><span class="c2clk" id="clk2"></span></div>
 </div>
-<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bFull">전체 화면 (F)</button><span id="opmsg"></span></div>
+<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><span id="opmsg"></span></div>
 <script>/**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
@@ -206,7 +254,7 @@ function buildOrder(){const d=now(),m=mins(d),c=countdown(d);
   for(let i=0;i<SCH.length;i++){if(SCH[i][0]>m){nxt=i;break;}}
   $('oR').innerHTML=SCH.map((s,i)=>`<div class="or${i===cur?' cur':''}${i===nxt?' nxt':''}${s[1]<=m?' past':''}"><span class="t">${s[2]}</span><span class="n">${s[3]}<span class="tag">${i===cur?'지금':'다음'}</span></span><span class="p">${s[4]}</span></div>`).join('');
   let L='<div class="lab">오늘 순서</div>';
-  if(c){L+=`<div class="big"><div class="k">${c.label}</div><div class="cd" id="ocd">${c.txt}</div></div><div class="sub">${c.target===800?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':(c.target===600?'<b>10:00</b> 오프닝으로 시작합니다.<br>입구 QR로 입장하고 타워를 쌓아 보세요.':'잠시 쉬는 시간입니다.<br>다음 순서 · <b>'+esc(c.sub)+'</b>')}</div>`;}
+  if(c){L+=`<div class="big"><div class="k">${c.label}</div><div class="cd" id="ocd">${c.txt}</div></div><div class="sub">${c.target===800?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':(c.target===600?'<b>10:00</b> 오프닝으로 시작합니다.<br>입구 QR로 입장하고 <em>응원 한마디</em>도 남겨 주세요.':'잠시 쉬는 시간입니다.<br>다음 순서 · <b>'+esc(c.sub)+'</b>')}</div>`;}
   else if(cur>=0){const s=SCH[cur],n=SCH[cur+1];L+=`<div class="big"><div class="k">지금</div><div class="now">${esc(s[3])}</div></div><div class="sub">${n?'다음 순서 · <b>'+n[2]+'</b> '+esc(n[3]):'함께해 주셔서 감사합니다.'}</div>`;}
   else if(m>=1015){L+='<div class="big"><div class="now">함께해 주셔서<br>감사합니다</div></div>';}
   else {const n=SCH[nxt];L+=`<div class="big"><div class="k">다음 순서</div><div class="now">${n?n[2]+'<br>'+esc(n[3]):''}</div></div>`;}
@@ -219,19 +267,36 @@ function drawOrder(t){const pin=eo5(P(t,0.1,1.0)),pout=eio(P(t,10.6,1.0));$('pan
 /* ---------- 순위판(기존 화면 그대로) ---------- */
 const tw=$('tw'); tw.src='../tower-stage.html'+(DEMO?'?demo=1':'');
 
+/* ---------- 쉬는 시간·점심 화면 ---------- */
+const PARTS=[
+ {no:'1부',nm:'업무 혁신',tm:'13:30',ppl:[['홍정희','대구'],['조다희','콘텐츠지원국'],['하광희','콘텐츠지원국'],['이준영','대구'],['김광득','부산'],['박누가','경남'],['정종욱','대구'],['진수영','경남']]},
+ {no:'2부',nm:'교회 섬김',tm:'14:20',ppl:[['이승희','충북'],['문찬양','부산'],['김근아','부산'],['김예슬','대전'],['오종탁','대외협력국'],['임동현','울산'],['신미정','광주'],['오현숙','대전'],['이광명','전남'],['손의연','강원'],['윤희준','전북'],['배진우','경북']]},
+ {no:'3부',nm:'세상 소통',tm:'15:30',ppl:[['금성현','경북'],['장규민','전북'],['정용혁','제주'],['김지호','충북'],['정승귀','대전'],['이주연','광주'],['이태관','대전'],['윤종은','경남'],['이성민','경북'],['양회정','광주']]}];
+function ctx(){const c=countdown(now());if(!c)return 'normal';if(c.target===800)return 'lunch';if(c.target===860||c.target===930)return 'break';return 'normal';}
+function buildBreak(){const d=now(),c=countdown(d),cx=ctx();const p=PARTS[cx==='lunch'?0:(c&&c.target===860?1:2)];
+  let sub=cx==='lunch'?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':'잠시 쉬어 가는 시간입니다.<br>발표하실 분은 <em>무대 앞</em>으로 와 주세요.';
+  $('bkL').innerHTML=`<div class="lab">${cx==='lunch'?'점심 · 티타임':'쉬는 시간'}</div><div class="k">${c?c.label:''}</div><div class="cd" id="bcd">${c?c.txt:''}</div><div class="sub">${sub}</div>`;
+  const half=Math.ceil(p.ppl.length/2);
+  $('bkR').innerHTML=`<div class="hd"><b>${p.no} ${p.nm}</b><span>${p.tm}</span><em>발표 순서 · ${p.ppl.length}명</em></div><div class="gr" style="grid-template-rows:repeat(${half},auto)">${p.ppl.map((x,i)=>`<div class="bp"><i>${String(i+1).padStart(2,'0')}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;}
+function drawBreak(t){const pn=document.querySelector('#bk .pn');const pin=eo5(P(t,0.1,1.0)),pout=eio(P(t,BRK_DUR-1.4,1.0));pn.style.transform=`translateY(${(1-pin)*1000+pout*1000}px)`;
+  [...$('bkL').children].forEach((e,i)=>{const p=eo3(P(t,0.6+i*0.15,0.7));e.style.opacity=p;e.style.translate=`0 ${(1-p)*22}px`;});
+  document.querySelectorAll('#bkR .hd, .bp').forEach((e,i)=>{const p=eo3(P(t,0.8+i*0.06,0.6));e.style.opacity=p;e.style.translate=`${(1-p)*30}px 0`;});
+  const c=countdown(now());const b=$('bcd');if(b&&c)b.textContent=c.txt;}
+function toBreak(){phase='brk';orderOn=false;t0=performance.now();buildBreak();drawBreak(0);setLayers({sc:0,tw:0,dr:0,hud:1,chip2:0,wl:0,bk:1});vid.pause();}
+
 /* ---------- 시퀀서 ---------- */
 const vid=$('vid'),sc=$('sc'),hudEl=$('hud'),dr=$('dr'),chip2=$('chip2');
-const ORDER_DUR=12, TOWER_DUR=15, WALL_DUR=15;
+const ORDER_DUR=12, TOWER_DUR=15, WALL_DUR=15, BRK_DUR=15;
 let mode='loop',phase='video',t0=0;
 function show(el,on){el.style.opacity=on?1:0;}
-function setLayers(o){show(sc,o.sc);show(tw,o.tw);show(dr,o.dr);show(hudEl,o.hud);show(chip2,o.chip2);show($('wl'),o.wl||0);show($('sp'),o.sp||0);$('sp').style.pointerEvents=o.sp?'auto':'none';}
+function setLayers(o){show(sc,o.sc);show(tw,o.tw);show(dr,o.dr);show(hudEl,o.hud);show(chip2,o.chip2);show($('wl'),o.wl||0);show($('sp'),o.sp||0);show($('bk'),o.bk||0);$('sp').style.pointerEvents=o.sp?'auto':'none';}
 function playVideo(){phase='video';orderOn=false;setLayers({sc:0,tw:0,dr:0,hud:1,chip2:0});try{vid.currentTime=0}catch(e){}const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
 function toOrder(){phase='order';buildOrder();orderOn=true;t0=performance.now();drawOrder(0);sc.style.transition='none';show(sc,1);void sc.offsetWidth;sc.style.transition='';setLayers({sc:1,tw:0,dr:0,hud:1,chip2:0});}
-function toWall(){phase='wall';orderOn=false;t0=performance.now();buildWall(0,false);setLayers({sc:1,tw:0,dr:0,hud:1,chip2:0,wl:1});setTimeout(()=>{if(phase==='wall')show(sc,0)},900);}
+function toWall(){phase='wall';orderOn=false;t0=performance.now();buildWall(0,false);setLayers({sc:1,tw:0,dr:0,hud:1,chip2:0,wl:1,bk:0});setTimeout(()=>{if(phase==='wall')show(sc,0)},900);}
 function toTower(){const pv=phase;phase='tower';orderOn=false;t0=performance.now();setLayers({sc:pv==='wall'?0:1,tw:1,dr:0,hud:0,chip2:1,wl:0});setTimeout(()=>{if(phase==='tower')show(sc,0)},900);vid.pause();try{vid.currentTime=0}catch(e){}}
-vid.addEventListener('ended',()=>{if(mode==='loop')toOrder();});
+vid.addEventListener('ended',()=>{if(mode==='loop'){if(ctx()==='normal')toOrder();else toBreak();}});
 function setMode(m){mode=m;document.querySelectorAll('#ctrl [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  if(m==='loop'){playVideo();}
+  if(m==='loop'){if(ctx()==='normal')playVideo();else toBreak();}
   else if(m==='rank'){vid.pause();phase='rank';orderOn=false;setLayers({sc:0,tw:1,dr:0,hud:0,chip2:1});}
   else if(m==='wall'){vid.pause();phase='wallmode';orderOn=false;FOC=-1;PG=0;buildWall(0,true);setLayers({sc:0,tw:0,dr:0,hud:1,chip2:0,wl:1});opmsg(K||DEMO?'← → 로 고르고 엔터: 크게 보기 · Esc: 돌아가기 · 카드를 눌러도 됩니다':'운영용 주소(?k=…)로 열어야 이름과 함께 보입니다');}
   else if(m==='draw'){vid.pause();phase='draw';orderOn=false;setLayers({sc:0,tw:0,dr:1,hud:1,chip2:0});opmsg(K||DEMO?'스페이스(또는 뽑기 버튼)를 누르면 추첨합니다'+(DEMO?' · 연습 모드(가짜 명단)':''):'운영용 주소(?k=…)로 한 번 열어야 추첨할 수 있습니다');}}
@@ -239,7 +304,8 @@ function frame(nowT){hud();
   if(mode==='loop'){const t=(nowT-t0)/1000;
     if(phase==='order'){drawOrder(Math.min(t,ORDER_DUR));if(t>=ORDER_DUR){if(MSGS.length)toWall();else toTower();}}
     else if(phase==='wall'){if(t>=WALL_DUR)toTower();}
-    else if(phase==='tower'&&t>=TOWER_DUR){playVideo();}}
+    else if(phase==='brk'){drawBreak(Math.min(t,BRK_DUR));if(t>=BRK_DUR){if(MSGS.length)toWall();else toTower();}}
+    else if(phase==='tower'&&t>=TOWER_DUR){if(ctx()==='break')toBreak();else playVideo();}}
   reelTick(nowT);requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 
@@ -276,10 +342,18 @@ let MSGS=[],FOC=-1,PG=0,lastNav=0,SPOT=false;
 const DEMO_M=[['광역본부 여러분, 한 달 동안 정말 수고 많으셨어요!','김하늘','보도국'],['AI로 더 멀리, 복음을 더 가까이. CTS 화이팅!','이도윤','대전지사'],['현장을 지키는 동료들이 있어 든든합니다','박서연','경영지원국'],['오늘 배운 것, 내일 바로 써 보겠습니다','최민준','부산지사'],['교회 곁에 늘 CTS가 있기를 기도합니다','정유나','제작국'],['30년 현장 위에 새 도구를 더하는 날, 축하합니다','한지호','광주지사'],['모두의 결과물이 정말 멋졌어요','오세린','콘텐츠지원국']].map((r,i)=>({no:100+i,word:r[0],name:r[1],dept:r[2]}));
 function loadMsgs(){
   if(DEMO){MSGS=DEMO_M;return;}
-  if(K){post({action:'inList',admin:K}).then(r=>{if(r&&r.ok){MSGS=r.rows.filter(x=>x.word&&x.show==='표시').sort((a,b)=>String(b.at)<String(a.at)?-1:1);if(phase==='wallmode'&&!SPOT)buildWall(PG,true);}}).catch(()=>{});}
+  if(K){post({action:'inList',admin:K}).then(r=>{if(r&&r.ok){MSGS=r.rows.filter(x=>x.word&&x.show==='표시').sort((a,b)=>String(b.at)<String(a.at)?-1:1);if(phase==='wallmode'&&!SPOT)buildWall(PG,true);notice(r.rows);}}).catch(()=>{});}
   else post({action:'inStats'}).then(r=>{if(r&&r.ok){MSGS=(r.words||[]).map(w=>({no:w.no,word:w.w,name:'',dept:w.o||''}));}}).catch(()=>{});
 }
 loadMsgs();setInterval(loadMsgs,20000);
+/* 실시간 알림: 새 입장, 새로 승인된 한마디 (처음 불러올 때는 알리지 않음) */
+let seenIn=null,seenW=null;const TQ=[];
+function notice(rows){const ins=new Set(rows.map(r=>r.no)),ws=new Set(rows.filter(r=>r.word&&r.show==='표시').map(r=>r.no+'|'+r.word));
+  if(seenIn){const nIn=rows.filter(r=>!seenIn.has(r.no));if(nIn.length>3)TQ.push(`<em>방금</em> ${nIn.length}명이 입장했습니다`);else nIn.forEach(r=>TQ.push(`<em>방금 입장</em> ${esc(r.dept||'')} ${esc(r.name)} 님`));
+    rows.filter(r=>r.word&&r.show==='표시'&&!seenW.has(r.no+'|'+r.word)).forEach(r=>TQ.push(`<em>새 응원 한마디</em> ${esc(r.name)} 님 · “${esc(r.word.length>22?r.word.slice(0,22)+'…':r.word)}”`));}
+  seenIn=ins;seenW=ws;}
+if(DEMO){let k=0;setInterval(()=>{const m=DEMO_M[k%DEMO_M.length];TQ.push(k%2?`<em>방금 입장</em> ${m.dept} ${m.name} 님`:`<em>새 응원 한마디</em> ${m.name} 님 · “${m.word.slice(0,22)}…”`);k++;},9000);}
+let toastBusy=false;setInterval(()=>{if(toastBusy||!TQ.length)return;toastBusy=true;$('toastT').innerHTML=TQ.shift();$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{toastBusy=false},600)},5500);},700);
 function buildWall(pg,op){const per=6,pages=Math.max(1,Math.ceil(MSGS.length/per));PG=((pg%pages)+pages)%pages;
   const list=MSGS.slice(PG*per,PG*per+per);
   $('cards').innerHTML=list.map((m,i)=>`<div class="mc${op&&FOC===i?' f':''}" data-i="${i}"><div class="qm">“</div><div class="w">${esc(m.word)}</div><div class="by">${esc(m.name||'')}<span>${esc(m.dept||'')}</span></div></div>`).join('');
@@ -309,11 +383,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function opmsg(s){$('opmsg').textContent=s;}
 function full(){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();}
 document.querySelectorAll('#ctrl [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function dark(t){const on=t===undefined?document.body.classList.contains('dark'):t;document.body.classList.toggle('dark',on);try{localStorage.setItem('led_dark',on?'1':'0')}catch(e){}}
+try{dark(localStorage.getItem('led_dark')==='1')}catch(e){}
+$('bDark').onclick=()=>dark(!document.body.classList.contains('dark'));
 $('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
 addEventListener('keydown',e=>{const k=e.key;
   if(mode==='wall'&&wallKey(k)){e.preventDefault();return;}
   if(k==='1')setMode('loop');else if(k==='2')setMode('rank');else if(k==='3')setMode('draw');else if(k==='4')setMode('wall');
   else if(k==='f'||k==='F'||k==='ㄹ')full();
+  else if(k==='d'||k==='D'||k==='ㅇ')dark(!document.body.classList.contains('dark'));
   else if((k===' '||k==='Enter')&&mode==='draw'){e.preventDefault();roll();}});
 addEventListener('dblclick',e=>{if(!e.target.closest('.mc')&&!e.target.closest('#sp'))full();});addEventListener('click',wake);
 let mmT=0;addEventListener('mousemove',()=>{document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),3000);});
