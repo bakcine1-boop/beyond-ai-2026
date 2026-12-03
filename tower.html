@@ -180,7 +180,7 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
     <div class="a"><p class="lb">LUCKY NUMBER</p><p class="no" id="t-no">000</p><p class="who" id="t-who"></p></div>
     <div class="b"><span id="t-note" style="display:none;color:var(--y)"></span>번호가 불리면 이 화면을 보여 주세요.<br><b>쉬는 시간마다</b> 타워 쌓기 순위를 화면에 띄웁니다.</div>
   </div>
-  <button class="cheer" id="cheer"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t">CTS에 응원 한마디 남기기</b><small id="ch-s">좋은 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
+  <button class="cheer" id="cheer"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t">CTS에 응원 한마디 남기기</b><small id="ch-s">남긴 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
   <div class="lead1"><span class="k">NOW 1ST</span><span id="t-1st"></span><span class="v" id="t-1v"></span></div>
   <div class="foot"><button class="btn" id="play">CTS 타워 쌓기</button>
   <p class="fine">가장 높이 쌓은 기록 하나만 순위에 올라갑니다.</p></div>
@@ -197,7 +197,7 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
   </div>
   <div class="top3" id="o-top"></div>
   <p class="note2" id="o-err"></p>
-  <button class="cheer" id="cheer2"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t2">CTS에 응원 한마디 남기기</b><small id="ch-s2">좋은 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
+  <button class="cheer" id="cheer2"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t2">CTS에 응원 한마디 남기기</b><small id="ch-s2">남긴 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
   
   <div class="foot" style="flex-direction:row"><button class="btn line" id="tk" style="flex:1">내 번호</button><button class="btn" id="again" style="flex:2">다시 쌓기</button></div>
 </section>
@@ -213,7 +213,7 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
 <div class="sheet off" id="sheet"><div class="pan">
   <p class="eyebrow">CHEER UP CTS</p>
   <h3>CTS에 응원 한마디</h3>
-  <p class="wh">오늘의 덕담이나 CTS를 향한 응원을 남겨 주세요. 확인을 거친 한마디는 <b style="color:var(--ink)">이름·부서와 함께</b> 행사장 화면에 소개되고, 진행자가 골라 읽어 드립니다.</p>
+  <p class="wh">오늘의 덕담이나 CTS를 향한 응원을 남겨 주세요. 남긴 한마디는 <b style="color:var(--ink)">이름·부서와 함께</b> 행사장 화면에 바로 소개되고, 진행자가 골라 읽어 드립니다.</p>
   <textarea id="w-in" maxlength="60" placeholder="예: 광역본부 여러분, 한 달 동안 수고 많으셨어요!"></textarea>
   <p class="cnt"><span id="w-c">0</span> / 60</p>
   <div class="chips" id="w-chips"><button type="button">CTS 화이팅!</button><button type="button">광역본부 수고 많으셨어요</button><button type="button">AI로 더 멀리, 복음을 더 가까이</button></div>
@@ -277,7 +277,7 @@ function ticket(){$('t-1st').innerHTML='<span style="color:var(--sub)">순위 �
     else{$('t-1st').innerHTML='<span style="color:var(--sub)">아직 기록이 없습니다. 첫 1위가 되어 보세요.</span>';$('t-1v').textContent=''}}).catch(function(){})}
 
 /* ---------- 응원 한마디 ---------- */
-function cheerUI(){var w=me.word||'',t=w?'“'+w+'”':'CTS에 응원 한마디 남기기',sub=w?(me.show==='표시'?'행사장 화면에 소개되었습니다 · 눌러서 고치기':'확인 후 행사장 화면에 소개됩니다 · 눌러서 고치기'):'좋은 한마디는 행사장 화면에 소개됩니다';
+function cheerUI(){var w=me.word||'',t=w?'“'+w+'”':'CTS에 응원 한마디 남기기',sub=w?(me.show==='숨김'?'눌러서 고치기':'행사장 화면에 소개됩니다 · 눌러서 고치기'):'남긴 한마디는 행사장 화면에 소개됩니다';
   ['','2'].forEach(function(k){var a=$('ch-t'+k),b=$('ch-s'+k);if(a)a.textContent=t;if(b)b.textContent=sub})}
 function openSheet(){$('w-in').value=me.word||'';$('w-c').textContent=$('w-in').value.length;$('w-e').textContent='';$('sheet').classList.remove('off');setTimeout(function(){try{$('w-in').focus({preventScroll:true})}catch(e){}},250)}
 function closeSheet(){$('sheet').classList.add('off');try{$('w-in').blur()}catch(e){}}
