@@ -192,7 +192,7 @@ body.mm #ctrl{opacity:1}
   </div>
   <div id="chip2" class="fade"><span class="chip" id="chipB"><i id="chipBL"></i><b id="chipBT"></b></span><span class="c2clk" id="clk2"></span></div>
 </div>
-<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><span id="opmsg"></span></div>
+<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bClr">연습 당첨 지우기</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><span id="opmsg"></span></div>
 <script>/**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
@@ -342,15 +342,15 @@ let MSGS=[],FOC=-1,PG=0,lastNav=0,SPOT=false;
 const DEMO_M=[['광역본부 여러분, 한 달 동안 정말 수고 많으셨어요!','김하늘','보도국'],['AI로 더 멀리, 복음을 더 가까이. CTS 화이팅!','이도윤','대전지사'],['현장을 지키는 동료들이 있어 든든합니다','박서연','경영지원국'],['오늘 배운 것, 내일 바로 써 보겠습니다','최민준','부산지사'],['교회 곁에 늘 CTS가 있기를 기도합니다','정유나','제작국'],['30년 현장 위에 새 도구를 더하는 날, 축하합니다','한지호','광주지사'],['모두의 결과물이 정말 멋졌어요','오세린','콘텐츠지원국']].map((r,i)=>({no:100+i,word:r[0],name:r[1],dept:r[2]}));
 function loadMsgs(){
   if(DEMO){MSGS=DEMO_M;return;}
-  if(K){post({action:'inList',admin:K}).then(r=>{if(r&&r.ok){MSGS=r.rows.filter(x=>x.word&&x.show==='표시').sort((a,b)=>String(b.at)<String(a.at)?-1:1);if(phase==='wallmode'&&!SPOT)buildWall(PG,true);notice(r.rows);}}).catch(()=>{});}
+  if(K){post({action:'inList',admin:K}).then(r=>{if(r&&r.ok){MSGS=r.rows.filter(x=>x.word&&x.show!=='숨김').sort((a,b)=>String(b.at)<String(a.at)?-1:1);if(phase==='wallmode'&&!SPOT)buildWall(PG,true);notice(r.rows);}}).catch(()=>{});}
   else post({action:'inStats'}).then(r=>{if(r&&r.ok){MSGS=(r.words||[]).map(w=>({no:w.no,word:w.w,name:'',dept:w.o||''}));}}).catch(()=>{});
 }
 loadMsgs();setInterval(loadMsgs,20000);
 /* 실시간 알림: 새 입장, 새로 승인된 한마디 (처음 불러올 때는 알리지 않음) */
 let seenIn=null,seenW=null;const TQ=[];
-function notice(rows){const ins=new Set(rows.map(r=>r.no)),ws=new Set(rows.filter(r=>r.word&&r.show==='표시').map(r=>r.no+'|'+r.word));
+function notice(rows){const ins=new Set(rows.map(r=>r.no)),ws=new Set(rows.filter(r=>r.word&&r.show!=='숨김').map(r=>r.no+'|'+r.word));
   if(seenIn){const nIn=rows.filter(r=>!seenIn.has(r.no));if(nIn.length>3)TQ.push(`<em>방금</em> ${nIn.length}명이 입장했습니다`);else nIn.forEach(r=>TQ.push(`<em>방금 입장</em> ${esc(r.dept||'')} ${esc(r.name)} 님`));
-    rows.filter(r=>r.word&&r.show==='표시'&&!seenW.has(r.no+'|'+r.word)).forEach(r=>TQ.push(`<em>새 응원 한마디</em> ${esc(r.name)} 님 · “${esc(r.word.length>22?r.word.slice(0,22)+'…':r.word)}”`));}
+    rows.filter(r=>r.word&&r.show!=='숨김'&&!seenW.has(r.no+'|'+r.word)).forEach(r=>TQ.push(`<em>새 응원 한마디</em> ${esc(r.name)} 님 · “${esc(r.word.length>22?r.word.slice(0,22)+'…':r.word)}”`));}
   seenIn=ins;seenW=ws;}
 if(DEMO){let k=0;setInterval(()=>{const m=DEMO_M[k%DEMO_M.length];TQ.push(k%2?`<em>방금 입장</em> ${m.dept} ${m.name} 님`:`<em>새 응원 한마디</em> ${m.name} 님 · “${m.word.slice(0,22)}…”`);k++;},9000);}
 let toastBusy=false;setInterval(()=>{if(toastBusy||!TQ.length)return;toastBusy=true;$('toastT').innerHTML=TQ.shift();$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{toastBusy=false},600)},5500);},700);
@@ -386,6 +386,9 @@ document.querySelectorAll('#ctrl [data-m]').forEach(b=>b.onclick=()=>setMode(b.d
 function dark(t){const on=t===undefined?document.body.classList.contains('dark'):t;document.body.classList.toggle('dark',on);try{localStorage.setItem('led_dark',on?'1':'0')}catch(e){}}
 try{dark(localStorage.getItem('led_dark')==='1')}catch(e){}
 $('bDark').onclick=()=>dark(!document.body.classList.contains('dark'));
+$('bClr').onclick=()=>{if(!K&&!DEMO){opmsg('운영용 주소로 열어야 합니다');return;}if(!confirm('지금까지의 당첨 기록을 모두 지울까요? (연습 후에만 쓰세요)'))return;
+  const done=()=>{winners=[];hist();$('win').classList.remove('on');$('idle').style.opacity=1;reels.forEach(r=>r.classList.remove('hit'));opmsg('당첨 기록을 모두 지웠습니다');};
+  if(DEMO){done();return;}post({action:'inUndraw',admin:K,all:true}).then(r=>{if(r&&r.ok)done();else opmsg((r&&r.error)||'지우지 못했습니다');}).catch(()=>opmsg('연결이 고르지 않습니다'));};
 $('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
 addEventListener('keydown',e=>{const k=e.key;
   if(mode==='wall'&&wallKey(k)){e.preventDefault();return;}
