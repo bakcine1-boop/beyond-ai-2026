@@ -99,6 +99,26 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
 .note2{font-size:12.5px;color:#ff8a80;margin-top:10px;min-height:18px}
 .closed{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:rgba(3,6,15,.94)}
 .proto{position:fixed;right:10px;bottom:4px;font-size:9px;color:rgba(255,255,255,.22);letter-spacing:.1em;pointer-events:none;z-index:9}
+/* 응원 한마디 */
+.cheer{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:15px 16px;border-radius:12px;border:1px solid rgba(251,179,21,.45);background:rgba(251,179,21,.08);text-align:left}
+.cheer .tx{flex:1;min-width:0}
+.cheer .k{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--y);font-weight:600}
+.cheer b{display:block;font-size:16px;font-weight:700;margin-top:5px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cheer small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.cheer i{font-style:normal;font-size:20px;color:var(--y)}
+#over .cheer{margin-top:16px}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;background:rgba(0,0,0,.55);transition:opacity .3s}
+.sheet.off{opacity:0;pointer-events:none}
+.sheet .pan{width:100%;background:#0b1430;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:24px 22px calc(env(safe-area-inset-bottom) + 22px);transform:translateY(0);transition:transform .35s}
+.sheet.off .pan{transform:translateY(40px)}
+.sheet h3{font-size:24px;font-weight:700;letter-spacing:-.035em;margin-top:8px}
+.sheet .wh{font-size:13.5px;line-height:1.6;color:var(--sub);margin-top:8px}
+.sheet textarea{width:100%;margin-top:16px;height:96px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:17px;line-height:1.5;padding:12px 14px;resize:none;outline:0}
+.sheet textarea:focus{border-color:rgba(251,179,21,.6)}
+.sheet .cnt{text-align:right;font-size:12px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
+.sheet .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sheet .chips button{padding:8px 12px;border:1px solid var(--line);border-radius:18px;font-size:13.5px;color:var(--ink)}
+.sheet .row{display:flex;gap:8px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -160,6 +180,7 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
     <div class="a"><p class="lb">LUCKY NUMBER</p><p class="no" id="t-no">000</p><p class="who" id="t-who"></p></div>
     <div class="b"><span id="t-note" style="display:none;color:var(--y)"></span>번호가 불리면 이 화면을 보여 주세요.<br><b>쉬는 시간마다</b> 타워 쌓기 순위를 화면에 띄웁니다.</div>
   </div>
+  <button class="cheer" id="cheer"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t">CTS에 응원 한마디 남기기</b><small id="ch-s">좋은 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
   <div class="lead1"><span class="k">NOW 1ST</span><span id="t-1st"></span><span class="v" id="t-1v"></span></div>
   <div class="foot"><button class="btn" id="play">CTS 타워 쌓기</button>
   <p class="fine">가장 높이 쌓은 기록 하나만 순위에 올라갑니다.</p></div>
@@ -176,6 +197,8 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
   </div>
   <div class="top3" id="o-top"></div>
   <p class="note2" id="o-err"></p>
+  <button class="cheer" id="cheer2"><span class="tx"><span class="k">CHEER UP CTS</span><b id="ch-t2">CTS에 응원 한마디 남기기</b><small id="ch-s2">좋은 한마디는 행사장 화면에 소개됩니다</small></span><i>›</i></button>
+  
   <div class="foot" style="flex-direction:row"><button class="btn line" id="tk" style="flex:1">내 번호</button><button class="btn" id="again" style="flex:2">다시 쌓기</button></div>
 </section>
 
@@ -187,6 +210,16 @@ input.t::placeholder{color:rgba(238,243,255,.25);font-weight:400}
 </div>
 
 
+<div class="sheet off" id="sheet"><div class="pan">
+  <p class="eyebrow">CHEER UP CTS</p>
+  <h3>CTS에 응원 한마디</h3>
+  <p class="wh">오늘의 덕담이나 CTS를 향한 응원을 남겨 주세요. 확인을 거친 한마디는 <b style="color:var(--ink)">이름·부서와 함께</b> 행사장 화면에 소개되고, 진행자가 골라 읽어 드립니다.</p>
+  <textarea id="w-in" maxlength="60" placeholder="예: 광역본부 여러분, 한 달 동안 수고 많으셨어요!"></textarea>
+  <p class="cnt"><span id="w-c">0</span> / 60</p>
+  <div class="chips" id="w-chips"><button type="button">CTS 화이팅!</button><button type="button">광역본부 수고 많으셨어요</button><button type="button">AI로 더 멀리, 복음을 더 가까이</button></div>
+  <p class="err" id="w-e" style="margin-top:10px"></p>
+  <div class="row"><button class="btn line" id="w-close" style="flex:1">닫기</button><button class="btn y" id="w-send" style="flex:2">보내기</button></div>
+</div></div>
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbxep8xjp6peJdDB0nEn_WpOF1vp-j4pCBCJfNOzbs3nmif9-w5n-CzkL-mSUVW_TRKJ/exec';
@@ -236,12 +269,30 @@ function enter(n){var b=$('go2');b.disabled=true;b.textContent='확인하는 중
     var nt=$('t-note');if(r.merged||r.no!==chosen){nt.innerHTML='같은 이름·부서로 먼저 입장한 기록이 있어 그 번호를 불러왔습니다. 본인이 아니면 안내 데스크에 말씀해 주세요.<br><br>';nt.style.display='block'}else nt.style.display='none';
   }).catch(function(){b.textContent='이 번호로 할게요';b.disabled=false;show('s2');$('ns').textContent='연결이 고르지 않습니다. 다시 눌러 주세요. 계속 안 되면 안내 데스크에 말씀해 주세요.';$('ns').className='numstate no'})}
 
-function verify(){return post({action:'twMe',token:me.token}).then(function(r){if(!r||!r.ok)return 'net';if(r.found){me.no=r.no;me.name=r.name;me.dept=r.dept;me.best=r.best||0;keep();return 'ok'}me.no=0;me.best=0;keep();return 'gone'}).catch(function(){return 'net'})}
+function verify(){return post({action:'twMe',token:me.token}).then(function(r){if(!r||!r.ok)return 'net';if(r.found){me.no=r.no;me.name=r.name;me.dept=r.dept;me.best=r.best||0;if(typeof r.word==='string'){me.word=r.word;me.show=r.show||''}keep();try{cheerUI()}catch(e){}return 'ok'}me.no=0;me.best=0;keep();return 'gone'}).catch(function(){return 'net'})}
 function ticket(){$('t-1st').innerHTML='<span style="color:var(--sub)">순위 불러오는 중</span>';$('t-1v').textContent='';$('t-no').textContent=pad(me.no);$('t-who').innerHTML=esc(me.name)+'<span>'+esc(me.dept)+'</span>';show('s3');$('closed').style.display='none';
   verify().then(function(v){if(v==='gone'){$('f-name').value=me.name;$('f-dept').value=me.dept;$('e1').textContent='입장 기록을 찾지 못했습니다. 다시 입장해 주세요.';show('s1');return}if(v==='ok'){$('t-no').textContent=pad(me.no);$('t-who').innerHTML=esc(me.name)+'<span>'+esc(me.dept)+'</span>'}});
   post({action:'twBoard',token:me.token}).then(function(b){if(!b||!b.ok)return;var f=b.top[0];
     if(f){$('t-1st').innerHTML='<b>'+esc(f.name)+'</b> <span style="color:var(--sub)">'+esc(f.dept)+'</span>';$('t-1v').textContent=f.best+'F'}
     else{$('t-1st').innerHTML='<span style="color:var(--sub)">아직 기록이 없습니다. 첫 1위가 되어 보세요.</span>';$('t-1v').textContent=''}}).catch(function(){})}
+
+/* ---------- 응원 한마디 ---------- */
+function cheerUI(){var w=me.word||'',t=w?'“'+w+'”':'CTS에 응원 한마디 남기기',sub=w?(me.show==='표시'?'행사장 화면에 소개되었습니다 · 눌러서 고치기':'확인 후 행사장 화면에 소개됩니다 · 눌러서 고치기'):'좋은 한마디는 행사장 화면에 소개됩니다';
+  ['','2'].forEach(function(k){var a=$('ch-t'+k),b=$('ch-s'+k);if(a)a.textContent=t;if(b)b.textContent=sub})}
+function openSheet(){$('w-in').value=me.word||'';$('w-c').textContent=$('w-in').value.length;$('w-e').textContent='';$('sheet').classList.remove('off');setTimeout(function(){try{$('w-in').focus({preventScroll:true})}catch(e){}},250)}
+function closeSheet(){$('sheet').classList.add('off');try{$('w-in').blur()}catch(e){}}
+$('cheer').onclick=openSheet;$('cheer2').onclick=openSheet;$('w-close').onclick=closeSheet;
+$('sheet').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+$('w-in').addEventListener('input',function(){$('w-c').textContent=this.value.length});
+$('w-chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('w-in').value=b.textContent;$('w-c').textContent=b.textContent.length});
+$('w-send').onclick=function(){var w=$('w-in').value.replace(/\s+/g,' ').trim(),b=this;if(!w){$('w-e').textContent='한마디를 적어 주세요.';return}
+  if(!me.no){$('w-e').textContent='먼저 입장해 주세요.';return}
+  b.disabled=true;b.textContent='보내는 중';$('w-e').textContent='';
+  post({action:'twWord',token:me.token,word:w},2).then(function(r){b.disabled=false;b.textContent='보내기';
+    if(!r||!r.ok){$('w-e').textContent=(r&&r.error)||'보내지 못했습니다. 다시 눌러 주세요.';return}
+    me.word=r.word;me.show=r.show||'';keep();cheerUI();closeSheet();
+  }).catch(function(){b.disabled=false;b.textContent='보내기';$('w-e').textContent='연결이 고르지 않습니다. 다시 눌러 주세요.'})};
+cheerUI();
 $('play').onclick=function(){startGame()};
 $('again').onclick=function(){startGame()};
 $('tk').onclick=function(){ticket()};
