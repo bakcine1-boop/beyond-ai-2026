@@ -440,6 +440,6 @@ else if(k==='5')chStart();
   else if((k===' '||k==='Enter')&&mode==='draw'){e.preventDefault();roll();}});
 addEventListener('dblclick',e=>{if(!e.target.closest('.mc')&&!e.target.closest('#sp'))full();});addEventListener('click',wake);
 let mmT=0;addEventListener('mousemove',()=>{document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),3000);});
-setMode(qs.get('mode')||'loop'); if(qs.has('auto'))setTimeout(()=>{if(mode!=='draw')setMode('draw');roll();},1800);
+setMode(qs.get('mode')||'loop');
 </script>
 </body></html>
