@@ -35,7 +35,7 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:
 #oL .sub{margin-top:26px;font-size:32px;font-weight:700;color:#4B525C;line-height:1.45}
 #oL .sub b{color:var(--blue)}
 #oL .sub em{font-style:normal;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%)}
-#oR{position:absolute;left:690px;top:56px;width:860px}
+#oR{position:absolute;left:690px;top:50px;width:860px}#oR .or{height:63px}#oR .or .n{font-size:31px}#oR .or .t{font-size:28px}#oR .or .p{font-size:23px}
 .or{height:76px;border-bottom:1px solid #E3E7EE;display:flex;align-items:center;gap:0;position:relative}
 .or:first-child{border-top:2px solid #111}
 .or .t{width:120px;font-size:30px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -48,6 +48,20 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:
 .or.nxt .tag{display:inline-block;border:2px solid var(--blue);color:var(--blue);padding:1px 8px}
 /* tower iframe */
 #tw{border:0;opacity:0;background:#0b1430}
+#ch{position:absolute;left:70px;top:150px;width:960px;height:830px;opacity:0;transition:opacity .6s;pointer-events:none;background:rgba(6,14,38,.93);border:1px solid rgba(251,179,21,.45);border-radius:28px;padding:56px 64px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);box-sizing:border-box}
+#ch .lab{font-size:22px;font-weight:800;letter-spacing:.32em;color:var(--y)}
+#ch .h{font-size:64px;font-weight:900;margin-top:18px;letter-spacing:-.03em}
+#chcd{font-size:250px;font-weight:900;line-height:1;margin-top:30px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ch.last #chcd{color:var(--y)}
+#ch .run,#ch .end{display:none}#ch.run .run{display:block}#ch.end .end{display:block}
+#ch .how{display:flex;align-items:center;gap:30px;margin-top:44px;font-size:30px;font-weight:700;line-height:1.45;color:rgba(255,255,255,.85);word-break:keep-all}
+#chqr{width:170px;height:170px;background:#fff;padding:10px;border-radius:12px;flex:none;box-sizing:border-box}#chqr svg{width:100%;height:100%;display:block}
+#chnote{margin-top:12px;font-size:26px;color:rgba(255,255,255,.6);font-weight:700}
+#chres .k{margin-top:36px;font-size:34px;font-weight:800;color:var(--y)}
+#chres .nm{font-size:140px;font-weight:900;line-height:1.05;letter-spacing:-.03em}
+#chres .dp{font-size:38px;font-weight:700;color:rgba(255,255,255,.8);margin-top:10px}#chres .dp b{color:var(--y)}
+#chres .sm{display:flex;gap:18px;align-items:baseline;font-size:34px;font-weight:800;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15)}
+#chres .sm i{font-style:normal;color:var(--y);width:70px}#chres .sm span{font-size:24px;color:rgba(255,255,255,.6);font-weight:600}#chres .sm b{margin-left:auto}
 /* draw */
 #dr{opacity:0;background:radial-gradient(ellipse at 50% 38%,#173F86 0%,#0A2559 45%,#061436 100%)}
 #dr .lab3{position:absolute;left:0;width:1920px;top:196px;text-align:center;font-size:26px;font-weight:800;color:var(--y);letter-spacing:.32em}
@@ -166,6 +180,7 @@ body.mm #ctrl{opacity:1}
     <div id="panel"><div id="oL"></div><div id="oR"></div></div>
   </div>
   <iframe id="tw" class="full fade" src="about:blank" scrolling="no"></iframe>
+  <div id="ch"><div class="lab">TOWER CHALLENGE</div><div class="run"><div class="h">2분 타워 챌린지</div><div id="chcd">2:00</div><div class="how"><div id="chqr"></div><div>입장 화면에서 <b style="color:var(--y)">CTS 타워 쌓기</b>를 누르세요.<br>2분 안에 가장 높이 쌓으면 1위!</div></div></div><div class="end"><div class="h">챌린지 종료</div><div id="chnote">마지막 판 집계 중…</div><div id="chres"></div></div></div>
   <div id="dr" class="full fade">
     <div class="lab3">LUCKY DRAW</div>
     <div class="h">행운 번호 추첨</div>
@@ -193,7 +208,7 @@ body.mm #ctrl{opacity:1}
   </div>
   <div id="chip2" class="fade"><span class="chip" id="chipB"><i id="chipBL"></i><b id="chipBT"></b></span><span class="c2clk" id="clk2"></span></div>
 </div>
-<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bClr">연습 당첨 지우기</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><button id="bGame">게임 열고 닫기 (O)</button><span id="opmsg"></span></div>
+<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bClr">연습 당첨 지우기</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><button id="bCh">5 타워 챌린지 2분</button><button id="bGame">게임 열고 닫기 (O)</button><span id="opmsg"></span></div>
 <script>/**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
@@ -226,21 +241,23 @@ function hm(m){const h=Math.floor(m/60),mm=Math.round(m%60);return `${String(h).
 function left(targetMin,d){let s=Math.max(0,Math.ceil((targetMin*60)-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())));const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),ss=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(ss).padStart(2,'0');}
 function clockTxt(d){const h=d.getHours(),m=d.getMinutes();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(m).padStart(2,'0');}
 const CD=[ // [시작, 끝(목표), 라벨, 설명]
-  [0,600,'개회까지','10:00 오프닝'],
-  [720,800,'오후 순서까지','13층 점심 · 티타임'],
-  [850,860,'2부 시작까지','14:20 2부 교회 섬김'],
-  [920,930,'3부 시작까지','15:30 3부 세상 소통']];
+[0,595,'게임 마감까지','09:55 게임 1·2위 시상'],
+[595,600,'개회까지','10:00 오프닝'],
+[723,800,'오후 순서까지','13층 점심 · 티타임'],
+[882,897,'호남총국 발표까지','14:57 호남총국']];
 function countdown(d){const m=mins(d);for(const c of CD){if(m>=c[0]&&m<c[1])return {label:c[2],sub:c[3],txt:left(c[1],d),target:c[1]};}return null;}
 const SCH=[ // [시작,끝,시각,이름,부가]
-  [600,620,'10:00','오프닝 · 인사말씀',''],
-  [620,655,'10:20','발제 · AI 콘텐츠 제작','강경원 부사장'],
-  [655,720,'10:55','사례 발표','박대훈 · 홍석진 · 노찬영 · 박지양'],
-  [720,800,'12:00','점심 · 티타임','13층'],
-  [800,810,'13:20','격려 말씀',''],
-  [810,850,'13:30','1부 업무 혁신','8명'],
-  [860,920,'14:20','2부 교회 섬김','12명'],
-  [930,980,'15:30','3부 세상 소통','10명'],
-  [980,1015,'16:20','질의응답 · 총평 · 마치는 기도','']];
+[600,620,'10:00','오프닝 · 인사말씀 · 행운권 추첨','회장님'],
+[620,658,'10:23','발제 · AI 콘텐츠 제작','강경원 부사장'],
+[658,723,'10:58','시연 · 사례 발표','박대훈 · 홍석진 · 노찬영 · 박지양'],
+[723,800,'12:03','점심 · 티타임','13층'],
+[800,810,'13:20','격려 말씀','사장님'],
+[810,882,'13:30','영남총국','14명'],
+[882,897,'14:42','쉬는 시간 · 타워 챌린지','2분'],
+[897,934,'14:57','호남총국','7명'],
+[934,966,'15:34','중부총국','6명'],
+[966,986,'16:06','설교편집팀 · 행정팀','4명'],
+[986,1016,'16:26','질의응답 · 총평 · 마치는 기도','']];
 
 /* HUD 갱신 */
 function hud(){const d=now(),c=countdown(d);$('clk').textContent=clockTxt(d);$('clk2').textContent=clockTxt(d);
@@ -255,7 +272,7 @@ function buildOrder(){const d=now(),m=mins(d),c=countdown(d);
   for(let i=0;i<SCH.length;i++){if(SCH[i][0]>m){nxt=i;break;}}
   $('oR').innerHTML=SCH.map((s,i)=>`<div class="or${i===cur?' cur':''}${i===nxt?' nxt':''}${s[1]<=m?' past':''}"><span class="t">${s[2]}</span><span class="n">${s[3]}<span class="tag">${i===cur?'지금':'다음'}</span></span><span class="p">${s[4]}</span></div>`).join('');
   let L='<div class="lab">오늘 순서</div>';
-  if(c){L+=`<div class="big"><div class="k">${c.label}</div><div class="cd" id="ocd">${c.txt}</div></div><div class="sub">${c.target===800?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':(c.target===600?'<b>10:00</b> 오프닝으로 시작합니다.<br>입구 QR로 입장하고 <em>응원 한마디</em>도 남겨 주세요.':'잠시 쉬는 시간입니다.<br>다음 순서 · <b>'+esc(c.sub)+'</b>')}</div>`;}
+  if(c){L+=`<div class="big"><div class="k">${c.label}</div><div class="cd" id="ocd">${c.txt}</div></div><div class="sub">${c.target===800?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':(c.target===595?'타워 쌓기는 <b>09:55</b>에 마감합니다.<br>1·2위는 <em>개회 전에</em> 시상합니다.':c.target===600?'<b>10:00</b> 오프닝으로 시작합니다.<br>입구 QR로 입장하고 <em>응원 한마디</em>도 남겨 주세요.':'잠시 쉬는 시간입니다.<br>다음 순서 · <b>'+esc(c.sub)+'</b>')}</div>`;}
   else if(cur>=0){const s=SCH[cur],n=SCH[cur+1];L+=`<div class="big"><div class="k">지금</div><div class="now">${esc(s[3])}</div></div><div class="sub">${n?'다음 순서 · <b>'+n[2]+'</b> '+esc(n[3]):'함께해 주셔서 감사합니다.'}</div>`;}
   else if(m>=1015){L+='<div class="big"><div class="now">함께해 주셔서<br>감사합니다</div></div>';}
   else {const n=SCH[nxt];L+=`<div class="big"><div class="k">다음 순서</div><div class="now">${n?n[2]+'<br>'+esc(n[3]):''}</div></div>`;}
@@ -270,12 +287,11 @@ const tw=$('tw'); tw.src='../tower-stage.html'+(DEMO?'?demo=1':'');
 
 /* ---------- 쉬는 시간·점심 화면 ---------- */
 const PARTS=[
- {no:'1부',nm:'업무 혁신',tm:'13:30',ppl:[['홍정희','대구'],['조다희','콘텐츠지원국'],['하광희','콘텐츠지원국'],['이준영','대구'],['김광득','부산'],['박누가','경남'],['정종욱','대구'],['진수영','경남']]},
- {no:'2부',nm:'교회 섬김',tm:'14:20',ppl:[['이승희','충북'],['문찬양','부산'],['김근아','부산'],['김예슬','대전'],['오종탁','대외협력국'],['임동현','울산'],['신미정','광주'],['오현숙','대전'],['이광명','전남'],['손의연','강원'],['윤희준','전북'],['배진우','경북']]},
- {no:'3부',nm:'세상 소통',tm:'15:30',ppl:[['금성현','경북'],['장규민','전북'],['정용혁','제주'],['김지호','충북'],['정승귀','대전'],['이주연','광주'],['이태관','대전'],['윤종은','경남'],['이성민','경북'],['양회정','광주']]}];
-function ctx(){const c=countdown(now());if(!c)return 'normal';if(c.target===800)return 'lunch';if(c.target===860||c.target===930)return 'break';return 'normal';}
-function buildBreak(){const d=now(),c=countdown(d),cx=ctx();const p=PARTS[cx==='lunch'?0:(c&&c.target===860?1:2)];
-  let sub=cx==='lunch'?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':'잠시 쉬어 가는 시간입니다.<br>발표하실 분은 <em>무대 앞</em>으로 와 주세요.';
+{no:'영남총국',nm:'발표',tm:'13:30',ppl:[['금성현','경북'],['홍정희','대구'],['문찬양','부산'],['김근아','부산'],['하광희','경북'],['이준영','대구'],['임동현','울산'],['김광득','부산'],['박누가','경남'],['윤종은','경남'],['정종욱','대구'],['이성민','경북'],['진수영','경남'],['배진우','경북']]},
+{no:'호남총국',nm:'발표',tm:'14:57',ppl:[['장규민','전북'],['정용혁','제주'],['신미정','광주'],['이주연','광주'],['이광명','전남'],['윤희준','전북'],['양회정','광주']]}];
+function ctx(){const c=countdown(now());if(!c)return 'normal';if(c.target===800)return 'lunch';if(c.target===897)return 'break';return 'normal';}
+function buildBreak(){const d=now(),c=countdown(d),cx=ctx();const p=PARTS[cx==='lunch'?0:1];
+  let sub=cx==='lunch'?'<em>13층</em>에서 점심과 티타임을 드세요.<br>오후는 <b>13:20</b> 격려 말씀으로 시작합니다.':'잠시 쉬어 가는 시간입니다.<br>호남총국 발표자는 <em>무대 앞</em>으로 와 주세요.';
   $('bkL').innerHTML=`<div class="lab">${cx==='lunch'?'점심 · 티타임':'쉬는 시간'}</div><div class="k">${c?c.label:''}</div><div class="cd" id="bcd">${c?c.txt:''}</div><div class="sub">${sub}</div>`;
   const half=Math.ceil(p.ppl.length/2);
   $('bkR').innerHTML=`<div class="hd"><b>${p.no} ${p.nm}</b><span>${p.tm}</span><em>발표 순서 · ${p.ppl.length}명</em></div><div class="gr" style="grid-template-rows:repeat(${half},auto)">${p.ppl.map((x,i)=>`<div class="bp"><i>${String(i+1).padStart(2,'0')}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;}
@@ -307,7 +323,7 @@ function frame(nowT){hud();
     else if(phase==='wall'){if(t>=WALL_DUR)toTower();}
     else if(phase==='brk'){drawBreak(Math.min(t,BRK_DUR));if(t>=BRK_DUR){if(MSGS.length)toWall();else toTower();}}
     else if(phase==='tower'&&t>=TOWER_DUR){if(ctx()==='break')toBreak();else playVideo();}}
-  reelTick(nowT);requestAnimationFrame(frame);}
+  reelTick(nowT);chTick();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 
 /* ---------- 행운 번호 추첨 (룰렛) ---------- */
@@ -380,6 +396,25 @@ vid.addEventListener('error',()=>{if(mode==='loop'&&phase==='video')toOrder();})
 let wakeL=null;async function wake(){try{if('wakeLock' in navigator&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null});}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake();});wake();
 
+
+/* ---------- 타워 챌린지 (v25 서버 twRound) ---------- */
+let chPhase='idle',chUntil=0,chEndAt=0,chTop=[],chPoll=0;
+(function(){const q=qrcode(0,'M');q.addData('https://beyond.churchhistory.kr/in.html');q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;$('chqr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#111418"/></svg>`;})();
+function chShow(){$('ch').style.opacity=(mode==='rank'&&chPhase!=='idle')?1:0;}
+function chBegin(untilLocal){chUntil=untilLocal;chPhase='run';chTop=[];$('ch').className='run';setMode('rank');chShow();clearInterval(chPoll);chPoll=setInterval(chFetch,3000);}
+function chFetch(){if(chPhase==='idle'){clearInterval(chPoll);return;}if(DEMO){chTop=DEMO_P.map((p,i)=>({name:p[1],dept:p[2],best:[37,31,28,22,17,9][i]}));if(chPhase==='end')chRenderEnd();return;}post({action:'twBoard'}).then(b=>{if(b&&b.ok){chTop=b.top||[];if(chPhase==='end')chRenderEnd();}}).catch(()=>{});}
+function chStart(){peekCtrl();if(!K&&!DEMO){opmsg('운영용 주소로 열어야 챌린지를 시작할 수 있습니다');return;}
+if(chPhase==='run'){opmsg('이미 챌린지 중입니다');return;}
+if(!confirm('2분 타워 챌린지를 시작할까요?\n지금까지의 순위는 보관되고 모두 0층에서 다시 시작합니다.'))return;
+opmsg('챌린지 시작 중...');
+if(DEMO){chBegin(Date.now()+120000);opmsg('연습 모드: 2분 타워 챌린지');return;}
+const t0=Date.now();post({action:'twRound',admin:K,sec:120}).then(r=>{if(r&&r.ok){const off=(t0+Date.now())/2-r.srv;chBegin(r.until+off);opmsg('챌린지 시작 · 이전 기록 '+(r.archived||0)+'건 보관 후 0층부터');}else opmsg((r&&r.error)||'시작하지 못했습니다');}).catch(()=>opmsg('연결이 고르지 않습니다. 5를 다시 눌러 주세요.'));}
+function chTick(){if(chPhase==='run'){const s=Math.max(0,Math.ceil((chUntil-Date.now())/1000));$('chcd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('ch').classList.toggle('last',s<=10);if(s<=0){chPhase='end';chEndAt=Date.now();$('ch').className='end';chFetch();chRenderEnd();}}
+else if(chPhase==='end'){$('chnote').textContent=Date.now()-chEndAt>20000?'최종 결과':'마지막 판 집계 중…';}}
+function chRenderEnd(){const t=chTop,w=t[0];$('chres').innerHTML=w?'<div class="k">1위</div><div class="nm">'+esc(w.name)+'</div><div class="dp">'+esc(w.dept)+' · <b>'+w.best+'F</b></div>'+t.slice(1,3).map((x,i)=>'<div class="sm"><i>'+(i+2)+'위</i>'+esc(x.name)+' <span>'+esc(x.dept)+'</span><b>'+x.best+'F</b></div>').join(''):'<div class="dp" style="margin-top:40px">아직 기록이 없습니다</div>';}
+{const _sm=setMode;setMode=function(m){_sm(m);if(m!=='rank'&&chPhase==='end'){chPhase='idle';clearInterval(chPoll);}chShow();};}
+if(K&&!DEMO)post({action:'twBoard'}).then(b=>{if(b&&b.ok&&b.round&&b.round.until>b.srv){chBegin(b.round.until+(Date.now()-b.srv));}}).catch(()=>{});
+
 /* ---------- 운영 ---------- */
 function opmsg(s){$('opmsg').textContent=s;}
 function peekCtrl(){document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),5000);}
@@ -394,13 +429,14 @@ $('bDark').onclick=()=>dark(!document.body.classList.contains('dark'));
 $('bClr').onclick=()=>{if(!K&&!DEMO){opmsg('운영용 주소로 열어야 합니다');return;}if(!confirm('지금까지의 당첨 기록을 모두 지울까요? (연습 후에만 쓰세요)'))return;
   const done=()=>{winners=[];hist();$('win').classList.remove('on');$('idle').style.opacity=1;reels.forEach(r=>r.classList.remove('hit'));opmsg('당첨 기록을 모두 지웠습니다');};
   if(DEMO){done();return;}post({action:'inUndraw',admin:K,all:true}).then(r=>{if(r&&r.ok)done();else opmsg((r&&r.error)||'지우지 못했습니다');}).catch(()=>opmsg('연결이 고르지 않습니다'));};
-$('bGame').onclick=gameToggle;$('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
+$('bGame').onclick=gameToggle;$('bCh').onclick=chStart;$('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
 addEventListener('keydown',e=>{const k=e.key;
   if(mode==='wall'&&wallKey(k)){e.preventDefault();return;}
   if(k==='1')setMode('loop');else if(k==='2')setMode('rank');else if(k==='3')setMode('draw');else if(k==='4')setMode('wall');
   else if(k==='f'||k==='F'||k==='ㄹ')full();
   else if(k==='d'||k==='D'||k==='ㅇ')dark(!document.body.classList.contains('dark'));
 else if(k==='o'||k==='O'||k==='ㅐ')gameToggle();
+else if(k==='5')chStart();
   else if((k===' '||k==='Enter')&&mode==='draw'){e.preventDefault();roll();}});
 addEventListener('dblclick',e=>{if(!e.target.closest('.mc')&&!e.target.closest('#sp'))full();});addEventListener('click',wake);
 let mmT=0;addEventListener('mousemove',()=>{document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),3000);});
