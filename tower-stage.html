@@ -168,7 +168,7 @@ function render(b){OPEN=b.open;MODE=b.mode||'auto';D.t=b.total;D.p=b.players;
     $('list').innerHTML=top.slice(1,8).map((x,i)=>`<div class="row"><i>${String(i+2).padStart(2,'0')}</i><div><b>${esc(x.name)}</b><span>${esc(x.dept)}</span></div><em>${x.best}F</em></div>`).join('');}
   $('tot').textContent=fmt(b.total);$('pp').textContent=b.players;
   const tk=$('tick');
-  if(!OPEN){tk.innerHTML='<span class="closedmsg">타워 쌓기는 쉬는 시간에 다시 열립니다</span>';lastKey='';}
+  if(!OPEN){tk.innerHTML='<span class="closedmsg">타워 쌓기는 잠시 쉽니다 · 타워 챌린지 때 다시 열립니다</span>';lastKey='';}
   else if(b.last){const key=b.last.name+b.last.best;if(key!==lastKey){lastKey=key;tk.style.opacity=0;setTimeout(()=>{tk.innerHTML=`최근 기록 · ${esc(b.last.dept)} ${esc(b.last.name)} 님 <b>${b.last.best}F</b>`;tk.style.opacity=1},400)}}
   else tk.innerHTML='입장 <b>'+b.entrants+'</b>명';
   $('state').innerHTML=(K?'운영 화면 · ':'')+'게임 '+({auto:'자동(시간표)',open:'계속 열기',closed:'계속 닫기'}[MODE])+' · 지금 '+(OPEN?'<b>열림</b>':'닫힘')+(K?' · O 키: 자동 → 계속 열기 → 계속 닫기':'');}
