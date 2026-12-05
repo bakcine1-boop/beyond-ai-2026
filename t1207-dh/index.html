@@ -2,15 +2,17 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1인 다역에서, 1인 1팀으로 · 박대훈 · 2026.12.7 · v10</title>
+<title>1인 다역에서, 1인 1팀으로 · 박대훈 · 2026.12.7 · v11</title>
 <style>
+@font-face{font-family:S;src:url(fonts/NotoSerifKR-SemiBold.otf);font-weight:600}
+@font-face{font-family:S;src:url(fonts/NotoSerifKR-Bold.otf);font-weight:700}
 @font-face{font-family:P;src:url(fonts/Pretendard-Regular.otf);font-weight:400}
 @font-face{font-family:P;src:url(fonts/Pretendard-Medium.otf);font-weight:500}
 @font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.otf);font-weight:600}
 @font-face{font-family:P;src:url(fonts/Pretendard-Bold.otf);font-weight:700}
 @font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.otf);font-weight:800}
 @font-face{font-family:P;src:url(fonts/Pretendard-Black.otf);font-weight:900}
-:root{--blue:#0B4EA2;--blue2:#E9F0FA;--yel:#F5B301;--ink:#141414;--sub:#5B606A;--line:#E3E5EA;--navy:#0A1630;--e:cubic-bezier(.19,1,.22,1)}
+:root{--blue:#0B4EA2;--blue2:#E9F0FA;--yel:#F5B301;--ink:#141414;--sub:#5B606A;--line:#E3E5EA;--navy:#0C0E13;--e:cubic-bezier(.19,1,.22,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden;font-family:P,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#fff}
@@ -394,6 +396,124 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:P,sans-serif;c
 #ov.on ~ #ovx{display:block}
 [data-open],[data-play]{cursor:pointer}
 .opn{margin-left:auto;font-size:24px;font-weight:700;color:var(--blue)}
+
+/* v11 pilot */
+.pf{position:absolute;inset:0;z-index:0}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.p5 .pf{right:auto;width:46%}
+.p5 .pf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,48,0) 55%,rgba(10,22,48,1) 100%)}
+.p5 .body{left:960px;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.p5 .k{font-size:26px;font-weight:800;color:var(--yel)}
+.p5 .h{font-size:78px;margin-top:14px}
+.p5 .rep{margin-top:54px;display:grid;gap:0}
+.p5 .rep .r{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.p5 .rep .r b{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.p5 .rep .r span{font-size:30px;font-weight:800;color:#8FA0C0}
+.p5 .rep .r span s{color:#6F7E9C;text-decoration-color:var(--yel);text-decoration-thickness:4px;margin-right:14px}
+.p5 .rep .r span em{font-style:normal;color:#fff}
+.p5 .rep .r.me{border-top:3px solid var(--yel);margin-top:10px}
+.p5 .rep .r.me b{color:var(--yel)}
+.p5 .rep .r.me span{color:#fff;font-size:26px}
+.p5 .cap{position:absolute;left:110px;bottom:84px;z-index:3;font-size:24px;color:rgba(255,255,255,.8);font-weight:600}
+.p7{background:radial-gradient(1200px 800px at 25% 40%,#14254A 0%,#0A1630 60%)}
+.p7 .art7{position:absolute;left:110px;top:170px;width:640px;height:820px;overflow:hidden;transform:rotate(-2.2deg);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#fff;z-index:2}
+.p7 .art7 img{width:100%;display:block}
+.p7 .body{left:860px;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.p7 .k{font-size:26px;font-weight:800;color:var(--yel)}
+.p7 .h{font-size:76px;margin-top:14px}
+.p7 .chain{margin-top:56px;display:grid;gap:22px}
+.p7 .chain div{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:800;letter-spacing:-.02em}
+.p7 .chain i{font-style:normal;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:24px;color:#B7C3DA;flex:none}
+.p7 .chain small{font-size:24px;color:#8FA0C0;font-weight:600}
+.p7 .chain .me i{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.p7 .chain .me{color:var(--yel)}
+.p7 .src7{position:absolute;left:110px;bottom:50px;font-size:24px;color:#8FA0C0;font-weight:600;z-index:3}
+.p8 .pf:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,48,.82) 0%,rgba(10,22,48,.2) 34%,rgba(10,22,48,.25) 52%,rgba(10,22,48,.95) 82%)}
+.p8 .h{font-size:84px}
+.p8 .nums{position:absolute;left:0;right:0;bottom:120px;display:flex;align-items:flex-end;gap:44px}
+.p8 .nums .n{font-size:170px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--yel)}
+.p8 .nums .n.was{font-size:92px;color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-thickness:7px;text-decoration-color:var(--yel)}
+.p8 .nums .l{font-size:26px;font-weight:700;color:#D7DEEC;margin-top:14px}
+.p8 .nums .ar{font-size:60px;color:rgba(255,255,255,.6);padding-bottom:70px}
+.p8 .who{position:absolute;left:0;right:0;bottom:0;display:flex;gap:40px;font-size:26px;font-weight:700;color:#D7DEEC;border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
+.p8 .who b{color:var(--yel);font-weight:800;margin-right:12px}
+
+/* v11 pilot 2 : color, type, motion */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.bgph:after{background:linear-gradient(90deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.8) 50%,rgba(8,9,12,.58) 100%)!important}
+.bgph.strong:after{background:linear-gradient(180deg,rgba(8,9,12,.55),rgba(8,9,12,.82))!important}
+.hl{background:none!important;color:var(--blue)}
+.dk .hl{color:var(--yel)}
+.kb img{transform-origin:50% 50%}
+.on .kb img{animation:kb 16s cubic-bezier(.2,.6,.3,1) both}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.08)}}
+/* progress: 네 줄 */
+#prog{position:absolute;left:0;right:0;top:50px;display:none;justify-content:center;gap:34px;z-index:20;font:700 24px/1 P,sans-serif;pointer-events:none}
+#prog.show{display:flex}
+#prog span{position:relative;color:rgba(20,20,20,.35);transition:color .6s}
+#prog.dkm span{color:rgba(255,255,255,.35)}
+#prog span:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--yel);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.19,1,.22,1) .35s}
+#prog span.done:after{transform:scaleX(1)}
+#prog span.done{color:rgba(20,20,20,.45)}#prog.dkm span.done{color:rgba(255,255,255,.45)}
+#prog span.cur{color:var(--blue)}#prog.dkm span.cur{color:var(--yel)}
+#stage.pg4 .slide.on .top .sec{visibility:hidden}
+/* 5 */
+.p5 .pf:after{display:none}
+.p5{background:#0C0E13}
+/* 7 */
+.p7{background:#0C0E13!important}
+.p7 .art7{transform:rotate(-1.6deg);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.p7 .chain i{border:none!important;background:none!important;width:44px!important;height:auto!important;justify-content:flex-start!important;font-size:30px!important;font-weight:900;color:#6C7486!important;font-variant-numeric:tabular-nums}
+.p7 .chain .me i{color:var(--yel)!important}
+/* 8 */
+.p8 .pf:after{background:linear-gradient(180deg,rgba(8,9,12,.7) 0%,rgba(8,9,12,0) 26%,rgba(8,9,12,0) 50%,rgba(8,9,12,.88) 80%)!important}
+.p8 .nums .n{font-variant-numeric:tabular-nums}
+/* 20 가마 */
+.kq{font-family:S,serif!important;font-weight:700!important;letter-spacing:-.04em!important;font-size:108px!important;line-height:1.2!important}
+.kfut .qs{flex-direction:column;gap:10px!important}
+.kfut .qs span{background:none!important;border:none!important;padding:0!important;font-family:S,serif;font-weight:600!important;font-size:44px!important;color:#E9ECF2}
+.tw .ch{opacity:0}
+.tw .ch.v{opacity:1}
+
+/* v11 full dark */
+#stage{background:#0C0E13}
+.slide{background:#0C0E13}
+.dk{--ink:#F2F4F8;--sub:#9AA3B5;--line:rgba(255,255,255,.14);--blue:#9DBBFF;--blue2:rgba(157,187,255,.10)}
+.dk .top .sec{color:var(--yel)}
+.dk .pipe .p{background:rgba(255,255,255,.05)}
+.dk .pipe .p.ok{background:transparent;border:2px solid rgba(255,255,255,.55)}
+.dk .pipe .p.gap{background:rgba(245,179,1,.10);border-top:4px solid var(--yel)}
+.dk .chips span.plus{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff}
+.dk .bo .fr,.dk .wall .w .fr,.dk .tp .fr{border-color:#262A33;background:#262A33}
+.dk .aft .strip div{background:rgba(0,0,0,.78);color:#fff}
+.dk .aft .nm span{background:rgba(255,255,255,.08);color:#F2F4F8}
+.dk .ir .bar,.dk .irv .bar{background:#1A1D24;color:#9AA3B5}
+.dk .ir .bar i,.dk .irv .bar i{background:#3A3F4A}
+.dk .irv .src,.dk .ir .src,.dk .eqn,.dk .mech{background:rgba(255,255,255,.05);border-left-color:var(--yel)}
+.dk .irv .src b,.dk .ir .src b{color:var(--yel)}
+.dk .six .r:first-child,.dk .outs3 .r:first-child,.dk .eql .r:first-child,.dk .steps7 .r:first-child{border-top-color:rgba(255,255,255,.6)}
+.dk .flow5,.dk .four4,.dk .mong,.dk .book{border-top-color:rgba(255,255,255,.6)}
+.dk .aft > div{border-top-color:rgba(255,255,255,.7)}
+.dk .tn .art,.dk .irv .browser{box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.dk .vbox{box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.dk .ws img,.dk .proc6 img,.dk .gal img{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.dk .qrmini img{background:#fff;padding:6px}
+/* 14 bento */
+.bento{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:322px 322px;gap:18px;margin-top:34px}
+.bento .w{position:relative;border-radius:16px;overflow:hidden;background:#15181F}
+.bento .w.big{grid-column:span 2;grid-row:span 2}
+.bento .w .fr{position:absolute;inset:0;height:auto!important;border:0!important;border-radius:0!important;background:#15181F!important}
+.bento .w .fr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.bento .w .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;background:linear-gradient(180deg,rgba(12,14,19,0),rgba(12,14,19,.92) 55%)}
+.bento .w .t{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em;color:#fff}
+.bento .w.me .t{color:var(--yel)}
+.bento .w .d{font-size:24px;color:#B7C0D0;font-weight:600}
+.bento .w.big .t{font-size:34px}
+.bento .w.note{background:#1A1508;border:1px solid rgba(245,179,1,.45);padding:22px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.bento .w.note i{font-style:normal;font-size:24px;color:var(--yel);font-weight:800}
+.bento .w.note b{font-size:30px;font-weight:900;line-height:1.3;margin-top:10px;letter-spacing:-.02em}
+.dk .cv .lab{color:var(--yel)}
+.bento .w.note b{font-size:28px}
 /* presenter */
 .blk{position:fixed;inset:0;background:#000;z-index:99;display:none}.blk.on{display:block}
 body.pv{background:#111;color:#eee;overflow:auto}
@@ -410,13 +530,13 @@ body.pv{background:#111;color:#eee;overflow:auto}
 <div id="stage">
 
 <!-- 1 표지 -->
-<section class="slide" data-title="표지" data-notes="[0:00 · 30초]
+<section class="slide dk" data-title="표지" data-notes="[0:00 · 30초]
 안녕하십니까. 콘텐츠지원국 박대훈입니다.
 방금 부사장님께서 AI로 콘텐츠를 만드는 큰 방향을 보여 주셨습니다. 저는 그 AI가 광역본부 한 사람의 일을 실제로 어떻게 바꿨는지, 제가 만든 결과물로 보여 드리겠습니다.
 제목은 ‘1인 다역에서, 1인 1팀으로’입니다. 지금 화면의 사진은 신앙유산 인터뷰 현장입니다. 한 사람이 조명 두 대와 카메라를 세우고, 어르신의 이야기를 듣고 있습니다.">
  <div class="cv">
   <div class="l">
-   <img src="img/cts.png" alt="" style="height:40px;width:auto;align-self:flex-start" class="fu">
+   <img src="img/cts_w.png" alt="" style="height:40px;width:auto;align-self:flex-start" class="fu">
    <div class="lab fu" style="--d:150">광역본부 AI 지식·활용 페스티벌 · 사례 발표</div>
    <div class="h fu" style="--d:300">1인 다역에서,<br><span class="hl">1인 1팀으로</span></div>
    <div class="sub fu" style="--d:600">사람이, 시간이, 장비가, 해 본 적이 없어서<br>못 하던 일을 넘어선 1년</div>
@@ -453,9 +573,9 @@ body.pv{background:#111;color:#eee;overflow:auto}
 
 
 <!-- 4 지사의 OSMU -->
-<section class="slide" data-title="지사의 OSMU: 늘 밀린 일" data-notes="[1:30 · 40초] (짧게)
+<section class="slide dk" data-title="지사의 OSMU: 늘 밀린 일" data-notes="[1:30 · 40초] (짧게)
 촬영과 편집은 6mm가 해결했습니다. 그런데 유튜브에 올리고, 썸네일과 제목을 달고, 채널과 SNS를 관리하는 일은 늘 밀렸습니다. 한 사람이 다 하기엔 시간이 없었습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">지사의 OSMU</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">지사의 OSMU</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">찍고 편집하는 데서 끝나지 않았습니다.<br>올리고 관리하는 일은 <span>늘 밀렸습니다</span></div>
   <div class="pipe">
@@ -477,12 +597,12 @@ body.pv{background:#111;color:#eee;overflow:auto}
 
 
 <!-- 5 11.9 -->
-<section class="slide" data-title="전환점 11.9" data-notes="[2:10 · 1분] (짧게)
+<section class="slide dk" data-title="전환점 11.9" data-notes="[2:10 · 1분] (짧게)
 그걸 바꾼 계기가 11월 9일 킥오프 워크숍입니다. 전국 12개 지사가 대전에 모여 어사이드를 설치하고 실습했습니다. 말로 시키면 브라우저 안에서 일하는 AI입니다.
 그 뒤 한 달 동안 교육받은 모든 분이 결과물을 냈고, 오늘 전원이 발표합니다. 한 사람이 일을 더 떠안은 게 아니라, 한 사람 곁에 팀이 생겼습니다. 1인 다역에서, 1인 1팀으로.
 포스터의 네 줄, 사람이, 시간이, 장비가, 해 본 적이 없어서. 이 순서대로 보여 드리겠습니다.
 ※ 총국별 줌 스터디를 실제로 했다면 한마디 덧붙이세요">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">전환점</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">전환점</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">2026년 11월 9일, 한 사람 곁에 <span class="hl">팀이 생겼습니다</span></div>
   <div class="ws" style="height:540px">
@@ -501,38 +621,34 @@ body.pv{background:#111;color:#eee;overflow:auto}
 
 
 <!-- 6a 신앙의 유산 -->
-<section class="slide" data-title="사람이 없어서: 신앙의 유산" data-notes="[3:10 · 1분 20초]
+<section class="slide dk p5" data-title="사람이 없어서: 신앙의 유산" data-notes="[3:10 · 1분 20초]
 첫째, 사람이 없어서입니다. 제 주 업무는 교회의 역사를 기록하는 신앙의 유산입니다.
 예전에는 작가, 성우, 조연출이 함께 있어야 만들 수 있는 일이었습니다. 지금은 혼자 만듭니다.
 제안서 작성, 구성, 인터뷰 질문지 작성, 대본 작성, 성우 더빙, 자막 제작, 자동 편집까지 AI로 합니다. 조연출이 자막을 뽑고, 디자인하고, 종편에서 얹던 일도 AI가 합니다.
 제가 하는 일은 현장에 가서 찍고, 어르신들의 이야기를 듣고, 마지막에 검수하는 것입니다.
 한 편에 걸리는 시간은 예전과 비슷할 수도 있습니다. 달라진 건, 편집을 맡겨 놓고 그 시간에 다른 일을 한다는 겁니다. 그리고 한 편을 만들 때마다 작업 방식이 쌓여서, 갈수록 더 믿고 맡길 수 있습니다. 오후 발표에서는 신앙의 유산 쇼츠 이야기도 나옵니다.
 솔직히 작가료와 성우료가 들던 자리라 마음이 편하지만은 않습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
+ <div class="pf kb ri" style="--d:100"><img src="img/IMG_5560.jpg" alt="" style="object-position:58% 50%"></div>
+ <div class="cap">신앙유산 인터뷰 현장</div>
+ <div class="top" style="left:960px"><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
  <div class="body">
-  <div class="h h2 fu">신앙의 유산, 작가·성우·조연출 없이 <span class="hl">혼자</span> 만듭니다</div>
-  <div class="solo">
-   <div class="ph ri" style="--d:200"><img src="img/IMG_5560.jpg" alt="" style="object-position:55% 50%"><div class="phcap">신앙유산 인터뷰 현장</div></div>
-   <div class="steps7">
-    <div class="r fu" style="--d:350"><i>01</i><b>제안서 작성</b><span><em>AI</em></span></div>
-    <div class="r fu" style="--d:420"><i>02</i><b>구성</b><span><s>작가</s><em>AI</em></span></div>
-    <div class="r fu" style="--d:490"><i>03</i><b>인터뷰 질문지</b><span><s>작가</s><em>AI</em></span></div>
-    <div class="r fu" style="--d:560"><i>04</i><b>대본</b><span><s>작가</s><em>AI</em></span></div>
-    <div class="r fu" style="--d:630"><i>05</i><b>성우 더빙</b><span><s>성우</s><em>AI</em></span></div>
-    <div class="r fu" style="--d:700"><i>06</i><b>자막 제작</b><span><s>조연출</s><em>AI</em></span></div>
-    <div class="r fu" style="--d:770"><i>07</i><b>자동 편집</b><span><s>조연출</s><em>AI</em></span></div>
-    <div class="r me fu" style="--d:900"><i>나</i><b>촬영 · 인터뷰 · 검수</b><span><em>편집은 맡기고, 그 시간에 다른 일</em></span></div>
-   </div>
+  <div class="k fu" style="--d:200">신앙의 유산</div>
+  <div class="h fu" style="--d:300">작가·성우·조연출 없이,<br><span class="hl">혼자</span> 만듭니다</div>
+  <div class="rep">
+   <div class="r fu" style="--d:500"><b>구성 · 질문지 · 대본</b><span><s>작가</s><em>AI</em></span></div>
+   <div class="r fu" style="--d:620"><b>성우 더빙</b><span><s>성우</s><em>AI</em></span></div>
+   <div class="r fu" style="--d:740"><b>자막 · 편집</b><span><s>조연출</s><em>AI</em></span></div>
+   <div class="r me fu" style="--d:950"><b>촬영 · 인터뷰 · 검수</b><span>편집은 맡기고, 그 시간에 다른 일</span></div>
   </div>
  </div>
 </section>
 
 <!-- 6b 한 편이 만들어지기까지 -->
-<section class="slide" data-title="사람이 없어서: 한 편이 만들어지기까지" data-notes="[4:30 · 40초] (짧게)
+<section class="slide dk" data-title="사람이 없어서: 한 편이 만들어지기까지" data-notes="[4:30 · 40초] (짧게)
 실제 문서입니다. 전주 양정교회 40주년 제안서, 구성안, 질문지, 대본 아홉 번째 판, 인터뷰 자막까지 모두 AI와 함께 만들었습니다.
 예전엔 오타 하나 때문에 AI 자막을 방송에 못 썼는데, 요즘은 오타를 거의 찾지 못합니다. 그래도 마지막 확인은 사람이 합니다.
 같은 방식으로 새로남, 이리신광, 성환교회, 그리고 후원자 이야기까지 만들었습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">한 편이 만들어지기까지, <span>전부 한 사람</span>이</div>
   <div class="proc6">
@@ -553,7 +669,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
   </div>
  </div>
 </section>
-<section class="slide" data-title="사람이 없어서: 투데이N 기사" data-notes="[5:10 · 1분 20초]
+<section class="slide dk p7" data-title="사람이 없어서: 투데이N 기사" data-notes="[5:10 · 1분 20초]
 [선택] 기사 화면을 클릭하면 실제 기사 페이지가 열림(인터넷 필요). 오른쪽 위 &#x27;닫기&#x27;로 돌아옴
 사람이 없어서 못 하던 일이 하나 더 있습니다. 투데이N 기사입니다.
 저는 기사를 한 번도 써 본 적이 없습니다. 제목 뽑고, 본문 쓰고, 사진 고르고, 할 게 너무 많아서 손도 못 대던 일이었습니다. 그래서 윤희준 팀장님 아이디를 빌려 시험 삼아 올려 봤고, 지금은 꾸준히 올리고 있습니다.
@@ -561,40 +677,38 @@ body.pv{background:#111;color:#eee;overflow:auto}
 기사를 써 본 적 없는 사람이 자동화로 기자가 된 사례, 바로 저입니다.
 다만 승인 버튼은 제가 누릅니다. 기사에 대한 책임은 사람에게 있으니까요.
 ※ 화면의 기자명 부분은 흐리게 처리함">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
+ <div class="art7 ri" style="--d:200" data-open="https://www.todayn.net/news/articleView.html?idxno=432448"><img src="img/todayn.jpg" alt=""></div>
+ <div class="src7">투데이N · 2026.12.3 · 천안 성환교회 창립 110주년 ↗</div>
  <div class="body">
-  <div class="h h2 fu">기사를 써 본 적 없는 제가, 기자가 됐습니다</div>
-  <div class="tn">
-   <div class="ri" style="--d:200" data-open="https://www.todayn.net/news/articleView.html?idxno=432448"><div class="art"><img src="img/todayn.jpg" alt=""></div><div class="cap">투데이N · 2026.12.3 · 천안 성환교회 창립 110주년 <span style="color:var(--blue);font-weight:700">↗</span></div></div>
-   <div class="six">
-    <div class="r fu" style="--d:400"><i>01</i><b>교회 홈페이지 · 주보 읽기</b><span>뉴스거리 찾기</span></div>
-    <div class="r fu" style="--d:480"><i>02</i><b>기사 초안</b><span>교회 자료 기준</span></div>
-    <div class="r fu" style="--d:560"><i>03</i><b>사진 고르기</b><span>교회 사진 · 클립아트코리아</span></div>
-    <div class="r fu" style="--d:640"><i>04</i><b>투데이N 등록 · 예약</b><span></span></div>
-    <div class="r fu" style="--d:720"><i>05</i><b>카톡으로 받아 확인</b><span></span></div>
-    <div class="r me fu" style="--d:820"><i>사람</i><b>승인은 제가 누릅니다</b><span>책임은 사람에게</span></div>
-   </div>
+  <div class="k fu" style="--d:200">투데이N</div>
+  <div class="h fu" style="--d:300">기사를 써 본 적 없는 제가,<br><span class="hl">기자</span>가 됐습니다</div>
+  <div class="chain">
+   <div class="fu" style="--d:500"><i>1</i>교회 홈페이지 · 주보 읽기 <small>뉴스거리 찾기</small></div>
+   <div class="fu" style="--d:600"><i>2</i>기사 초안 <small>교회 자료 기준</small></div>
+   <div class="fu" style="--d:700"><i>3</i>사진 고르기 <small>교회 사진 · 클립아트코리아</small></div>
+   <div class="fu" style="--d:800"><i>4</i>등록 · 예약 → 카톡으로 확인</div>
+   <div class="me fu" style="--d:950"><i>→</i>승인은 사람이 누릅니다</div>
   </div>
  </div>
 </section>
 
 <!-- 7 사람 -->
-<section class="slide" data-title="사람이 없어서: 피아워십" data-notes="[6:30 · 30초] (짧게)
+<section class="slide dk p8" data-title="사람이 없어서: 피아워십" data-notes="[6:30 · 30초] (짧게)
 행사도 마찬가지입니다. 피아워십 찬양집회, 신청 페이지부터 결과보고서까지 AI와 함께 맡았습니다. 1천 명을 예상했는데 3,449명이 사전 등록했고, 현장에는 4천 5백 명이 모였습니다. 중계는 제작팀이, 보도는 김지호 기자가 함께했습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
+ <div class="pf kb"><img src="img/crowd.jpg" alt="" style="object-position:50% 60%"></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">01 · 사람이 없어서</div><div class="pg"></div></div>
  <div class="body">
-  <div class="h h2 fu">행사 하나, 한 사람이 <span>네 사람 몫</span>을</div>
-  <div class="fia">
-   <div class="ph ri" style="--d:200"><img src="img/crowd.jpg" alt=""><div class="lab"><div style="font-size:24px;font-weight:600;opacity:.85">피아워십 찬양집회 · 2026.10.3 · 홍성 내포 · 사진 CTS</div><div class="fiaflow"><div><div class="was">1,000</div><div style="font-size:24px;font-weight:600;opacity:.9">처음 예상</div></div><div class="ar">→</div><div><div class="bign">3,449</div><div style="font-size:24px;font-weight:600;opacity:.9">사전 등록 · 346개 교회</div></div><div class="ar">→</div><div><div class="bign">4,500</div><div style="font-size:24px;font-weight:600;opacity:.9">현장</div></div></div></div></div>
-   <div class="six">
-    <div class="r fu" style="--d:400"><i>01</i><b>신청 페이지 · 홍보</b><span>말로 만든 웹</span></div>
-    <div class="r fu" style="--d:470"><i>02</i><b>신청자 관리</b><span></span></div>
-    <div class="r fu" style="--d:540"><i>03</i><b>LED 가사 운영</b><span>직접 만든 가사 프로그램</span></div>
-    <div class="r fu" style="--d:610"><i>04</i><b>결과보고서</b><span></span></div>
-    <div class="r team fu" style="--d:700"><i>함께</i><b>현장 중계</b><span>제작팀</span></div>
-    <div class="r team fu" style="--d:770"><i>함께</i><b>CTS뉴스 보도</b><span>김지호 기자 · 채널 8위, 16만 회</span></div>
-   </div>
+  <div class="h fu">행사 하나, 한 사람이 <span class="hl">네 사람 몫</span>을</div>
+  <div class="sub fu" style="--d:200;margin-top:14px;font-size:28px;color:rgba(255,255,255,.88)">피아워십 찬양집회 · 2026.10.3 · 홍성 내포 · 사진 CTS</div>
+  <div class="nums">
+   <div class="fu" style="--d:500"><div class="n was">1,000</div><div class="l">처음 예상</div></div>
+   <div class="ar fu" style="--d:600">→</div>
+   <div class="fu" style="--d:700"><div class="n" data-count="3449">3,449</div><div class="l">사전 등록 · 346개 교회</div></div>
+   <div class="ar fu" style="--d:800">→</div>
+   <div class="fu" style="--d:900"><div class="n" data-count="4500">4,500</div><div class="l">현장</div></div>
   </div>
+  <div class="who fu" style="--d:1100"><span><b>제 몫</b>신청 페이지 · 신청자 관리 · LED 가사 · 결과보고서</span><span><b>함께</b>중계 제작팀 · 보도 김지호 기자</span></div>
  </div>
 </section>
 
@@ -607,14 +721,14 @@ body.pv{background:#111;color:#eee;overflow:auto}
   <div class="poster"><div style="font-size:26px;font-weight:700;opacity:.85">02 · 시간이 없어서 · 대전 새로남교회 창립 40주년 기념영상 · 앞부분</div><div class="h">다음 사람에게로</div><div class="sub">스마트폰 인터뷰 · AI 대본·내레이션·자막 · 사진이 없던 장면은 AI로 다시 그림</div></div>
  </div>
 </section>
-<section class="slide" data-title="시간이 없어서: 이리신광 헌정 페이지" data-notes="[8:26 · 1분 40초] (페이지 둘러보기 영상 자동 재생 · 75초 · 소리 없음)
+<section class="slide dk" data-title="시간이 없어서: 이리신광 헌정 페이지" data-notes="[8:26 · 1분 40초] (페이지 둘러보기 영상 자동 재생 · 75초 · 소리 없음)
 [선택] 브라우저 화면을 마우스로 클릭하면 실제 페이지가 전체 화면으로 열림(인터넷 필요). 마우스 휠로 내려 보고, 오른쪽 위 '닫기'를 눌러 돌아옴. 시간 +30초~1분
 이리신광교회 80주년도 같은 결로 만들었습니다. 한 번 찍은 인터뷰와 촬영본, 교회가 가진 자료가 원소스입니다. 여기서 기념영상과 확장판 다큐가 나왔고, 같은 원소스로 이 헌정 페이지를 만들었습니다.
 (화면을 따라) 맨 위는 &#x27;은혜 80년, 선교 100년&#x27;입니다. 여든 해를 다섯 장면으로 걷습니다. 1946년 마흔다섯 성도에서 시작해 선교 100년까지.
 여든 해를 이어 온 일곱 목자, 자리를 지켜 온 성도들의 한마디, 목소리로 듣는 여든 해 다큐, 그날의 예배 실황과 사진.
 아이들을 위한 80년 퀴즈가 있고, 선교를 위해 존재하는 교회, 마지막은 성도들이 직접 답한 &#x27;당신에게 신광교회는&#x27;입니다.
 영상은 한 번 틀면 끝나지만, 페이지는 교회가 계속 여는 기록관입니다. 추가 제작비 없이, 같은 원소스로 만들었습니다. 궁금하신 분은 나중에 QR로 열어 보세요.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">02 · 시간이 없어서 · OSMU</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">02 · 시간이 없어서 · OSMU</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">한 번 찍은 것이, 영상이 되고 <span class="hl">기록관</span>이 됩니다</div>
   <div class="irv">
@@ -634,14 +748,14 @@ body.pv{background:#111;color:#eee;overflow:auto}
 </section>
 
 <!-- 8 시간: 설교 -->
-<section class="slide" data-title="시간이 없어서: 설교 한 편의 일주일" data-notes="[10:06 · 1분 30초]
+<section class="slide dk" data-title="시간이 없어서: 설교 한 편의 일주일" data-notes="[10:06 · 1분 30초]
 [선택] 오른쪽 아래 광고영상 칸을 클릭하면 소리와 함께 전체 재생(1분 57초). 20~30초만 보고 → 키나 Esc로 닫기
 교회에서는 매주 합니다.
 미국 메릴랜드 베다니 한인연합감리교회와 매주 해 본 일입니다. 제가 경험을 쌓으려고 시험해 본 현장이고, 어사이드 교육 때 보여 드린 사례도 여기서 나왔습니다.
 11월 22일 추수감사주일 설교 한 편입니다. 먼저 설교를 받아쓰기로 한 번 글로 만들고 틀린 말을 고칩니다. 이 한 벌이 원소스입니다.
 본편은 앞에 훅을 세우고, 방송국 수준으로 자막을 넣어 롱폼으로 다시 편집합니다. 쇼츠는 매주 몽타주와 모션그래픽, 두 편을 만듭니다. 화면의 「빨리 가서 씻고 와」는 1천 회 넘게 봤습니다. (조회수는 12월 4일 기준) 그리고 ‘주일 이후’라는 웹페이지로 만들어 성도들에게 카톡으로 보냅니다. 주보가 오면 주간 광고영상도 만듭니다. 성우 더빙과 자막까지 들어갑니다. 이렇게 쌓인 여러 편을 모아 설교집을 만들고 있습니다.
 설교 한 편이 일주일 내내 일합니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">02 · 시간이 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">02 · 시간이 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">설교 한 편이, <span class="hl">일주일 내내</span> 일합니다</div>
   <div class="bmap2">
@@ -661,9 +775,9 @@ body.pv{background:#111;color:#eee;overflow:auto}
 </section>
 
 <!-- 9 시간: 아홉 교회 -->
-<section class="slide" data-title="시간이 없어서: 경북 아홉 교회" data-notes="[11:36 · 30초] (짧게)
+<section class="slide dk" data-title="시간이 없어서: 경북 아홉 교회" data-notes="[11:36 · 30초] (짧게)
 한 교회에서 해 본 방식을 CTS 업무로 넓혔습니다. CTS경북방송과 함께 경북 아홉 교회의 설교를 매주 쇼츠로 만듭니다. 한 편을 끝까지 세운 뒤에 여러 편으로 갑니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">02 · 시간이 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">02 · 시간이 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">매주, <span>아홉 교회</span>의 설교가 쇼츠가 됩니다</div>
   <div class="nine">
@@ -683,9 +797,9 @@ body.pv{background:#111;color:#eee;overflow:auto}
 </section>
 
 <!-- 10 장비 -->
-<section class="slide" data-title="장비가 없어서" data-notes="[12:06 · 영상 29초 + 25초] (영상 자동 재생 · K = 멈춤/재생 · 짧게)
+<section class="slide dk" data-title="장비가 없어서" data-notes="[12:06 · 영상 29초 + 25초] (영상 자동 재생 · K = 멈춤/재생 · 짧게)
 셋째, 장비가 없어서입니다. 카메라가 갈 수 없는 과거를, 교회 어른들의 증언으로 다시 그렸습니다. 녹음실과 종편실 대신 노트북 한 대로, 그리고 마지막에 보실 후원자 영상은 스마트폰 한 대로 찍었습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">03 · 장비가 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">03 · 장비가 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">카메라가 없던 자리에도, <span>기록</span>을 남깁니다</div>
   <div class="eqw">
@@ -701,27 +815,15 @@ body.pv{background:#111;color:#eee;overflow:auto}
 </section>
 
 <!-- 11 해 본 적: 말로 만든 페이지 -->
-<section class="slide" data-title="해 본 적이 없어서: 말로 만든 페이지들" data-notes="[13:00 · 50초]
+<section class="slide dk" data-title="해 본 적이 없어서: 말로 만든 페이지들" data-notes="[13:00 · 50초]
 넷째, 해 본 적이 없어서입니다. 저는 코딩을 해 본 적이 없습니다.
 그런데 오늘 점심 신청, 입장 QR과 행운 번호, 아까 회장님께서 뽑으신 추첨 화면, 제작물 보드까지, 여러분은 이미 말로 만든 페이지를 쓰셨습니다.
 그 결실 하나, 대전도안교회와 몽골 청년 일곱 명의 장학 결연이 모두 맺어졌습니다.
 포스터는 17판까지 갔습니다. AI가 줄여 준 건 만드는 시간이지, 판단하는 시간은 아니었습니다.">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">04 · 해 본 적이 없어서</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">04 · 해 본 적이 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">말로 만든 페이지들, <span>오늘 여러분이 쓰신 것</span>까지</div>
-  <div class="wall">
-   <div class="w me fu" style="--d:200"><div class="fr"><img src="img/lunch_full.jpg" alt=""></div><div class="t">점심 신청</div><div class="d">오늘 쓰신 것</div></div>
-   <div class="w me fu" style="--d:260"><div class="fr"><img src="img/tower_top.jpg" alt=""></div><div class="t">입장 · 행운 번호</div><div class="d">오늘 쓰신 것</div></div>
-   <div class="w me fu" style="--d:320"><div class="fr"><img src="img/board_full.jpg" alt=""></div><div class="t">제작물 보드</div><div class="d">오늘 쓰신 것</div></div>
-   <div class="w fu" style="--d:380"><div class="fr"><img src="img/ph_fia.jpg" alt=""></div><div class="t">피아워십 신청</div><div class="d">3,449명 사전 등록</div></div>
-   <div class="w me fu" style="--d:440"><div class="fr"><img src="img/pg_l1109.jpg" alt=""></div><div class="t">11.9 워크숍 안내</div><div class="d">그날 쓰신 것</div></div>
-   <div class="w fu" style="--d:500"><div class="fr"><img src="img/pg_daehang.jpg" alt=""></div><div class="t">대항교회 「선한 손」</div><div class="d">기억 아카이브</div></div>
-   <div class="w fu" style="--d:560"><div class="fr"><img src="img/pg_esther.jpg" alt=""></div><div class="t">박에스더</div><div class="d">인물 소개</div></div>
-   <div class="w me fu" style="--d:620"><div class="fr"><img src="img/pg_w1109.jpg" alt=""></div><div class="t">웹툰 「세 겹 줄」</div><div class="d">11.9 워크숍 특별편</div></div>
-   <div class="w fu" style="--d:680"><div class="fr"><img src="img/ph_eck.jpg" alt=""></div><div class="t">엘리콧 한국학교</div><div class="d">메릴랜드</div></div>
-   <div class="w fu" style="--d:740"><div class="fr"><img src="img/pg_toon.jpg" alt=""></div><div class="t">베다니 웹툰</div><div class="d">새가족 교육 63화</div></div>
-  </div>
-  <div class="mong fu" style="--d:900"><i>여러 페이지를 만들어 본 결실</i><span>대전도안교회와 몽골 청년 일곱 명, 장학 결연이 모두 맺어졌습니다</span></div>
+  <div class="bento"><div class="w me big fu" style="--d:200"><div class="fr"><img src="img/lunch_full.jpg" alt=""></div><div class="cap"><div class="t">점심 신청</div><div class="d">오늘 쓰신 것</div></div></div><div class="w me fu" style="--d:260"><div class="fr"><img src="img/tower_top.jpg" alt=""></div><div class="cap"><div class="t">입장 · 행운 번호</div><div class="d">오늘 쓰신 것</div></div></div><div class="w me fu" style="--d:310"><div class="fr"><img src="img/board_full.jpg" alt=""></div><div class="cap"><div class="t">제작물 보드</div><div class="d">오늘 쓰신 것</div></div></div><div class="w fu" style="--d:360"><div class="fr"><img src="img/ph_fia.jpg" alt=""></div><div class="cap"><div class="t">피아워십 신청</div><div class="d">3,449명 사전 등록</div></div></div><div class="w me fu" style="--d:410"><div class="fr"><img src="img/pg_l1109.jpg" alt=""></div><div class="cap"><div class="t">11.9 워크숍 안내</div><div class="d">그날 쓰신 것</div></div></div><div class="w fu" style="--d:460"><div class="fr"><img src="img/pg_daehang.jpg" alt=""></div><div class="cap"><div class="t">대항교회 「선한 손」</div><div class="d">기억 아카이브</div></div></div><div class="w fu" style="--d:510"><div class="fr"><img src="img/pg_esther.jpg" alt=""></div><div class="cap"><div class="t">박에스더</div><div class="d">인물 소개</div></div></div><div class="w me fu" style="--d:560"><div class="fr"><img src="img/pg_w1109.jpg" alt=""></div><div class="cap"><div class="t">웹툰 「세 겹 줄」</div><div class="d">11.9 워크숍 특별편</div></div></div><div class="w fu" style="--d:610"><div class="fr"><img src="img/ph_eck.jpg" alt=""></div><div class="cap"><div class="t">엘리콧 한국학교</div><div class="d">메릴랜드</div></div></div><div class="w fu" style="--d:660"><div class="fr"><img src="img/pg_toon.jpg" alt=""></div><div class="cap"><div class="t">베다니 웹툰</div><div class="d">새가족 교육 63화</div></div></div><div class="w note fu" style="--d:800"><i>여러 페이지를 만들어 본 결실</i><b>몽골 청년 일곱 명, 장학 결연이 모두 맺어졌습니다</b><div class="d" style="margin-top:8px">대전도안교회</div></div></div>
  </div>
 </section>
 
@@ -774,12 +876,12 @@ body.pv{background:#111;color:#eee;overflow:auto}
 
 
 <!-- 15 그래서: 오후 예고 -->
-<section class="slide" data-title="그래서: 오후 예고" data-notes="[17:09 · 1분]
+<section class="slide dk" data-title="그래서: 오후 예고" data-notes="[17:09 · 1분]
 제 이야기는 여기까지입니다. 제 화면이 한 사람의 1년이라면, 오늘은 동료들의 한 달이 나옵니다. 각자의 현장에서 해낸 것은 모두 본인들의 몫입니다.
 이어서 오전 세 분, 오후에는 영남, 호남, 중부 총국과 행정팀, 설교편집팀이 발표합니다.
 혼자 다 해 보니 제가 병목이었습니다. 1인 1팀은 혼자 가자는 말이 아니라, 그 팀들이 다시 함께 가자는 말입니다.
 ※ 이름은 총국별 지사장·팀장·직급순(국장님 지정). 노찬영 총국장은 오전 발표와 오후 총국 소개">
- <div class="top"><img src="img/cts.png" alt=""><div class="sec">그래서 · 이어지는 발표</div><div class="pg"></div></div>
+ <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">그래서 · 이어지는 발표</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">진짜 이야기는, 이어서 나옵니다</div>
   <div class="morn fu" style="--d:200"><i>이어서 오전</i><span><b>홍석진</b> 부흥어게인</span><span><b>노찬영</b> 지사 AI 업무 혁신</span><span><b>박지양</b> 뉴스 제작</span></div>
@@ -802,15 +904,15 @@ body.pv{background:#111;color:#eee;overflow:auto}
 저에게 AI는 넘볼 수 없던 일까지 해내게 해 준 도구였습니다. 그런데 지난달에는 AI로 만든 노래가 멜론과 인기가요 1위에 올랐습니다. 1위를 했는데 무대에 설 가수가 없었습니다. 만드는 일의 값은 점점 떨어질 겁니다. 남는 건 현장입니다. 지난 금요일 부흥어게인 현장에서 그걸 다시 느꼈습니다. 바로 다음 순서에 홍석진 지사장님이 그 이야기를 해 주실 겁니다.
 그 현장에서 만난 한 분을 소개합니다. 충남 서산의 임징래 장로님입니다. 스마트폰 한 대로 찍었습니다.
 ※ 머무르 「꿈꾸던 어른이 되었나요?」 11/13 멜론 톱100 1위, 11/29 SBS 인기가요 1위(헤럴드경제·머니투데이)">
- <div class="bgph strong"><img src="img/IMG_5560.jpg" alt=""></div>
+ <div class="bgph strong kb"><img src="img/IMG_5560.jpg" alt=""></div>
  <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">그리고, 현장</div><div class="pg"></div></div>
  <div class="body">
   <div class="kq fu">“가마를 타고<br>교회에 다니셨다고요?”</div>
   <div class="ksub fu" style="--d:300">1950~60년대 · 하회교회 인터뷰에서 들은 어느 장로님 이야기</div>
   <div class="kfut"><div class="lab fu" style="--d:900">수십 년 뒤, 후배들은 이렇게 물을지도 모릅니다</div>
-   <div class="qs"><span class="fu" style="--d:1300">“테이프를 본사로 부쳤다고요?”</span><span class="fu" style="--d:1700">“인터뷰를 사람이 받아 적었다고요?”</span><span class="fu" style="--d:2100">“쇼츠를 밤새 만들었다고요?”</span></div>
+   <div class="qs"><span class="tw" data-tw="1400">“테이프를 본사로 부쳤다고요?”</span><span class="tw" data-tw="2900">“인터뷰를 사람이 받아 적었다고요?”</span><span class="tw" data-tw="4600">“쇼츠를 밤새 만들었다고요?”</span></div>
   </div>
-  <div class="foot fu" style="--d:2800"><b>만드는 일의 값은 떨어지고, 남는 건 <em style="font-style:normal;color:var(--yel);font-size:inherit">현장</em>입니다</b><span>2026.11 · AI 노래가 멜론·인기가요 1위, 무대에 설 가수는 없었습니다</span></div>
+  <div class="foot fu" style="--d:6400"><b>만드는 일의 값은 떨어지고, 남는 건 <em style="font-style:normal;color:var(--yel);font-size:inherit">현장</em>입니다</b><span>2026.11 · AI 노래가 멜론·인기가요 1위, 무대에 설 가수는 없었습니다</span></div>
  </div>
 </section>
 <section class="slide dk" data-title="장로님 영상 「아까운 거 없어」" data-notes="[19:29 · 영상 3분 10초]
@@ -888,6 +990,27 @@ document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{co
   if(['Escape','ArrowRight','ArrowLeft','PageDown','PageUp','Enter'].includes(k)){e.preventDefault();e.stopImmediatePropagation();close();return}
   if(k===' '||k==='k'||k==='K'){const v=ov.querySelector('video');if(v){e.preventDefault();e.stopImmediatePropagation();v.paused?v.play():v.pause();}else{e.stopImmediatePropagation();}}
   else e.stopImmediatePropagation();},true);
+})();
+</script>
+
+<script>
+(function(){
+ const st=document.getElementById('stage');const SL=[...document.querySelectorAll('.slide')];
+ const pr=document.createElement('div');pr.id='prog';pr.innerHTML='<span>사람이 없어서</span><span>시간이 없어서</span><span>장비가 없어서</span><span>해 본 적이 없어서</span>';st.appendChild(pr);
+ const ps=[...pr.children];
+ function sec(t){if(/^사람이 없어서/.test(t))return 0;if(/^시간이 없어서|^새로남/.test(t))return 1;if(/^장비가 없어서/.test(t))return 2;if(/^해 본 적이 없어서|^어사이드|^해 보며|^한 사람의 1년|^오늘 아침 오프닝/.test(t))return 3;return -1}
+ function tw(el){if(el.dataset.ready!=='1'){const t=el.textContent;el.innerHTML=[...t].map(c=>'<span class="ch">'+c+'</span>').join('');el.dataset.ready='1'}
+  const cs=[...el.querySelectorAll('.ch')];cs.forEach(c=>c.classList.remove('v'));const d0=+el.dataset.tw||0;cs.forEach((c,i)=>{el._t=(el._t||[]);el._t.push(setTimeout(()=>c.classList.add('v'),d0+i*55))})}
+ function cnt(el){const to=+el.dataset.count;const t0=performance.now()+600;const dur=1300;const f=n=>n.toLocaleString('en-US');el.textContent=f(0);
+  function step(now){const k=Math.min(1,Math.max(0,(now-t0)/dur));const e=1-Math.pow(1-k,3);el.textContent=f(Math.round(to*e));if(k<1)el._r=requestAnimationFrame(step)}cancelAnimationFrame(el._r);el._r=requestAnimationFrame(step)}
+ let last=-2;
+ function upd(){const i=SL.findIndex(x=>x.classList.contains('on'));if(i===last)return;last=i;const s=SL[i];if(!s)return;
+  const k=sec(s.dataset.title||'');const vid=!!s.querySelector('.vfull');
+  pr.classList.toggle('show',k>=0&&!vid);st.classList.toggle('pg4',k>=0&&!vid);pr.classList.toggle('dkm',s.classList.contains('dk'));pr.style.left=s.classList.contains('p5')?'960px':'0';pr.style.right=s.classList.contains('p5')?'230px':'0';pr.style.justifyContent=s.classList.contains('p5')?'flex-start':'center';
+  ps.forEach((p,j)=>{p.classList.toggle('done',k>=0&&j<k);p.classList.toggle('cur',j===k)});
+  SL.forEach(x=>x.querySelectorAll('.tw').forEach(el=>{(el._t||[]).forEach(clearTimeout);el._t=[]}));
+  s.querySelectorAll('.tw').forEach(tw);s.querySelectorAll('[data-count]').forEach(cnt)}
+ new MutationObserver(upd).observe(st,{attributes:true,subtree:true,attributeFilter:['class']});upd();
 })();
 </script>
 </body></html>
