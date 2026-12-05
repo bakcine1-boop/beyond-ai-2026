@@ -514,6 +514,22 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:P,sans-serif;c
 .bento .w.note b{font-size:30px;font-weight:900;line-height:1.3;margin-top:10px;letter-spacing:-.02em}
 .dk .cv .lab{color:var(--yel)}
 .bento .w.note b{font-size:28px}
+
+/* 발표 중 행운 번호 추첨 */
+#lt{position:fixed;inset:0;z-index:9998;background:radial-gradient(80vw 60vh at 50% 45%,#161A22,#0C0E13);display:none;flex-direction:column;align-items:center;justify-content:center;font-family:P,sans-serif;color:#fff}
+#lt.on{display:flex}
+#lt .lab{font-size:2vw;font-weight:800;color:var(--yel);letter-spacing:.02em}
+#lt .reels{display:flex;gap:2vw;margin-top:3vh}
+#lt .rl{width:14vw;height:22vw;max-height:52vh;border-radius:1.2vw;background:#14171E;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:16vw;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1}
+#lt .rl.spin{color:rgba(255,255,255,.55);filter:blur(1.5px)}
+#lt .rl.hit{color:var(--yel);filter:none;box-shadow:inset 0 0 0 3px var(--yel)}
+#lt .nm{margin-top:4vh;font-size:4.6vw;font-weight:900;letter-spacing:-.03em;min-height:6vw;opacity:0;transform:translateY(12px);transition:all .6s cubic-bezier(.19,1,.22,1)}
+#lt .dp{font-size:2vw;font-weight:600;color:#B7C0D0;min-height:2.6vw;opacity:0;transition:opacity .6s .15s}
+#lt.won .nm,#lt.won .dp{opacity:1;transform:none}
+#lt .msg{position:absolute;bottom:4vh;font-size:1.3vw;color:#8D96A8;font-weight:600}
+#ltx{position:fixed;top:18px;right:18px;z-index:9999;display:none;font:700 18px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;cursor:pointer;opacity:.5}
+#lt.on ~ #ltx{display:block}
+[data-lotto]{cursor:pointer}
 /* presenter */
 .blk{position:fixed;inset:0;background:#000;z-index:99;display:none}.blk.on{display:block}
 body.pv{background:#111;color:#eee;overflow:auto}
@@ -819,19 +835,19 @@ body.pv{background:#111;color:#eee;overflow:auto}
 <section class="slide dk" data-title="해 본 적이 없어서: 말로 만든 페이지들" data-notes="[13:15 · 50초]
 넷째, 해 본 적이 없어서입니다. 저는 코딩을 해 본 적이 없습니다.
 그런데 오늘 점심 신청, 입장 QR과 행운 번호, 아까 회장님께서 뽑으신 추첨 화면, 제작물 보드까지, 여러분은 이미 말로 만든 페이지를 쓰셨습니다.
-[선택 · 깜짝 추첨 · +1분 · 상품 준비와 LED 운영자 신호 필요]
-[영상 연출: 화면을 보여 주는 척하며 LED 추첨 화면으로 전환(LED 3번 키)]
+[선택 · 깜짝 추첨 · +1분 · 상품 준비]
+[동작: &quot;입장·행운 번호&quot; 칸을 보여 주는 척하며 마우스로 클릭 → 추첨 화면이 뜨고 바로 돌아감]
 입구에서 고르신 행운 번호, 그 추첨기도 말로 만들었습니다. 어떻게 돌아가는지 보여 드리려면, 한 번 돌려 보는 게 제일 빠르겠죠?
-(스페이스 · 약 5~10초 뒤 당첨자 표시 · 자리에 없으면 다시 스페이스)
+(약 4~5초 뒤 번호·이름 표시 · 자리에 없으면 스페이스로 다시 뽑기)
 축하드립니다. 작은 선물 드리겠습니다. 이것도 말로 만든 겁니다.
-[영상 연출: 발표 화면으로 복귀]
+[동작: → 키나 Esc, 또는 오른쪽 위 '닫기'로 발표 화면 복귀]
 [선택 끝]
 그 결실 하나, 대전도안교회와 몽골 청년 일곱 명의 장학 결연이 모두 맺어졌습니다.
 포스터는 17판까지 갔습니다. AI가 줄여 준 건 만드는 시간이지, 판단하는 시간은 아니었습니다.">
  <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">04 · 해 본 적이 없어서</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">말로 만든 페이지들, <span>오늘 여러분이 쓰신 것</span>까지</div>
-  <div class="bento"><div class="w me big fu" style="--d:200"><div class="fr"><img src="img/lunch_full.jpg" alt=""></div><div class="cap"><div class="t">점심 신청</div><div class="d">오늘 쓰신 것</div></div></div><div class="w me fu" style="--d:260"><div class="fr"><img src="img/tower_top.jpg" alt=""></div><div class="cap"><div class="t">입장 · 행운 번호</div><div class="d">오늘 쓰신 것</div></div></div><div class="w me fu" style="--d:310"><div class="fr"><img src="img/board_full.jpg" alt=""></div><div class="cap"><div class="t">제작물 보드</div><div class="d">오늘 쓰신 것</div></div></div><div class="w fu" style="--d:360"><div class="fr"><img src="img/ph_fia.jpg" alt=""></div><div class="cap"><div class="t">피아워십 신청</div><div class="d">3,449명 사전 등록</div></div></div><div class="w me fu" style="--d:410"><div class="fr"><img src="img/pg_l1109.jpg" alt=""></div><div class="cap"><div class="t">11.9 워크숍 안내</div><div class="d">그날 쓰신 것</div></div></div><div class="w fu" style="--d:460"><div class="fr"><img src="img/pg_daehang.jpg" alt=""></div><div class="cap"><div class="t">대항교회 「선한 손」</div><div class="d">기억 아카이브</div></div></div><div class="w fu" style="--d:510"><div class="fr"><img src="img/pg_esther.jpg" alt=""></div><div class="cap"><div class="t">박에스더</div><div class="d">인물 소개</div></div></div><div class="w me fu" style="--d:560"><div class="fr"><img src="img/pg_w1109.jpg" alt=""></div><div class="cap"><div class="t">웹툰 「세 겹 줄」</div><div class="d">11.9 워크숍 특별편</div></div></div><div class="w fu" style="--d:610"><div class="fr"><img src="img/ph_eck.jpg" alt=""></div><div class="cap"><div class="t">엘리콧 한국학교</div><div class="d">메릴랜드</div></div></div><div class="w fu" style="--d:660"><div class="fr"><img src="img/pg_toon.jpg" alt=""></div><div class="cap"><div class="t">베다니 웹툰</div><div class="d">새가족 교육 63화</div></div></div><div class="w note fu" style="--d:800"><i>여러 페이지를 만들어 본 결실</i><b>몽골 청년 일곱 명, 장학 결연이 모두 맺어졌습니다</b><div class="d" style="margin-top:8px">대전도안교회</div></div></div>
+  <div class="bento"><div class="w me big fu" style="--d:200"><div class="fr"><img src="img/lunch_full.jpg" alt=""></div><div class="cap"><div class="t">점심 신청</div><div class="d">오늘 쓰신 것</div></div></div><div data-lotto="1" class="w me fu" style="--d:260"><div class="fr"><img src="img/tower_top.jpg" alt=""></div><div class="cap"><div class="t">입장 · 행운 번호</div><div class="d">오늘 쓰신 것</div></div></div><div class="w me fu" style="--d:310"><div class="fr"><img src="img/board_full.jpg" alt=""></div><div class="cap"><div class="t">제작물 보드</div><div class="d">오늘 쓰신 것</div></div></div><div class="w fu" style="--d:360"><div class="fr"><img src="img/ph_fia.jpg" alt=""></div><div class="cap"><div class="t">피아워십 신청</div><div class="d">3,449명 사전 등록</div></div></div><div class="w me fu" style="--d:410"><div class="fr"><img src="img/pg_l1109.jpg" alt=""></div><div class="cap"><div class="t">11.9 워크숍 안내</div><div class="d">그날 쓰신 것</div></div></div><div class="w fu" style="--d:460"><div class="fr"><img src="img/pg_daehang.jpg" alt=""></div><div class="cap"><div class="t">대항교회 「선한 손」</div><div class="d">기억 아카이브</div></div></div><div class="w fu" style="--d:510"><div class="fr"><img src="img/pg_esther.jpg" alt=""></div><div class="cap"><div class="t">박에스더</div><div class="d">인물 소개</div></div></div><div class="w me fu" style="--d:560"><div class="fr"><img src="img/pg_w1109.jpg" alt=""></div><div class="cap"><div class="t">웹툰 「세 겹 줄」</div><div class="d">11.9 워크숍 특별편</div></div></div><div class="w fu" style="--d:610"><div class="fr"><img src="img/ph_eck.jpg" alt=""></div><div class="cap"><div class="t">엘리콧 한국학교</div><div class="d">메릴랜드</div></div></div><div class="w fu" style="--d:660"><div class="fr"><img src="img/pg_toon.jpg" alt=""></div><div class="cap"><div class="t">베다니 웹툰</div><div class="d">새가족 교육 63화</div></div></div><div class="w note fu" style="--d:800"><i>여러 페이지를 만들어 본 결실</i><b>몽골 청년 일곱 명, 장학 결연이 모두 맺어졌습니다</b><div class="d" style="margin-top:8px">대전도안교회</div></div></div>
  </div>
 </section>
 
@@ -1019,6 +1035,38 @@ document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{co
   SL.forEach(x=>x.querySelectorAll('.tw').forEach(el=>{(el._t||[]).forEach(clearTimeout);el._t=[]}));
   s.querySelectorAll('.tw').forEach(tw);s.querySelectorAll('[data-count]').forEach(cnt)}
  new MutationObserver(upd).observe(st,{attributes:true,subtree:true,attributeFilter:['class']});upd();
+})();
+</script>
+
+<div id="lt"><div class="lab">행운 번호 추첨 · 이것도 말로 만들었습니다</div><div class="reels"><div class="rl">0</div><div class="rl">0</div><div class="rl">0</div></div><div class="nm"></div><div class="dp"></div><div class="msg"></div></div><button id="ltx" type="button">닫기 · Esc</button>
+<script>
+(function(){
+ const API='https://script.google.com/macros/s/AKfycbxep8xjp6peJdDB0nEn_WpOF1vp-j4pCBCJfNOzbs3nmif9-w5n-CzkL-mSUVW_TRKJ/exec';
+ const q=new URLSearchParams(location.search);
+ try{ if(q.get('k')){localStorage.setItem('bai_deck_k',q.get('k'));const u=new URL(location.href);u.searchParams.delete('k');history.replaceState(null,'',u.pathname+u.search+u.hash);} }catch(e){}
+ const DEMO=q.has('lottodemo');
+ const lt=document.getElementById('lt'),x=document.getElementById('ltx'),rl=[...lt.querySelectorAll('.rl')],nm=lt.querySelector('.nm'),dp=lt.querySelector('.dp'),msg=lt.querySelector('.msg');
+ let rolling=false,spinT=null,paused=[];
+ function K(){try{return localStorage.getItem('bai_deck_k')||''}catch(e){return ''}}
+ function open(){paused=[...document.querySelectorAll('.slide.on video')].filter(v=>!v.paused);paused.forEach(v=>v.pause());lt.classList.add('on');draw();}
+ function close(){clearInterval(spinT);rolling=false;lt.classList.remove('on','won');paused.forEach(v=>v.play().catch(()=>{}));paused=[];}
+ function draw(){ if(rolling)return; const k=K();
+  if(!k&&!DEMO){msg.textContent='운영 열쇠가 없습니다. 발표 파일을 한 번 "?k=운영열쇠"로 열어 두세요.';return;}
+  rolling=true;lt.classList.remove('won');nm.textContent='';dp.textContent='';msg.textContent=DEMO?'연습 모드 · 실제 기록되지 않음':'';
+  rl.forEach(r=>{r.classList.remove('hit');r.classList.add('spin')});
+  spinT=setInterval(()=>rl.forEach(r=>{if(r.classList.contains('spin'))r.textContent=Math.floor(Math.random()*10)}),55);
+  const t0=performance.now();
+  const req=DEMO?new Promise(ok=>setTimeout(()=>ok({ok:true,winner:{no:Math.floor(Math.random()*900)+100,name:'연습 당첨',dept:'실제 기록 아님'}}),600))
+   :fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'inDraw',admin:k}),redirect:'follow'}).then(r=>r.json());
+  req.then(r=>{ if(!(r&&r.ok&&r.winner)) throw new Error((r&&r.error)||'다시 눌러 주세요');
+   const w=r.winner,d=String(w.no).padStart(3,'0').slice(-3).split(''); const wait=Math.max(0,2400-(performance.now()-t0));
+   setTimeout(()=>{ d.forEach((n,i)=>setTimeout(()=>{rl[i].classList.remove('spin');rl[i].classList.add('hit');rl[i].textContent=n; if(i===2){clearInterval(spinT);setTimeout(()=>{nm.textContent=w.name||'';dp.textContent=[w.org,w.dept].filter(Boolean).join(' · ');lt.classList.add('won');rolling=false;msg.textContent=DEMO?'연습 모드 · 실제 기록되지 않음':'자리에 안 계시면 스페이스로 다시 뽑기';},500)}},i*750)); },wait);
+  }).catch(e=>{clearInterval(spinT);rl.forEach(r=>{r.classList.remove('spin');r.textContent='–'});rolling=false;msg.textContent='연결이 고르지 않습니다: '+(e.message||'')+' · 스페이스로 다시';});
+ }
+ document.addEventListener('click',e=>{if(document.body.classList.contains('pv'))return;const t=e.target.closest('[data-lotto]');if(!t||lt.classList.contains('on'))return;e.preventDefault();e.stopPropagation();open();},true);
+ x.addEventListener('click',close);
+ window.addEventListener('keydown',e=>{ if(!lt.classList.contains('on'))return; const k=e.key; e.preventDefault();e.stopImmediatePropagation();
+  if(k===' '||k==='Enter'){draw();return;} if(['Escape','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(k))close(); },true);
 })();
 </script>
 </body></html>
