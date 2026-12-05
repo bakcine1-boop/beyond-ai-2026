@@ -385,6 +385,15 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:P,sans-serif;c
 .pipe .p.gap{background:var(--navy)}
 .mix .roles4 .strike:after,.four4 .strike:after{height:6px;top:56%}
 .four4 .strike{color:#5E6470}
+#ov{position:fixed;inset:0;z-index:9999;background:#000;display:none}
+#ov.on{display:block}
+#ov iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+#ov video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#ovx{position:fixed;top:18px;right:18px;z-index:10000;display:none;font:700 18px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;cursor:pointer;opacity:.55}
+#ovx:hover{opacity:1}
+#ov.on ~ #ovx{display:block}
+[data-open],[data-play]{cursor:pointer}
+.opn{margin-left:auto;font-size:24px;font-weight:700;color:var(--blue)}
 /* presenter */
 .blk{position:fixed;inset:0;background:#000;z-index:99;display:none}.blk.on{display:block}
 body.pv{background:#111;color:#eee;overflow:auto}
@@ -548,6 +557,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
  </div>
 </section>
 <section class="slide" data-title="사람이 없어서: 투데이N 기사" data-notes="[6:30 · 1분 10초]
+[선택] 기사 화면을 클릭하면 실제 기사 페이지가 열림(인터넷 필요). 오른쪽 위 '닫기'로 돌아옴
 사람이 없어서 못 하던 일이 하나 더 있습니다. 교회 소식 기사입니다.
 어사이드가 교회 홈페이지에 들어가 교회 소식과 주보를 읽고, 뉴스거리를 찾아 기사 초안을 씁니다. 사진은 교회 홈페이지나 교회가 준 사진, 제가 연결해 준 링크, 클립아트코리아에서 고릅니다. 투데이N에 올리고 예약까지 걸면, 저는 카톡으로 받아서 기사를 확인합니다.
 화면은 12월 3일에 올린 천안 성환교회 110주년 기사입니다.
@@ -557,7 +567,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
  <div class="body">
   <div class="h h2 fu">교회 소식이 기사가 되어, 제 카톡으로 옵니다</div>
   <div class="tn">
-   <div class="ri" style="--d:200"><div class="art"><img src="img/todayn.jpg" alt=""></div><div class="cap">투데이N · 2026.12.3 · 천안 성환교회 창립 110주년</div></div>
+   <div class="ri" style="--d:200" data-open="https://www.todayn.net/news/articleView.html?idxno=432448"><div class="art"><img src="img/todayn.jpg" alt=""></div><div class="cap">투데이N · 2026.12.3 · 천안 성환교회 창립 110주년 <span style="color:var(--blue);font-weight:700">↗</span></div></div>
    <div class="six">
     <div class="r fu" style="--d:400"><i>01</i><b>교회 홈페이지 · 주보 읽기</b><span>뉴스거리 찾기</span></div>
     <div class="r fu" style="--d:480"><i>02</i><b>기사 초안</b><span>교회 자료 기준</span></div>
@@ -602,6 +612,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
  </div>
 </section>
 <section class="slide" data-title="시간이 없어서: 이리신광 헌정 페이지" data-notes="[9:56 · 1분 40초] (페이지 둘러보기 영상 자동 재생 · 75초 · 소리 없음)
+[선택] 브라우저 화면을 마우스로 클릭하면 실제 페이지가 전체 화면으로 열림(인터넷 필요). 마우스 휠로 내려 보고, 오른쪽 위 '닫기'를 눌러 돌아옴. 시간 +30초~1분
 이리신광교회 80주년도 같은 결로 만들었습니다. 한 번 찍은 인터뷰와 촬영본, 교회가 가진 자료가 원소스입니다. 여기서 기념영상과 확장판 다큐가 나왔고, 같은 원소스로 이 헌정 페이지를 만들었습니다.
 (화면을 따라) 맨 위는 &#x27;은혜 80년, 선교 100년&#x27;입니다. 여든 해를 다섯 장면으로 걷습니다. 1946년 마흔다섯 성도에서 시작해 선교 100년까지.
 여든 해를 이어 온 일곱 목자, 자리를 지켜 온 성도들의 한마디, 목소리로 듣는 여든 해 다큐, 그날의 예배 실황과 사진.
@@ -611,7 +622,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
  <div class="body">
   <div class="h h2 fu">한 번 찍은 것이, 영상이 되고 <span class="hl">기록관</span>이 됩니다</div>
   <div class="irv">
-   <div class="browser ri" style="--d:200"><div class="bar"><i></i><i></i><i></i><span>irisk.churchhistory.kr · 이리신광교회 창립 80주년</span></div><div class="vpv"><video src="media/irisk_tour.mp4" muted playsinline preload="auto" data-auto></video></div></div>
+   <div class="browser ri" style="--d:200" data-open="https://irisk.churchhistory.kr/"><div class="bar"><i></i><i></i><i></i><span>irisk.churchhistory.kr · 이리신광교회 창립 80주년</span><span class="opn">실제 페이지 ↗</span></div><div class="vpv"><video src="media/irisk_tour.mp4" muted playsinline preload="auto" data-auto></video></div></div>
    <div>
     <div class="src fu" style="--d:400"><b>원소스</b><span>인터뷰 · 촬영본 · 교회 자료</span></div>
     <div class="outs3 fu" style="--d:600">
@@ -628,6 +639,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
 
 <!-- 8 시간: 설교 -->
 <section class="slide" data-title="시간이 없어서: 설교 한 편의 일주일" data-notes="[11:36 · 1분 30초]
+[선택] 오른쪽 아래 광고영상 칸을 클릭하면 소리와 함께 전체 재생(1분 57초). 20~30초만 보고 → 키나 Esc로 닫기
 교회에서는 매주 합니다.
 미국 메릴랜드 베다니 한인연합감리교회와 매주 해 본 일입니다. 제가 경험을 쌓으려고 시험해 본 현장이고, 어사이드 교육 때 보여 드린 사례도 여기서 나왔습니다.
 11월 22일 추수감사주일 설교 한 편입니다. 먼저 설교를 받아쓰기로 한 번 글로 만들고 틀린 말을 고칩니다. 이 한 벌이 원소스입니다.
@@ -646,7 +658,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
     <div class="bo fu" style="--d:500"><div class="fr"><video src="media/sg.mp4" poster="media/sg.jpg" muted loop playsinline preload="auto" data-auto></video></div><div class="t">쇼츠 · 육성</div><div class="d">「빨리 가서 씻고 와」<br>조회 1,043회</div></div>
     <div class="bo fu" style="--d:620"><div class="fr"><video src="media/bt3.mp4" poster="media/bt3.jpg" muted loop playsinline preload="auto" data-auto></video></div><div class="t">쇼츠 · 모션그래픽</div><div class="d">「아무것도 없을 때도」<br>조회 269회</div></div>
     <div class="bo fu" style="--d:740"><div class="fr"><img src="img/bethany_full.jpg" style="--t:30s" alt=""></div><div class="t">주일 이후 웹페이지</div><div class="d">성도들에게 카톡으로</div></div>
-    <div class="adrow fu" style="--d:900"><div class="adv"><video src="media/bad.mp4" muted loop playsinline preload="auto" data-auto></video></div><div><b>주보 → 주간 광고영상</b><span>매주 · AI 성우 더빙 · 자막</span></div></div>
+    <div class="adrow fu" style="--d:900" data-play="media/bad_full.mp4"><div class="adv"><video src="media/bad.mp4" muted loop playsinline preload="auto" data-auto></video></div><div><b>주보 → 주간 광고영상</b><span>매주 · AI 성우 더빙 · 자막 · <em style="font-style:normal;color:var(--blue)">▶ 소리와 함께</em></span></div></div>
    </div>
   </div>
  </div>
@@ -868,5 +880,22 @@ if(location.search.includes('pv')){document.body.classList.add('pv');setInterval
  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))send('next');if(['ArrowLeft','PageUp'].includes(e.key))send('prev')});send('hello')}
 else go((parseInt(location.hash.slice(1))||1)-1);
 document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{const w=v.closest('.vfull');if(w)w.classList.add('playing')})});
+</script>
+
+<div id="ov"></div><button id="ovx" type="button">닫기 · Esc</button>
+<script>
+(function(){
+ const ov=document.getElementById('ov'),x=document.getElementById('ovx');let paused=[];
+ function open(html){paused=[...document.querySelectorAll('.slide.on video')].filter(v=>!v.paused);paused.forEach(v=>v.pause());ov.innerHTML=html;ov.classList.add('on');}
+ function close(){ov.classList.remove('on');ov.innerHTML='';paused.forEach(v=>v.play().catch(()=>{}));paused=[];window.focus();}
+ document.addEventListener('click',e=>{if(document.body.classList.contains('pv'))return;const t=e.target.closest('[data-open],[data-play]');if(!t||ov.classList.contains('on'))return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.open)open('<iframe src="'+t.dataset.open+'" allow="autoplay; fullscreen"></iframe>');
+  else{open('<video src="'+t.dataset.play+'" controls autoplay playsinline></video>');}},true);
+ x.addEventListener('click',close);
+ window.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;const k=e.key;
+  if(['Escape','ArrowRight','ArrowLeft','PageDown','PageUp','Enter'].includes(k)){e.preventDefault();e.stopImmediatePropagation();close();return}
+  if(k===' '||k==='k'||k==='K'){const v=ov.querySelector('video');if(v){e.preventDefault();e.stopImmediatePropagation();v.paused?v.play():v.pause();}else{e.stopImmediatePropagation();}}
+  else e.stopImmediatePropagation();},true);
+})();
 </script>
 </body></html>
