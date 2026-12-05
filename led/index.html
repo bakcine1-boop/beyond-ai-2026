@@ -97,6 +97,7 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:
 #bk .pn{position:absolute;left:150px;top:166px;width:1620px;height:796px;background:#fff;box-shadow:0 30px 80px rgba(0,10,40,.35)}
 #bkL{position:absolute;left:70px;top:64px;width:600px}
 #bkL .k{font-size:44px;font-weight:900;color:var(--ink);letter-spacing:-0.04em;margin-top:18px}
+#oL .cd.h{font-size:118px;letter-spacing:-0.04em}#bkL .cd.h{font-size:146px}#oL .sub,#bkL .sub{word-break:keep-all;overflow-wrap:anywhere}
 #bkL .cd{font-size:190px;font-weight:900;color:var(--blue);letter-spacing:-0.055em;line-height:1;margin-top:14px;font-variant-numeric:tabular-nums}
 #bkL .sub{margin-top:30px;font-size:34px;font-weight:700;color:#4B525C;line-height:1.5}
 #bkL .sub em{font-style:normal;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);color:var(--ink)}
@@ -192,7 +193,7 @@ body.mm #ctrl{opacity:1}
   </div>
   <div id="chip2" class="fade"><span class="chip" id="chipB"><i id="chipBL"></i><b id="chipBT"></b></span><span class="c2clk" id="clk2"></span></div>
 </div>
-<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bClr">연습 당첨 지우기</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><span id="opmsg"></span></div>
+<div id="ctrl"><button data-m="loop">1 대기 화면</button><button data-m="rank">2 순위판</button><button data-m="draw">3 행운 번호 추첨</button><button data-m="wall">4 응원 한마디</button><button id="bRoll">뽑기 (스페이스)</button><button id="bClr">연습 당첨 지우기</button><button id="bFull">전체 화면 (F)</button><button id="bDark">밝기 (D)</button><button id="bGame">게임 열고 닫기 (O)</button><span id="opmsg"></span></div>
 <script>/**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
@@ -245,7 +246,7 @@ const SCH=[ // [시작,끝,시각,이름,부가]
 function hud(){const d=now(),c=countdown(d);$('clk').textContent=clockTxt(d);$('clk2').textContent=clockTxt(d);
   $('chip').classList.toggle('on',!!c);$('chipB').classList.toggle('on',!!c);
   if(c){$('chipL').textContent=c.label;$('chipT').textContent=c.txt;$('chipBL').textContent=c.label;$('chipBT').textContent=c.txt;}
-  if(orderOn){const e=$('ocd');if(e&&c)e.textContent=c.txt;}}
+  if(orderOn){const e=$('ocd');if(e&&c){e.textContent=c.txt;e.classList.toggle('h',c.txt.length>5);}}}
 
 /* ---------- 오늘 순서 ---------- */
 let orderOn=false;
@@ -281,7 +282,7 @@ function buildBreak(){const d=now(),c=countdown(d),cx=ctx();const p=PARTS[cx==='
 function drawBreak(t){const pn=document.querySelector('#bk .pn');const pin=eo5(P(t,0.1,1.0)),pout=eio(P(t,BRK_DUR-1.4,1.0));pn.style.transform=`translateY(${(1-pin)*1000+pout*1000}px)`;
   [...$('bkL').children].forEach((e,i)=>{const p=eo3(P(t,0.6+i*0.15,0.7));e.style.opacity=p;e.style.translate=`0 ${(1-p)*22}px`;});
   document.querySelectorAll('#bkR .hd, .bp').forEach((e,i)=>{const p=eo3(P(t,0.8+i*0.06,0.6));e.style.opacity=p;e.style.translate=`${(1-p)*30}px 0`;});
-  const c=countdown(now());const b=$('bcd');if(b&&c)b.textContent=c.txt;}
+  const c=countdown(now());const b=$('bcd');if(b&&c){b.textContent=c.txt;b.classList.toggle('h',c.txt.length>5);}}
 function toBreak(){phase='brk';orderOn=false;t0=performance.now();buildBreak();drawBreak(0);setLayers({sc:0,tw:0,dr:0,hud:1,chip2:0,wl:0,bk:1});vid.pause();}
 
 /* ---------- 시퀀서 ---------- */
@@ -353,7 +354,7 @@ function notice(rows){const ins=new Set(rows.map(r=>r.no)),ws=new Set(rows.filte
     rows.filter(r=>r.word&&r.show!=='숨김'&&!seenW.has(r.no+'|'+r.word)).forEach(r=>TQ.push(`<em>새 응원 한마디</em> ${esc(r.name)} 님 · “${esc(r.word.length>22?r.word.slice(0,22)+'…':r.word)}”`));}
   seenIn=ins;seenW=ws;}
 if(DEMO){let k=0;setInterval(()=>{const m=DEMO_M[k%DEMO_M.length];TQ.push(k%2?`<em>방금 입장</em> ${m.dept} ${m.name} 님`:`<em>새 응원 한마디</em> ${m.name} 님 · “${m.word.slice(0,22)}…”`);k++;},9000);}
-let toastBusy=false;setInterval(()=>{if(toastBusy||!TQ.length)return;toastBusy=true;$('toastT').innerHTML=TQ.shift();$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{toastBusy=false},600)},5500);},700);
+let toastBusy=false;setInterval(()=>{if(TQ.length>6)TQ.splice(0,TQ.length-3);if(toastBusy||!TQ.length||mode==='draw'||SPOT)return;toastBusy=true;$('toastT').innerHTML=TQ.shift();$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{toastBusy=false},600)},5500);},700);
 function buildWall(pg,op){const per=6,pages=Math.max(1,Math.ceil(MSGS.length/per));PG=((pg%pages)+pages)%pages;
   const list=MSGS.slice(PG*per,PG*per+per);
   $('cards').innerHTML=list.map((m,i)=>`<div class="mc${op&&FOC===i?' f':''}" data-i="${i}"><div class="qm">“</div><div class="w">${esc(m.word)}</div><div class="by">${esc(m.name||'')}<span>${esc(m.dept||'')}</span></div></div>`).join('');
@@ -381,6 +382,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- 운영 ---------- */
 function opmsg(s){$('opmsg').textContent=s;}
+function peekCtrl(){document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),5000);}
+const GM={auto:'자동(시간표)',open:'계속 열기',closed:'계속 닫기'};let gBusy=false;
+function gameToggle(){peekCtrl();if(!K){opmsg('운영용 주소로 열어야 게임을 열고 닫을 수 있습니다');return;}if(gBusy)return;gBusy=true;opmsg('게임 상태 바꾸는 중...');
+post({action:'twBoard'}).then(b=>{if(!b||!b.ok)throw 0;return post({action:'twOpen',admin:K,mode:{auto:'open',open:'closed',closed:'auto'}[b.mode||'auto']});}).then(r=>{gBusy=false;peekCtrl();if(r&&r.ok)opmsg('게임 '+GM[r.mode]+' · 지금 '+(r.open?'열림':'닫힘')+' (O: 자동 → 계속 열기 → 계속 닫기)');else opmsg((r&&r.error)||'바꾸지 못했습니다');}).catch(()=>{gBusy=false;peekCtrl();opmsg('연결이 고르지 않습니다. O를 다시 눌러 주세요.');});}
 function full(){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();}
 document.querySelectorAll('#ctrl [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 function dark(t){const on=t===undefined?document.body.classList.contains('dark'):t;document.body.classList.toggle('dark',on);try{localStorage.setItem('led_dark',on?'1':'0')}catch(e){}}
@@ -389,12 +394,13 @@ $('bDark').onclick=()=>dark(!document.body.classList.contains('dark'));
 $('bClr').onclick=()=>{if(!K&&!DEMO){opmsg('운영용 주소로 열어야 합니다');return;}if(!confirm('지금까지의 당첨 기록을 모두 지울까요? (연습 후에만 쓰세요)'))return;
   const done=()=>{winners=[];hist();$('win').classList.remove('on');$('idle').style.opacity=1;reels.forEach(r=>r.classList.remove('hit'));opmsg('당첨 기록을 모두 지웠습니다');};
   if(DEMO){done();return;}post({action:'inUndraw',admin:K,all:true}).then(r=>{if(r&&r.ok)done();else opmsg((r&&r.error)||'지우지 못했습니다');}).catch(()=>opmsg('연결이 고르지 않습니다'));};
-$('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
+$('bGame').onclick=gameToggle;$('bRoll').onclick=()=>{if(mode!=='draw')setMode('draw');roll();};$('bFull').onclick=full;
 addEventListener('keydown',e=>{const k=e.key;
   if(mode==='wall'&&wallKey(k)){e.preventDefault();return;}
   if(k==='1')setMode('loop');else if(k==='2')setMode('rank');else if(k==='3')setMode('draw');else if(k==='4')setMode('wall');
   else if(k==='f'||k==='F'||k==='ㄹ')full();
   else if(k==='d'||k==='D'||k==='ㅇ')dark(!document.body.classList.contains('dark'));
+else if(k==='o'||k==='O'||k==='ㅐ')gameToggle();
   else if((k===' '||k==='Enter')&&mode==='draw'){e.preventDefault();roll();}});
 addEventListener('dblclick',e=>{if(!e.target.closest('.mc')&&!e.target.closest('#sp'))full();});addEventListener('click',wake);
 let mmT=0;addEventListener('mousemove',()=>{document.body.classList.add('mm');clearTimeout(mmT);mmT=setTimeout(()=>document.body.classList.remove('mm'),3000);});
