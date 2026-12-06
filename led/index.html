@@ -413,6 +413,7 @@ function chTick(){if(chPhase==='run'){const s=Math.max(0,Math.ceil((chUntil-Date
 else if(chPhase==='end'){$('chnote').textContent=Date.now()-chEndAt>20000?'최종 결과':'마지막 판 집계 중…';}}
 function chRenderEnd(){const t=chTop,w=t[0];$('chres').innerHTML=w?'<div class="k">1위</div><div class="nm">'+esc(w.name)+'</div><div class="dp">'+esc(w.dept)+' · <b>'+w.best+'F</b></div>'+t.slice(1,3).map((x,i)=>'<div class="sm"><i>'+(i+2)+'위</i>'+esc(x.name)+' <span>'+esc(x.dept)+'</span><b>'+x.best+'F</b></div>').join(''):'<div class="dp" style="margin-top:40px">아직 기록이 없습니다</div>';}
 {const _sm=setMode;setMode=function(m){_sm(m);if(m!=='rank'&&chPhase==='end'){chPhase='idle';clearInterval(chPoll);}chShow();};}
+if(qs.has('draw')||location.hash==='#draw')setTimeout(()=>setMode('draw'),300);
 if(K&&!DEMO)post({action:'twBoard'}).then(b=>{if(b&&b.ok&&b.round&&b.round.until>b.srv){chBegin(b.round.until+(Date.now()-b.srv));}}).catch(()=>{});
 
 /* ---------- 운영 ---------- */
