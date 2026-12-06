@@ -543,6 +543,15 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:P,sans-serif;c
 .osk{font-size:26px;font-weight:800;color:var(--yel)}
 .surp{font-size:30px;font-weight:800;color:var(--yel);margin-top:12px;letter-spacing:-.02em}
 .endsf{font-family:S,serif!important;font-weight:700!important}
+
+/* 시연 영상 가림막 */
+.dmo{position:absolute;z-index:3;display:none;pointer-events:none}
+.dmo.on{display:block}
+.dm-prompt{left:150px;top:503px;width:1290px;height:84px;background:rgb(0,7,36);color:#F2B705;font:800 50px/84px P,sans-serif;letter-spacing:-.02em;padding-left:12px}
+.dm-cap{left:0;top:939px;width:1920px;height:141px;background:rgb(0,7,33);border-left:15px solid #F2B705;color:#fff;font:900 50px/128px P,sans-serif;padding-left:57px;letter-spacing:-.02em}
+.dm-cap b{margin-right:26px}
+.dm-cap span{position:absolute;right:62px;top:0;font:700 30px/128px P,sans-serif;color:#8FB4F0}
+.dm-blur{left:1690px;top:440px;width:150px;height:498px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,10,.55)}
 /* presenter */
 .blk{position:fixed;inset:0;background:#000;z-index:99;display:none}.blk.on{display:block}
 body.pv{background:#111;color:#eee;overflow:auto}
@@ -632,9 +641,10 @@ body.pv{background:#111;color:#eee;overflow:auto}
 <!-- 5 11.9 -->
 <section class="slide dk" data-title="전환점 11.9" data-notes="[3:00 · 1분] (짧게)
 그걸 바꾼 계기가 11월 9일 킥오프 워크숍입니다. 전국 12개 지사가 대전에 모여 어사이드를 설치하고 실습했습니다. 말로 시키면 브라우저 안에서 일하는 AI입니다.
-그 뒤 한 달 동안 교육받은 모든 분이 결과물을 냈고, 오늘 전원이 발표합니다. 한 사람이 일을 더 떠안은 게 아니라, 한 사람 곁에 팀이 생겼습니다. 1인 다역에서, 1인 1팀으로.
+그 뒤 한 달 동안 교육받은 분들이 결과물을 냈고, 오늘 서른여섯 명이 발표합니다. 한 사람이 일을 더 떠안은 게 아니라, 한 사람 곁에 팀이 생겼습니다. 1인 다역에서, 1인 1팀으로.
 포스터의 네 줄, 사람이, 시간이, 장비가, 해 본 적이 없어서. 이 순서대로 보여 드리겠습니다.
-※ 총국별 줌 스터디를 실제로 했다면 한마디 덧붙이세요">
+※ 총국별 줌 스터디를 실제로 했다면 한마디 덧붙이세요
+※ 확인: 제작물 보드가 37/37이 되면(윤희준 업로드) &quot;교육받은 모든 분이&quot;로 말해도 됨">
  <div class="top"><img src="img/cts_w.png" alt=""><div class="sec">전환점</div><div class="pg"></div></div>
  <div class="body">
   <div class="h h2 fu">2026년 11월 9일, 한 사람 곁에 <span class="hl">팀이 생겼습니다</span></div>
@@ -643,8 +653,8 @@ body.pv{background:#111;color:#eee;overflow:auto}
    <div class="tl">
     <div class="r fu" style="--d:500"><i>11.9</i><b>전국 12개 지사, 어사이드 실습<small>대전 킥오프 워크숍</small></b></div>
     <div class="r fu" style="--d:650"><i>그 뒤</i><b>각자의 현장, 실제 업무에</b></div>
-    <div class="r fu" style="--d:800"><i>한 달</i><b>교육받은 전원, 결과물을 냈습니다<small>제작물 보드</small></b></div>
-    <div class="r now fu" style="--d:950"><i>오늘</i><b>전원이 발표합니다<small>강경원 부사장님을 시작으로</small></b></div>
+    <div class="r fu" style="--d:800"><i>한 달</i><b>교육받은 분들, 결과물을 냈습니다<small>제작물 보드</small></b></div>
+    <div class="r now fu" style="--d:950"><i>오늘</i><b>서른여섯 명이 발표합니다<small>강경원 부사장님을 시작으로</small></b></div>
    </div>
   </div>
   <div class="four4 fu" style="--d:1200"><span class="k">오늘 보여 드릴 순서</span><span class="strike" style="--s:1800">사람이 없어서</span><span class="strike" style="--s:1950">시간이 없어서</span><span class="strike" style="--s:2100">장비가 없어서</span><span class="strike" style="--s:2250">해 본 적이 없어서</span></div>
@@ -794,7 +804,7 @@ body.pv{background:#111;color:#eee;overflow:auto}
   <div class="h h2 fu">설교 한 편이, <span class="hl">일주일 내내</span> 일합니다</div>
   <div class="bmap2">
    <div>
-    <div class="vbox ri" style="--d:200"><video src="media/bonpyeon.mp4" poster="media/bonpyeon.jpg" muted loop playsinline preload="auto" data-auto></video></div>
+    <div class="vbox ri" style="--d:200"><video src="media/bonpyeon_hd.webm" poster="img/bonpyeon_hd.jpg" muted loop playsinline preload="auto" data-auto></video></div>
     <div class="c fu" style="--d:400">롱폼 본편 · 주일 밤에 맡기고 자면, 아침에 자막까지<small>앞에 훅, 방송 수준 자막 · 주일설교 2026.11.22 「은혜를 기억하는 사람」 · 베다니 한인연합감리교회</small></div>
     <div class="book fu" style="--d:800"><b>여러 편이 모여, 설교집으로</b><span>제작 중</span></div>
    </div>
@@ -840,7 +850,7 @@ SNS는 잠시 뒤 노찬영 총국장님이 이야기해 주실 겁니다.">
   <div class="os">
    <div class="c fu" style="--d:400"><div class="m"><img src="img/p_news.jpg" alt="" style="object-position:40% 50%"></div><div class="n">01</div><div class="t">방송 뉴스</div><div class="d">CTS뉴스 · 피아워십<br>김지호 기자</div></div>
    <div class="c fu" style="--d:520"><div class="m"><img src="img/todayn.jpg" alt=""></div><div class="n">02</div><div class="t">투데이N 기사</div><div class="d">인터넷신문<br>성환교회 110주년</div></div>
-   <div class="c fu" style="--d:640"><div class="m"><video src="media/bonpyeon.mp4" poster="media/bonpyeon.jpg" muted loop playsinline preload="auto" data-auto></video></div><div class="n">03</div><div class="t">유튜브 본편</div><div class="d">요즘 형식<br>앞에 훅, 방송 수준 자막</div></div>
+   <div class="c fu" style="--d:640"><div class="m"><video src="media/bonpyeon_hd.webm" poster="img/bonpyeon_hd.jpg" muted loop playsinline preload="auto" data-auto></video></div><div class="n">03</div><div class="t">유튜브 본편</div><div class="d">요즘 형식<br>앞에 훅, 방송 수준 자막</div></div>
    <div class="c fu" style="--d:760"><div class="m"><video src="media/sg.mp4" poster="media/sg.jpg" muted loop playsinline preload="auto" data-auto style="object-position:50% 30%"></video></div><div class="n">04</div><div class="t">쇼츠</div><div class="d">「빨리 가서 씻고 와」<br>설교 한 장면을 1분으로</div></div>
    <div class="c fu" style="--d:880"><div class="m"><img src="img/irisk_page.jpg" alt=""></div><div class="n">05</div><div class="t">웹페이지</div><div class="d">교회의 기록관<br>이리신광 80주년</div></div>
   </div>
@@ -891,7 +901,7 @@ SNS는 잠시 뒤 노찬영 총국장님이 이야기해 주실 겁니다.">
 지사에서 늘 밀리던 그 일을 어사이드가 어떻게 하는지 보여 드리겠습니다. 제가 베다니 채널에 올린 쇼츠 「빨리 가서 씻고 와」의 제목을 시리즈 양식으로 고치는 장면입니다.
 말로 시키면, 브라우저 안에서 목록을 열고, 영상을 찾고, 제목을 고칩니다. 저장은 사람이 확인한 뒤에 합니다. 이 시연은 저장하지 않았습니다.
 이렇게 주일설교 썸네일 14편을 한 번에 바꿨고, 주일 이후 썸네일 10편, 아침에 만나 썸네일도 바꿨습니다.">
- <div class="vfull"><video src="media/aside_demo.mp4" poster="img/aside_demo.jpg" muted playsinline preload="auto" data-auto></video></div>
+ <div class="vfull"><video src="media/aside_demo.mp4" poster="img/aside_demo.jpg" muted playsinline preload="auto" data-auto></video><div class="dmo dm-prompt">“쇼츠 제목을 시리즈 양식으로 정리해 줘”</div><div class="dmo dm-cap"><b>2</b>쇼츠 목록에서 고칠 영상을 찾습니다<span>실제 작업 화면</span></div><div class="dmo dm-blur"></div></div>
 </section>
 
 <!-- 13 배운 것 -->
@@ -1104,5 +1114,12 @@ document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{co
  window.addEventListener('keydown',e=>{ if(!lt.classList.contains('on'))return; const k=e.key; e.preventDefault();e.stopImmediatePropagation();
   if(k===' '||k==='Enter'){draw();return;} if(['Escape','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(k))close(); },true);
 })();
+</script>
+
+<script>
+(function(){const s=[...document.querySelectorAll('.slide')].find(x=>x.dataset.title==='어사이드 시연 영상');if(!s)return;const v=s.querySelector('video');const P=s.querySelector('.dm-prompt'),C=s.querySelector('.dm-cap'),B=s.querySelector('.dm-blur');
+function tick(){const t=v.currentTime;P.classList.toggle('on',t<3.3);C.classList.toggle('on',t>=5.35&&t<8.95);B.classList.toggle('on',t>=3.2&&t<10.9);if(s.classList.contains('on'))requestAnimationFrame(tick);}
+new MutationObserver(()=>{if(s.classList.contains('on'))requestAnimationFrame(tick)}).observe(s,{attributes:true,attributeFilter:['class']});
+v.addEventListener('seeked',()=>requestAnimationFrame(tick));tick();})();
 </script>
 </body></html>
