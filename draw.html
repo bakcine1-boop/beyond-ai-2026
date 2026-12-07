@@ -36,7 +36,7 @@ button.y{background:#F4C430;color:#0d1638;border-color:#F4C430}
  <div class="reels"><div class="rl">0</div><div class="rl">0</div><div class="rl">0</div></div>
  <div class="who" id="who"><div class="nm" id="nm"></div><div class="dp" id="dp"></div></div>
  <div class="msg" id="msg">스페이스를 누르면 추첨합니다</div>
- <div id="keybox"><input id="kin" type="password" placeholder="운영 열쇠 붙여넣기" autocomplete="off"><button class="y" id="kok">저장</button></div>
+ <div id="keybox"><input id="kin" type="text" placeholder="운영 코드 8자리" autocomplete="off"><button class="y" id="kok">저장</button></div>
 </div>
 <div class="hist" id="hist"></div>
 <div class="bar"><button class="y" id="bRoll">뽑기 (스페이스)</button><button id="bVoid">현장에 없음 · 무효 (X)</button><button id="bUndo">방금 추첨 취소</button><button id="bReset">전체 초기화</button><button id="bFull">전체 화면 (F)</button></div>
@@ -55,8 +55,8 @@ function msg(t,err){$('msg').textContent=t;$('msg').className='msg'+(err?' err':
 function hist(){const v=winners.filter(w=>!voids.includes(String(w.no))), x=winners.filter(w=>voids.includes(String(w.no)));
  $('hist').innerHTML=(v.length?'지금까지 당첨'+v.map(w=>'<b>'+String(w.no).padStart(3,'0')+'</b>'+esc(w.name)).join(''):'')+(x.length?x.map(w=>'<s>'+String(w.no).padStart(3,'0')+' '+esc(w.name)+' 무효</s>').join(''):'');}
 function load(){ if(!K())return; post({action:'inList',admin:K()}).then(r=>{ if(r&&r.ok){winners=r.rows.filter(x=>x.win).sort((a,b)=>String(a.win)<String(b.win)?-1:1);hist();} else if(r&&r.error){needKey(r.error);} }).catch(()=>{}); }
-function needKey(why){ msg((why?why+' · ':'')+'이 컴퓨터에는 운영 열쇠가 없습니다. 아래 칸에 붙여넣거나, 바로가기 파일로 한 번 열어 주세요.',true); $('keybox').style.display='flex'; }
-$('kok').onclick=()=>{const v=$('kin').value.trim(); if(!v)return; try{localStorage.setItem('bai_in_admin',v)}catch(e){} $('kin').value=''; $('keybox').style.display='none'; msg('스페이스를 누르면 추첨합니다'); load(); };
+function needKey(why){ msg((why?why+' · ':'')+'이 컴퓨터는 처음입니다. 아래 칸에 운영 코드 8자리를 넣어 주세요.',true); $('keybox').style.display='flex'; }
+$('kok').onclick=async()=>{ const v=$('kin').value.trim(); if(!v)return; msg('확인 중…'); let k=await byCode(v); if(!k&&v.length>=12)k=v; if(!k){ msg('코드가 맞지 않습니다. 다시 넣어 주세요.',true); return; } try{localStorage.setItem('bai_in_admin',k)}catch(e){} $('kin').value=''; ready(); };
 function roll(){ if(rolling)return; if(!K()){needKey();return;}
  rolling=true; cur=null; $('who').className='who'; $('nm').textContent=''; $('dp').textContent=''; msg('추첨 중…'); rl.forEach(r=>r.classList.remove('hit'));
  clearInterval(spinT); spinT=setInterval(()=>rl.forEach(r=>{if(!r.classList.contains('hit'))r.textContent=Math.floor(Math.random()*10)}),55);
@@ -86,11 +86,21 @@ addEventListener('keydown',e=>{ if(e.target&&e.target.id==='kin'){ if(e.key==='E
  else if(k==='x'||k==='X'||k==='ㅌ'||e.code==='KeyX')voidCur();
  else if(k==='f'||k==='F'||k==='ㄹ'||e.code==='KeyF')full(); });
 $('bRoll').onclick=e=>{e.currentTarget.blur();roll()}; $('bVoid').onclick=e=>{e.currentTarget.blur();voidCur()}; $('bUndo').onclick=e=>{e.currentTarget.blur();undoLast()}; $('bReset').onclick=e=>{e.currentTarget.blur();resetAll()}; $('bFull').onclick=e=>{e.currentTarget.blur();full()};
-const BLOB='igXpNQpDunsK9/bgCTOxKMvt45oiFJ60eAxiBoI1oEqHjAYkaONL+g==';
-async function unlock(){ try{ const m=location.hash.match(/u=([A-Za-z0-9_-]+)/); if(!m)return; const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)); const raw=b(BLOB);
-  const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',b(m[1])),'AES-GCM',false,['decrypt']);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); localStorage.setItem('bai_in_admin',new TextDecoder().decode(pt)); }catch(e){}
-  finally{ try{ if(location.hash)history.replaceState(null,'',location.pathname+location.search); }catch(e){} } }
-unlock().then(()=>{ if(!K())needKey(); else { $('keybox').style.display='none'; msg('스페이스를 누르면 추첨합니다'); load(); } });
+const BLOB='igXpNQpDunsK9/bgCTOxKMvt45oiFJ60eAxiBoI1oEqHjAYkaONL+g==', BLOB2='UW4wTPIW6mRA9tGFlK3Wx7rMPEpdYY6t9sxoAZAmmestMNF8fCxMdAbrotPwin0KeMGKons4WFg=';
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function byCode(code){ code=String(code||'').toLowerCase().replace(/[^a-z0-9]/g,''); if(code.length<6)return ''; try{ const raw=b64(BLOB2);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28))); }catch(e){ return ''; } }
+async function byLong(sec){ try{ const raw=b64(BLOB); const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',b64(sec)),'AES-GCM',false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))); }catch(e){ return ''; } }
+let why='';
+async function unlock(){ const hsh=decodeURIComponent(location.hash.replace(/^#/,'')); if(!hsh)return;
+  try{ if(!(window.crypto&&crypto.subtle)){ why='이 브라우저에서는 열 수 없습니다(크롬으로 열어 주세요)'; return; }
+   let k=''; const m=hsh.match(/u=([A-Za-z0-9_-]+)/); if(m) k=await byLong(m[1]); if(!k) k=await byCode(hsh.replace(/^c=/,''));
+   if(k){ localStorage.setItem('bai_in_admin',k); } else if(!K()) why='주소 뒤 코드가 맞지 않습니다'; }
+  finally{ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} } }
+function ready(){ $('keybox').style.display='none'; msg('스페이스를 누르면 추첨합니다'); load(); }
+msg('여는 중…'); unlock().then(()=>{ if(!K())needKey(why); else ready(); });
 })();
 </script></body></html>
