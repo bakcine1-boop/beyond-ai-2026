@@ -86,6 +86,11 @@ addEventListener('keydown',e=>{ if(e.target&&e.target.id==='kin'){ if(e.key==='E
  else if(k==='x'||k==='X'||k==='ㅌ'||e.code==='KeyX')voidCur();
  else if(k==='f'||k==='F'||k==='ㄹ'||e.code==='KeyF')full(); });
 $('bRoll').onclick=e=>{e.currentTarget.blur();roll()}; $('bVoid').onclick=e=>{e.currentTarget.blur();voidCur()}; $('bUndo').onclick=e=>{e.currentTarget.blur();undoLast()}; $('bReset').onclick=e=>{e.currentTarget.blur();resetAll()}; $('bFull').onclick=e=>{e.currentTarget.blur();full()};
-if(!K())needKey(); else load();
+const BLOB='igXpNQpDunsK9/bgCTOxKMvt45oiFJ60eAxiBoI1oEqHjAYkaONL+g==';
+async function unlock(){ try{ const m=location.hash.match(/u=([A-Za-z0-9_-]+)/); if(!m)return; const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)); const raw=b(BLOB);
+  const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',b(m[1])),'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); localStorage.setItem('bai_in_admin',new TextDecoder().decode(pt)); }catch(e){}
+  finally{ try{ if(location.hash)history.replaceState(null,'',location.pathname+location.search); }catch(e){} } }
+unlock().then(()=>{ if(!K())needKey(); else { $('keybox').style.display='none'; msg('스페이스를 누르면 추첨합니다'); load(); } });
 })();
 </script></body></html>
